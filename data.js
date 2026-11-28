@@ -89,7 +89,7 @@ window.ROALCA_DATA = {
   "stats": {"pj": 0, "gol": 0, "ast": 0, "ta": 0, "tr": 0}
 },
 {
-  "name": "Pezuela",
+  "name": "Albert",
   "number": 17,
   "position": "Ala",
   "photo": "assets/jugadores/17-albert.webp",
@@ -101,7 +101,7 @@ window.ROALCA_DATA = {
   "position": "Portero",
   "photo": "assets/jugadores/26-chimpu.webp",
   "stats": {"pj": 4, "gol": -9, "ast": 1, "ta": 1, "tr": 0}
-}
+},
        ],
       },
     "B": {
@@ -204,14 +204,8 @@ window.ROALCA_DATA = {
   "photo": "assets/jugadores-b/49-albert.png",
   "stats": {"pj": 3, "gol": 2, "ast": 0, "ta": 1, "tr": 0}
 },
-{
-  "name": "Chimpu",
-  "number": 26,
-  "position": "Portero",
-  "photo": "assets/jugadores/26-chimpu.webp",
-  "stats": {"pj": 4, "gol": -9, "ast": 1, "ta": 1, "tr": 0}
-}
       ]
+    }
   },
   "fixturesA": [
   {
