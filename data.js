@@ -4,92 +4,106 @@ window.ROALCA_DATA = {
     "A": {
       "name": "Roalca FS A",
       "players": [
-        {
-          "name": "Isaac",
-          "number": 3,
-          "position": "Ala",
-          "photo": "assets/jugadores/03-isaac.webp"
-        },
-        {
-          "name": "Perona",
-          "number": 5,
-          "position": "Cierre",
-          "photo": "assets/jugadores/05-perona.webp"
-        },
-        {
-          "name": "Fernan",
-          "number": 6,
-          "position": "Ala",
-          "photo": "assets/jugadores/06-fernan.webp"
-        },
-        {
-          "name": "Fran",
-          "number": 7,
-          "position": "Ala",
-          "photo": "assets/jugadores/07-fran.webp"
-        },
-        {
-          "name": "Pablo",
-          "number": 8,
-          "position": "Pívot",
-          "photo": "assets/jugadores/08-pablo.webp"
-        },
-        {
-          "name": "D. Jiménez",
-          "number": 9,
-          "position": "Ala",
-          "photo": "assets/jugadores/09-d-jimenez.webp"
-        },
-        {
-          "name": "Juanjo",
-          "number": 10,
-          "position": "Pívot",
-          "photo": "assets/jugadores/10-juanjo.webp"
-        },
-        {
-          "name": "Thito",
-          "number": 11,
-          "position": "Cierre",
-          "photo": "assets/jugadores/11-thito.webp"
-        },
-        {
-          "name": "Moi",
-          "number": 12,
-          "position": "Pívot",
-          "photo": "assets/jugadores/12-moi.webp"
-        },
-        {
-          "name": "Novillo",
-          "number": 13,
-          "position": "Portero",
-          "photo": "assets/jugadores/13-novillo.webp"
-        },
-        {
-          "name": "Dani",
-          "number": 14,
-          "position": "Ala",
-          "photo": "assets/jugadores/14-dani.webp"
-        },
-        {
-          "name": "Toni",
-          "number": 15,
-          "position": "Cierre",
-          "photo": "assets/jugadores/15-toni.webp"
-        },
-        {
-          "name": "Albert",
-          "number": 17,
-          "position": "Ala",
-          "photo": "assets/jugadores/17-albert.webp"
-        },
-        {
-          "name": "Chimpu",
-          "number": 26,
-          "position": "Portero",
-          "photo": "assets/jugadores/26-chimpu.webp"
-        }
-      ]
-    },
+{
+  "name": "Isaac",
+  "number": 3,
+  "position": "Ala",
+  "photo": "assets/jugadores/03-isaac.webp",
+  "stats": {"pj": 3, "gol": 1, "ast": 3, "ta": 0, "tr": 0}
+},
+{
+  "name": "Perona",
+  "number": 5,
+  "position": "Cierre",
+  "photo": "assets/jugadores/05-perona.webp",
+  "stats": {"pj": 4, "gol": 4, "ast": 2, "ta": 0, "tr": 0}
+},
+{
+  "name": "Fernan",
+  "number": 6,
+  "position": "Ala",
+  "photo": "assets/jugadores/06-fernan.webp",
+  "stats": {"pj": 1, "gol": 0, "ast": 0, "ta": 0, "tr": 0}
+},
+{
+  "name": "Fran",
+  "number": 7,
+  "position": "Ala",
+  "photo": "assets/jugadores/07-fran.webp",
+  "stats": {"pj": 4, "gol": 6, "ast": 1, "ta": 0, "tr": 0}
+},
+{
+  "name": "Pablo",
+  "number": 8,
+  "position": "Pívot",
+  "photo": "assets/jugadores/08-pablo.webp",
+  "stats": {"pj": 4, "gol": 1, "ast": 1, "ta": 0, "tr": 0}
+},
+{
+  "name": "D. Jiménez",
+  "number": 9,
+  "position": "Ala",
+  "photo": "assets/jugadores/09-d-jimenez.webp",
+  "stats": {"pj": 3, "gol": 2, "ast": 3, "ta": 1, "tr": 0}
+},
+{
+  "name": "Juanjo",
+  "number": 10,
+  "position": "Pívot",
+  "photo": "assets/jugadores/10-juanjo.webp",
+  "stats": {"pj": 4, "gol": 5, "ast": 1, "ta": 1, "tr": 0}
+},
+{
+  "name": "Thito",
+  "number": 11,
+  "position": "Cierre",
+  "photo": "assets/jugadores/11-thito.webp",
+  "stats": {"pj": 3, "gol": 2, "ast": 0, "ta": 0, "tr": 0}
+},
+{
+  "name": "Moi",
+  "number": 12,
+  "position": "Pívot",
+  "photo": "assets/jugadores/12-moi.webp",
+  "stats": {"pj": 3, "gol": 0, "ast": 0, "ta": 0, "tr": 0}
+},
+{
+  "name": "Novillo",
+  "number": 13,
+  "position": "Portero",
+  "photo": "assets/jugadores/13-novillo.webp",
+  "stats": {"pj": 3, "gol": -3, "ast": 0, "ta": 0, "tr": 0}
+},
+{
+  "name": "Dani",
+  "number": 14,
+  "position": "Ala",
+  "photo": "assets/jugadores/14-dani.webp",
+  "stats": {"pj": 3, "gol": 1, "ast": 3, "ta": 0, "tr": 0}
+},
+{
+  "name": "Toni",
+  "number": 15,
+  "position": "Cierre",
+  "photo": "assets/jugadores/15-toni.webp",
+  "stats": {"pj": 0, "gol": 0, "ast": 0, "ta": 0, "tr": 0}
+},
+{
+  "name": "Pezuela",
+  "number": 17,
+  "position": "Ala",
+  "photo": "assets/jugadores/17-albert.webp",
+  "stats": {"pj": 3, "gol": 2, "ast": 3, "ta": 0, "tr": 0}
+},
+{
+  "name": "Chimpu",
+  "number": 26,
+  "position": "Portero",
+  "photo": "assets/jugadores/26-chimpu.webp",
+  "stats": {"pj": 4, "gol": -9, "ast": 1, "ta": 1, "tr": 0}
+}
+       ],
+      },
     "B": {
       "name": "Roalca FS B",
       "players": [
@@ -97,82 +111,107 @@ window.ROALCA_DATA = {
   "name": "Alex",
   "number": 2,
   "position": "Portero",
-  "photo": "assets/jugadores-b/02-alex.png"
+  "photo": "assets/jugadores-b/02-alex.png",
+"stats": {
+  "pj": 4,
+  "gol": -6,
+  "ast": 0,
+  "ta": 0,
+  "tr": 0
+}
 },
 {
   "name": "Polo",
   "number": 4,
   "position": "Cierre",
-  "photo": "assets/jugadores-b/04-polo.png"
+  "photo": "assets/jugadores-b/04-polo.png",
+  "stats": {"pj": 4, "gol": 1, "ast": 0, "ta": 1, "tr": 0}
 },
 {
   "name": "Darío",
   "number": 5,
   "position": "Ala",
-  "photo": "assets/jugadores-b/05-dario.png"
+  "photo": "assets/jugadores-b/05-dario.png",
+  "stats": {"pj": 1, "gol": 0, "ast": 0, "ta": 0, "tr": 0}
 },
 {
   "name": "Baena",
   "number": 6,
   "position": "Ala",
-  "photo": "assets/jugadores-b/06-baena.png"
+  "photo": "assets/jugadores-b/06-baena.png",
+  "stats": {"pj": 3, "gol": 2, "ast": 0, "ta": 0, "tr": 0}
 },
 {
   "name": "Pantoja",
   "number": 7,
   "position": "Cierre",
-  "photo": "assets/jugadores-b/07-pantoja.png"
+  "photo": "assets/jugadores-b/07-pantoja.png",
+  "stats": {"pj": 3, "gol": 0, "ast": 0, "ta": 1, "tr": 0}
 },
 {
   "name": "Aitor",
   "number": 8,
   "position": "Ala",
-  "photo": "assets/jugadores-b/08-aitor.png"
+  "photo": "assets/jugadores-b/08-aitor.png",
+  "stats": {"pj": 3, "gol": 0, "ast": 1, "ta": 0, "tr": 0}
 },
 {
   "name": "Aarón",
   "number": 9,
   "position": "Pívot",
-  "photo": "assets/jugadores-b/09-aaron.png"
+  "photo": "assets/jugadores-b/09-aaron.png",
+  "stats": {"pj": 4, "gol": 1, "ast": 2, "ta": 1, "tr": 0}
 },
 {
   "name": "Berlanga",
   "number": 10,
   "position": "Cierre",
-  "photo": "assets/jugadores-b/10-berlanga.png"
+  "photo": "assets/jugadores-b/10-berlanga.png",
+  "stats": {"pj": 4, "gol": 5, "ast": 6, "ta": 1, "tr": 0}
 },
 {
   "name": "Enzo",
   "number": 11,
   "position": "Pívot",
-  "photo": "assets/jugadores-b/11-enzo.png"
+  "photo": "assets/jugadores-b/11-enzo.png",
+  "stats": {"pj": 3, "gol": 1, "ast": 0, "ta": 2, "tr": 1}
 },
 {
   "name": "D. Pérez",
   "number": 14,
   "position": "Ala",
-  "photo": "assets/jugadores-b/14-perez.png"
+  "photo": "assets/jugadores-b/14-perez.png",
+  "stats": {"pj": 3, "gol": 0, "ast": 0, "ta": 0, "tr": 0}
 },
 {
   "name": "Unai",
   "number": 19,
   "position": "Ala",
-  "photo": "assets/jugadores-b/19-unai.png"
+  "photo": "assets/jugadores-b/19-unai.png",
+  "stats": {"pj": 4, "gol": 0, "ast": 1, "ta": 0, "tr": 0}
 },
 {
   "name": "Adri",
   "number": 21,
   "position": "Ala",
-  "photo": "assets/jugadores-b/21-adri.png"
+  "photo": "assets/jugadores-b/21-adri.png",
+  "stats": {"pj": 4, "gol": 1, "ast": 0, "ta": 1, "tr": 0}
 },
 {
   "name": "Albert",
   "number": 49,
   "position": "Ala",
-  "photo": "assets/jugadores-b/49-albert.png"
+  "photo": "assets/jugadores-b/49-albert.png",
+  "stats": {"pj": 3, "gol": 2, "ast": 0, "ta": 1, "tr": 0}
+},
+{
+  "name": "Chimpu",
+  "number": 26,
+  "position": "Portero",
+  "photo": "assets/jugadores/26-chimpu.webp",
+  "stats": {"pj": 4, "gol": -9, "ast": 1, "ta": 1, "tr": 0}
 }
       ]
-    }
   },
   "fixturesA": [
   {
