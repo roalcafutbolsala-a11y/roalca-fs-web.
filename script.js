@@ -295,7 +295,17 @@ function renderStats() {
   const teamKey = sourceKey + team;
   const legacyTeamA = sourceKey + "A";
   const savedRows = D?.[teamKey] || (team === "A" ? D?.[legacyTeamA] : null);
-  const rows = Array.isArray(savedRows) ? savedRows : getPlayerStatRows(stat);
+  const rows = (Array.isArray(savedRows) ? savedRows : getPlayerStatRows(stat))
+  .filter(p => {
+    if (stat !== "goals") return true;
+
+    const player = D.teams[team].players.find(x =>
+      String(x.number) === String(p.number) ||
+      String(x.name).trim().toLowerCase() === String(p.name).trim().toLowerCase()
+    );
+
+    return player && player.position !== "Portero";
+  });
 
   const heading = stat === "goals" ? "GOLES" : stat === "assists" ? "ASISTENCIAS" : "TARJETAS";
   const valueFor = p => {
