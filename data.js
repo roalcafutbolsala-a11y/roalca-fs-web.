@@ -72,7 +72,7 @@ window.ROALCA_DATA = {
   "number": 13,
   "position": "Portero",
   "photo": "assets/jugadores/13-novillo.webp",
-  "stats": {"pj": 3, "gol": -3, "ast": 0, "ta": 0, "tr": 0}
+  "stats": {"pj": 3, "gol": 3, "ast": 0, "ta": 0, "tr": 0}
 },
 {
   "name": "Dani",
@@ -100,7 +100,7 @@ window.ROALCA_DATA = {
   "number": 26,
   "position": "Portero",
   "photo": "assets/jugadores/26-chimpu.webp",
-  "stats": {"pj": 4, "gol": -9, "ast": 1, "ta": 1, "tr": 0}
+  "stats": {"pj": 4, "gol": 9, "ast": 1, "ta": 1, "tr": 0}
 },
        ],
       },
@@ -112,13 +112,7 @@ window.ROALCA_DATA = {
   "number": 2,
   "position": "Portero",
   "photo": "assets/jugadores-b/02-alex.png",
-"stats": {
-  "pj": 4,
-  "gol": -6,
-  "ast": 0,
-  "ta": 0,
-  "tr": 0
-}
+"stats": {"pj": 4, "gol": 6, "ast": 0, "ta": 0, "tr": 0}
 },
 {
   "name": "Polo",
