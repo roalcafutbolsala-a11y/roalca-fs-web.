@@ -455,3 +455,51 @@ body:has(#plantilla:target) main > .selector {
     font-size: 20px !important;
   }
 }
+/* =================================
+   PESTAÑAS ESTADÍSTICAS ROALCA
+================================= */
+
+.statsTeamTabs,
+.statsTabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 22px 0;
+}
+
+.statsTeamTabs button,
+.statsTabs button {
+  border: 1px solid #303039;
+  background: #14141b;
+  color: #aaa;
+  padding: 15px 20px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.statsTeamTabs button.active,
+.statsTabs button.active {
+  background: #ff168b;
+  color: #fff;
+  border-color: #ff168b;
+}
+
+.statsTeamTabs button:hover,
+.statsTabs button:hover {
+  border-color: #ff168b;
+}
+
+.statsTeamTabs {
+  margin-top: 22px;
+  margin-bottom: 12px;
+}
+
+.statsTabs {
+  margin-top: 12px;
+  margin-bottom: 22px;
+}
