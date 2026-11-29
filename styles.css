@@ -503,3 +503,14 @@ body:has(#plantilla:target) main > .selector {
   margin-top: 12px;
   margin-bottom: 22px;
 }
+
+.bottom-nav a {
+  min-width: 0 !important;
+  font-size: 9px !important;
+  gap: 5px !important;
+  white-space: nowrap;
+}
+
+.bottom-nav a span {
+  font-size: 21px !important;
+}
