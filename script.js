@@ -47,7 +47,7 @@ function renderClassification(target, rows) {
 
   container.innerHTML = rows.map((r, i) => {
     const isRoalca = isRoalcaTeam(r.name);
-    const form = r.form.map(result => {
+    const form = (r.form || []).map(result => {
       const label = result === "G" ? "Victoria" :
                     result === "E" ? "Empate" : "Derrota";
       const cls = result === "G" ? "win" :
@@ -123,7 +123,7 @@ function renderPlayers() {
 ================================= */
 
 function shortName(name) {
-  return name
+  return String(name || "")
     .replace('WWW.ROALCAFUTBOLSALA.COM "B"', 'ROALCA B')
     .replace('WWW.ROALCAFUTBOLSALA.COM', 'ROALCA A')
     .replace(/\b(F\.S\.|F\.C\.|FS|FC|F\.S|F\.C)\b/gi, '')
@@ -267,29 +267,56 @@ function renderResults() {
    ESTADÍSTICAS
 ================================= */
 
+function getPlayerStatRows(kind) {
+  const players = D?.teams?.[team]?.players || [];
+
+  return players.map(p => {
+    const stats = p.stats || {};
+    let value = 0;
+
+    if (kind === "goals") value = stats.gol ?? 0;
+    if (kind === "assists") value = stats.ast ?? 0;
+    if (kind === "cards") value = (stats.ta ?? 0) + (stats.tr ?? 0);
+
+    return {
+      name: p.name,
+      number: p.number,
+      goals: value,
+      value,
+      yellow: stats.ta ?? 0,
+      red: stats.tr ?? 0
+    };
+  }).filter(p => p.value > 0)
+    .sort((a, b) => b.value - a.value || String(a.name).localeCompare(String(b.name), "es"));
+}
+
 function renderStats() {
-  let rows = stat === "goals"
-    ? D.scorersA
-    : stat === "assists"
-      ? D.assistsA
-      : D.cardsA;
+  const sourceKey = stat === "goals" ? "scorers" : stat === "assists" ? "assists" : "cards";
+  const teamKey = sourceKey + team;
+  const legacyTeamA = sourceKey + "A";
+  const savedRows = D?.[teamKey] || (team === "A" ? D?.[legacyTeamA] : null);
+  const rows = Array.isArray(savedRows) ? savedRows : getPlayerStatRows(stat);
+
+  const heading = stat === "goals" ? "GOLES" : stat === "assists" ? "ASISTENCIAS" : "TARJETAS";
+  const valueFor = p => {
+    if (stat === "goals") return p.goals ?? p.value ?? 0;
+    if (stat === "assists") return p.assists ?? p.value ?? 0;
+    if (p.yellow !== undefined || p.red !== undefined) return `TA ${p.yellow ?? 0} · TR ${p.red ?? 0}`;
+    return p.value ?? 0;
+  };
 
   $("#statsTable").innerHTML = rows.length
     ? `
       <table class="statTable">
         <thead>
-          <tr>
-            <th>#</th>
-            <th>JUGADOR</th>
-            <th>${stat === "goals" ? "GOLES" : stat === "assists" ? "ASISTENCIAS" : "TARJETAS"}</th>
-          </tr>
+          <tr><th>#</th><th>JUGADOR</th><th>${heading}</th></tr>
         </thead>
         <tbody>
-          ${rows.map((p,i) => `
+          ${rows.map((p, i) => `
             <tr>
-              <td class="rank">${i+1}</td>
+              <td class="rank">${i + 1}</td>
               <td>${p.name} <small style="color:var(--muted)">#${p.number}</small></td>
-              <td>${stat === "goals" ? p.goals : p.value ?? 0}</td>
+              <td>${valueFor(p)}</td>
             </tr>
           `).join("")}
         </tbody>
@@ -298,8 +325,8 @@ function renderStats() {
     : '<div class="empty">Esta estadística todavía no tiene datos confirmados para publicar.</div>';
 
   $("#statsNote").textContent = team === "A"
-    ? D.statsNote
-    : "Estadísticas de Roalca B pendientes de recibir.";
+    ? (D?.statsNote || "Estadísticas de Roalca FS A · Temporada 2026/27.")
+    : (D?.statsNoteB || "Estadísticas de Roalca FS B · Temporada 2026/27.");
 }
 
 /* =================================
@@ -362,6 +389,16 @@ $$("[data-stat]").forEach(b =>
   b.onclick = () => {
     stat = b.dataset.stat;
     $$("[data-stat]").forEach(x =>
+      x.classList.toggle("active", x === b)
+    );
+    renderStats();
+  }
+);
+
+$$("[data-stat-team]").forEach(b =>
+  b.onclick = () => {
+    team = b.dataset.statTeam;
+    $$("[data-stat-team]").forEach(x =>
       x.classList.toggle("active", x === b)
     );
     renderStats();
