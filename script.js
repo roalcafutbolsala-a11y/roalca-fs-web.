@@ -296,9 +296,13 @@ function renderStats() {
   const legacyTeamA = sourceKey + "A";
   const savedRows = D?.[teamKey] || (team === "A" ? D?.[legacyTeamA] : null);
   const rows = (
-  Array.isArray(savedRows) && savedRows.length > 0
-    ? savedRows
-    : getPlayerStatRows(stat)
+  team === "A" && stat !== "goals"
+    ? getPlayerStatRows(stat)
+    : (
+        Array.isArray(savedRows) && savedRows.length > 0
+          ? savedRows
+          : getPlayerStatRows(stat)
+      )
 )
   .filter(p => {
     if (stat !== "goals") return true;
