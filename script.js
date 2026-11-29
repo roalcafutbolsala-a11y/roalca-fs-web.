@@ -319,7 +319,7 @@ function renderStats() {
   const valueFor = p => {
     if (stat === "goals") return p.goals ?? p.value ?? 0;
     if (stat === "assists") return p.assists ?? p.value ?? 0;
-    if (p.yellow !== undefined || p.red !== undefined) return `TA ${p.yellow ?? 0} · TR ${p.red ?? 0}`;
+    if (p.yellow !== undefined || p.red !== undefined) return `🟨 ${p.yellow ?? 0} · 🟥 ${p.red ?? 0}`;
     return p.value ?? 0;
   };
 
