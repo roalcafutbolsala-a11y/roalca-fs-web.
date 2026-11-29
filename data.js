@@ -323,7 +323,7 @@ window.ROALCA_DATA = {
       {
         "home": "GAGO,S PIZZA-IMPALA TATOO",
         "away": "WWW.ROALCAFUTBOLSALA.COM",
-        "homeScore": 3,
+        "homeScore": 2,
         "awayScore": 2
       },
       {
@@ -941,26 +941,26 @@ window.ROALCA_DATA = {
       {
         "home": "C.D SORDOS DE COSLADA",
         "away": "CENTOLLOS FURIOSOS",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 4,
+        "awayScore": 3
       },
       {
         "home": "TEAM PPLU",
         "away": "DESDE CERO F.C",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 1,
+        "awayScore": 2
       },
       {
         "home": "SPARTA CALATRAVA FOOTBALL CLUB",
         "away": "ROUSILLON",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 8,
+        "awayScore": 2
       },
       {
         "home": "LOS CREKIS",
         "away": "TALLERES LIJAI PIM PAM F.S",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 1,
+        "awayScore": 11
       },
       {
         "home": "CUBATASARAY F.C",
@@ -971,8 +971,8 @@ window.ROALCA_DATA = {
       {
         "home": "WWW.ROALCAFUTBOLSALA.COM \"B\"",
         "away": "CASTILLA 2.0 LAST DANCE",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 4,
+        "awayScore": 1
       }
     ]
   },
@@ -983,26 +983,26 @@ window.ROALCA_DATA = {
       {
         "home": "CENTOLLOS FURIOSOS",
         "away": "WWW.ROALCAFUTBOLSALA.COM \"B\"",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 3,
+        "awayScore": 4
       },
       {
         "home": "DESDE CERO F.C",
         "away": "C.D SORDOS DE COSLADA",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 4,
+        "awayScore": 3
       },
       {
         "home": "ROUSILLON",
         "away": "TEAM PPLU",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 1,
+        "awayScore": 7
       },
       {
         "home": "TALLERES LIJAI PIM PAM F.S",
         "away": "SPARTA CALATRAVA FOOTBALL CLUB",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 2,
+        "awayScore": 7
       },
       {
         "home": "TOIS",
@@ -1025,20 +1025,20 @@ window.ROALCA_DATA = {
       {
         "home": "CENTOLLOS FURIOSOS",
         "away": "DESDE CERO F.C",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 3,
+        "awayScore": 4
       },
       {
         "home": "C.D SORDOS DE COSLADA",
         "away": "ROUSILLON",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 2,
+        "awayScore": 7
       },
       {
         "home": "TEAM PPLU",
         "away": "TALLERES LIJAI PIM PAM F.S",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 10,
+        "awayScore": 3
       },
       {
         "home": "SPARTA CALATRAVA FOOTBALL CLUB",
@@ -1049,14 +1049,14 @@ window.ROALCA_DATA = {
       {
         "home": "LOS CREKIS",
         "away": "CASTILLA 2.0 LAST DANCE",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 2,
+        "awayScore": 5
       },
       {
         "home": "WWW.ROALCAFUTBOLSALA.COM \"B\"",
         "away": "CUBATASARAY F.C",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 3,
+        "awayScore": 1
       }
     ]
   },
@@ -1067,20 +1067,20 @@ window.ROALCA_DATA = {
       {
         "home": "DESDE CERO F.C",
         "away": "WWW.ROALCAFUTBOLSALA.COM \"B\"",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 1,
+        "awayScore": 2
       },
       {
         "home": "ROUSILLON",
         "away": "CENTOLLOS FURIOSOS",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 2,
+        "awayScore": 1
       },
       {
         "home": "TALLERES LIJAI PIM PAM F.S",
         "away": "C.D SORDOS DE COSLADA",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 4,
+        "awayScore": 7
       },
       {
         "home": "TOIS",
@@ -1091,14 +1091,14 @@ window.ROALCA_DATA = {
       {
         "home": "CASTILLA 2.0 LAST DANCE",
         "away": "SPARTA CALATRAVA FOOTBALL CLUB",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 0,
+        "awayScore": 6
       },
       {
         "home": "CUBATASARAY F.C",
         "away": "LOS CREKIS",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 8,
+        "awayScore": 2
       }
     ]
   },
