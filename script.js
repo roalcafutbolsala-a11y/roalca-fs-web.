@@ -105,7 +105,7 @@ function renderPlayers() {
           <div><span>PJ</span><strong>${p.stats?.pj ?? 0}</strong></div>
           <div>
             <span>${p.position === "Portero" ? "G.E" : "GOL"}</span>
-            <strong>${p.stats?.gol ?? 0}</strong>
+            <strong>${p.position === "Portero" ? -Math.abs(p.stats?.gol ?? 0) : (p.stats?.gol ?? 0)}</strong>
           </div>
           <div><span>AST</span><strong>${p.stats?.ast ?? 0}</strong></div>
           <div><span>TA</span><strong>${p.stats?.ta ?? 0}</strong></div>
