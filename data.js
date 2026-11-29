@@ -215,32 +215,32 @@ window.ROALCA_DATA = {
       {
         "home": "CDE DEVILS R.M ESTUDIO DE ARQUITECTURA",
         "away": "CLUB INDEPENDIENTE F.S.",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 1,
+        "awayScore": 3
       },
       {
         "home": "ROCKET-DENAPOLE FC.F",
         "away": "GAGO,S PIZZA-IMPALA TATOO",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 2,
+        "awayScore": 4
       },
       {
         "home": "LA BORDALETA",
         "away": "PERLITAS UNITED",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 10,
+        "awayScore": 4
       },
       {
         "home": "EUROCOSLADA FS",
         "away": "SERESANT F.S",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 1,
+        "awayScore": 2
       },
       {
         "home": "WWW.ROALCAFUTBOLSALA.COM",
         "away": "CHARNALS F.C",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 8,
+        "awayScore": 1
       }
     ]
   },
@@ -251,32 +251,32 @@ window.ROALCA_DATA = {
       {
         "home": "CLUB INDEPENDIENTE F.S.",
         "away": "WWW.ROALCAFUTBOLSALA.COM",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 3,
+        "awayScore": 5
       },
       {
         "home": "GAGO,S PIZZA-IMPALA TATOO",
         "away": "CDE DEVILS R.M ESTUDIO DE ARQUITECTURA",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 3,
+        "awayScore": 3
       },
       {
         "home": "PERLITAS UNITED",
         "away": "ROCKET-DENAPOLE FC.F",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 2,
+        "awayScore": 1
       },
       {
         "home": "SERESANT F.S",
         "away": "LA BORDALETA",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 6,
+        "awayScore": 0
       },
       {
         "home": "CHARNALS F.C",
         "away": "EUROCOSLADA FS",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 4,
+        "awayScore": 1
       }
     ]
   },
@@ -287,32 +287,32 @@ window.ROALCA_DATA = {
       {
         "home": "CLUB INDEPENDIENTE F.S.",
         "away": "GAGO,S PIZZA-IMPALA TATOO",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 2,
+        "awayScore": 5
       },
       {
         "home": "CDE DEVILS R.M ESTUDIO DE ARQUITECTURA",
         "away": "PERLITAS UNITED",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 2,
+        "awayScore": 1
       },
       {
         "home": "ROCKET-DENAPOLE FC.F",
         "away": "SERESANT F.S",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 4,
+        "awayScore": 3
       },
       {
         "home": "LA BORDALETA",
         "away": "CHARNALS F.C",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 3,
+        "awayScore": 2
       },
       {
         "home": "WWW.ROALCAFUTBOLSALA.COM",
         "away": "EUROCOSLADA FS",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 9,
+        "awayScore": 6
       }
     ]
   },
@@ -323,38 +323,38 @@ window.ROALCA_DATA = {
       {
         "home": "GAGO,S PIZZA-IMPALA TATOO",
         "away": "WWW.ROALCAFUTBOLSALA.COM",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 3,
+        "awayScore": 2
       },
       {
         "home": "PERLITAS UNITED",
         "away": "CLUB INDEPENDIENTE F.S.",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 4,
+        "awayScore": 4
       },
       {
         "home": "SERESANT F.S",
         "away": "CDE DEVILS R.M ESTUDIO DE ARQUITECTURA",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 3,
+        "awayScore": 3
       },
       {
         "home": "CHARNALS F.C",
         "away": "ROCKET-DENAPOLE FC.F",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 0,
+        "awayScore": 6
       },
       {
         "home": "EUROCOSLADA FS",
         "away": "LA BORDALETA",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 3,
+        "awayScore": 8
       }
     ]
   },
   {
     "round": 5,
-    "date": "28/11/2026",
+    "date": "19/12/2026",
     "matches": [
       {
         "home": "GAGO,S PIZZA-IMPALA TATOO",
