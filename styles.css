@@ -504,26 +504,29 @@ body:has(#plantilla:target) main > .selector {
   margin-bottom: 22px;
 }
 
-/* MENU INFERIOR: 6 ACCESOS EN 2 FILAS */
+/* MENU INFERIOR: 5 ACCESOS EN UNA SOLA FILA */
 .bottom-nav {
-  display: grid !important;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  grid-template-rows: repeat(2, 1fr) !important;
-  height: 112px !important;
-  padding: 8px 5px !important;
-  gap: 4px !important;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  justify-content: space-around !important;
+  align-items: center !important;
+  height: 76px !important;
+  padding: 5px 3px !important;
+  gap: 0 !important;
 }
 
 .bottom-nav a {
+  flex: 1 1 20% !important;
   min-width: 0 !important;
-  width: 100% !important;
+  width: 20% !important;
   height: 100% !important;
   display: flex !important;
   flex-direction: column !important;
   justify-content: center !important;
   align-items: center !important;
-  gap: 3px !important;
-  font-size: 9px !important;
+  gap: 4px !important;
+  font-size: 8px !important;
   line-height: 1.1 !important;
   white-space: nowrap !important;
 }
@@ -533,5 +536,5 @@ body:has(#plantilla:target) main > .selector {
 }
 
 body {
-  padding-bottom: 140px !important;
+  padding-bottom: 100px !important;
 }
