@@ -193,7 +193,7 @@ function crestHtml(name) {
    CALENDARIO
 ================================= */
 
-function renderFixtures() {const fixtureDetails = {
+const fixtureDetails = {
   A: {
     1: [
       ["17/10/2026", "19:30", "Valleaguado P-2"],
