@@ -291,6 +291,44 @@ function getPlayerStatRows(kind) {
 }
 
 function renderStats() {
+    if (stat === "zamoras") {
+    const porteros = (D.teams[team]?.players || [])
+      .filter(p => p.position === "Portero")
+      .map(p => ({
+        ...p,
+        encajados: Math.abs(Number(p.stats?.gol ?? 0)),
+        partidos: p.stats?.pj ?? 0
+      }))
+      .sort((a, b) => a.encajados - b.encajados);
+
+    $("#statsTable").innerHTML = porteros.length
+      ? `<table class="statTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>PORTERO</th>
+              <th>PJ</th>
+              <th>G.E</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${porteros.map((p, i) => `
+              <tr>
+                <td class="rank">${i + 1}</td>
+                <td>${p.name} <small style="color:var(--muted)">#${p.number}</small></td>
+                <td>${p.partidos}</td>
+                <td><strong>${p.encajados}</strong></td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>`
+      : '<div class="empty">Todavía no hay porteros cargados.</div>';
+
+    $("#statsNote").textContent =
+      `Zamoras de Roalca FS ${team} · Temporada 2026/27.`;
+
+    return;
+    } 
   const sourceKey = stat === "goals" ? "scorers" : stat === "assists" ? "assists" : "cards";
   const teamKey = sourceKey + team;
   const legacyTeamA = sourceKey + "A";
