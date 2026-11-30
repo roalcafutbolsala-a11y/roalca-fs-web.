@@ -380,9 +380,8 @@ function renderStats() {
     `
     : '<div class="empty">Esta estadística todavía no tiene datos confirmados para publicar.</div>';
 
-  $("#statsNote").textContent = team === "A"
-    ? (D?.statsNote || "Estadísticas de Roalca FS A · Temporada 2026/27.")
-    : (D?.statsNoteB || "Estadísticas de Roalca FS B · Temporada 2026/27.");
+  $("#statsNote").textContent =
+  `Estadísticas de Roalca FS ${team} · Temporada 2026/27.`;
 }
 
 /* =================================
