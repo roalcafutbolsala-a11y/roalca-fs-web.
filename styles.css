@@ -538,3 +538,35 @@ body:has(#plantilla:target) main > .selector {
 body {
   padding-bottom: 100px !important;
 }
+/* =================================
+   CALENDARIO - DATOS EN UNA LINEA
+================================= */
+
+.fixtureMeta {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  width: 100% !important;
+  padding: 9px 4px 2px !important;
+  font-size: 11px !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+}
+
+.fixtureMeta span {
+  display: inline-flex !important;
+  align-items: center !important;
+  white-space: nowrap !important;
+  font-size: 11px !important;
+  flex-shrink: 0 !important;
+}
+
+.fixtureMeta span:last-child {
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  min-width: 0 !important;
+}
