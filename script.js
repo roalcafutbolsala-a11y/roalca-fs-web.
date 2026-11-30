@@ -193,52 +193,136 @@ function crestHtml(name) {
    CALENDARIO
 ================================= */
 
+function renderFixtures() {const fixtureDetails = {
+  A: {
+    1: [
+      ["17/10/2026", "19:30", "Valleaguado P-2"],
+      ["18/10/2026", "18:45", "Justo Gómez Salto"],
+      ["18/10/2026", "17:45", "Justo Gómez Salto"],
+      ["18/10/2026", "12:15", "Valleaguado P-2"],
+      ["17/10/2026", "18:30", "Valleaguado P-2"]
+    ],
+    2: [
+      ["25/10/2026", "09:30", "Justo Gómez Salto"],
+      ["24/10/2026", "16:45", "Valleaguado P-2"],
+      ["24/10/2026", "18:00", "Valleaguado P-2"],
+      ["24/10/2026", "19:00", "Valleaguado P-2"],
+      ["25/10/2026", "19:15", "El Cerro"]
+    ],
+    3: [
+      ["08/11/2026", "19:15", "Camino de la Huerta"],
+      ["07/11/2026", "18:15", "Valleaguado P-3"],
+      ["08/11/2026", "16:00", "Valleaguado P-2"],
+      ["08/11/2026", "16:30", "Justo Gómez Salto"],
+      ["07/11/2026", "19:15", "Valleaguado P-3"]
+    ],
+    4: [
+      ["14/11/2026", "17:15", "El Cerro"],
+      ["14/11/2026", "19:45", "Valleaguado P-3"],
+      ["14/11/2026", "16:00", "El Cerro"],
+      ["15/11/2026", "19:15", "El Cerro"],
+      ["15/11/2026", "11:00", "El Cerro"]
+    ]
+  },
+  B: {
+    1: [
+      ["17/10/2026", "16:00", "Valleaguado P-3"],
+      ["18/10/2026", "16:00", "Camino de la Huerta"],
+      ["18/10/2026", "12:30", "Camino de la Huerta"],
+      ["18/10/2026", "15:00", "Camino de la Huerta"],
+      ["17/10/2026", "17:30", "Camino de la Huerta"],
+      ["18/10/2026", "11:30", "Camino de la Huerta"]
+    ],
+    2: [
+      ["25/10/2026", "12:45", "El Cerro"],
+      ["24/10/2026", "17:00", "Camino de la Huerta"],
+      ["24/10/2026", "16:00", "Camino de la Huerta"],
+      ["24/10/2026", "15:00", "Camino de la Huerta"],
+      ["25/10/2026", "19:15", "Camino de la Huerta"],
+      ["25/10/2026", "20:15", "Camino de la Huerta"]
+    ],
+    3: [
+      ["08/11/2026", "11:30", "El Cerro"],
+      ["08/11/2026", "18:45", "El Cerro"],
+      ["08/11/2026", "16:30", "El Cerro"],
+      null,
+      ["08/11/2026", "17:30", "El Cerro"],
+      ["08/11/2026", "12:30", "El Cerro"]
+    ],
+    4: [
+      ["14/11/2026", "17:00", "Camino de la Huerta"],
+      ["14/11/2026", "18:00", "Camino de la Huerta"],
+      ["14/11/2026", "19:00", "Camino de la Huerta"],
+      null,
+      ["15/11/2026", "17:15", "Valleaguado P-2"],
+      ["14/11/2026", "20:00", "Camino de la Huerta"]
+    ]
+  }
+};
 function renderFixtures() {
-  const sel = $('#roundFilter');
-  const all = agendaTeam === 'A' ? D.fixturesA : D.fixturesB;
-  let rounds = all || [];
-  let previous = sel.value;
+  const sel = $("#roundFilter");
+  const all = agendaTeam === "A" ? D.fixturesA : D.fixturesB;
+  const rounds = all || [];
+  const previous = sel.value;
 
   sel.innerHTML = rounds.map(f =>
     `<option value="${f.round}">Jornada ${f.round}</option>`
-  ).join('');
+  ).join("");
 
   sel.value = rounds.some(f => String(f.round) === previous)
     ? previous
-    : (rounds.length ? '1' : '');
+    : (rounds.length ? "1" : "");
 
-  let chosen = sel.value;
-  let round = rounds.find(f => String(f.round) === chosen);
+  const round = rounds.find(f => String(f.round) === sel.value);
 
-  let matches = round
-    ? round.matches.filter(m =>
-        agendaMode === 'todos' || isRoalca(m.home) || isRoalca(m.away)
-      )
+  const matches = round
+    ? round.matches
+        .map((m, index) => ({ ...m, index }))
+        .filter(m =>
+          agendaMode === "todos" ||
+          isRoalca(m.home) ||
+          isRoalca(m.away)
+        )
     : [];
 
-  $('#fixtures').innerHTML = matches.length
-    ? `<div class="fixtureRoundHead"><b>JORNADA ${round.round}</b><span>${round.date}</span></div>` +
+  $("#fixtures").innerHTML = matches.length
+    ? `<div class="fixtureRoundHead">
+         <b>JORNADA ${round.round}</b>
+         <span>${round.date}</span>
+       </div>` +
       matches.map(m => {
-        let home = isRoalca(m.home);
-        let away = isRoalca(m.away);
-        let score = m.homeScore !== null && m.homeScore !== undefined
+        const home = isRoalca(m.home);
+        const away = isRoalca(m.away);
+        const score = m.homeScore !== null && m.homeScore !== undefined
           ? `${m.homeScore} - ${m.awayScore}`
-          : 'VS';
+          : "VS";
+
+        const detail = fixtureDetails[agendaTeam]?.[round.round]?.[m.index];
 
         return `
           <article class="fixture">
-            <div class="fixtureTeam ${home ? 'roalcaTeam' : ''}">
+            <div class="fixtureTeam ${home ? "roalcaTeam" : ""}">
               <span class="teamCrest">${crestHtml(m.home)}</span>
               <b>${shortName(m.home)}</b>
             </div>
+
             <div class="fixtureScore">${score}</div>
-            <div class="fixtureTeam away ${away ? 'roalcaTeam' : ''}">
+
+            <div class="fixtureTeam away ${away ? "roalcaTeam" : ""}">
               <b>${shortName(m.away)}</b>
               <span class="teamCrest">${crestHtml(m.away)}</span>
             </div>
+
+            ${detail ? `
+              <div class="fixtureMeta">
+                <span>📅 ${detail[0]}</span>
+                <span>🕒 ${detail[1]} h</span>
+                <span>📍 ${detail[2]}</span>
+              </div>
+            ` : ""}
           </article>
         `;
-      }).join('')
+      }).join("")
     : '<div class="empty">No hay partidos para esta jornada.</div>';
 }
 
