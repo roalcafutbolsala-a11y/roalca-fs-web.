@@ -375,8 +375,78 @@ function renderFixtures() {
       }).join('')
     : '<div class="empty">No hay partidos para esta jornada.</div>';
 }
+ 
 
 /* =================================
+   PRÓXIMOS PARTIDOS EN INICIO
+================================= */
+
+function renderHomeNextMatches() {
+  const container = $("#homeNextMatches");
+  if (!container) return;
+
+  const teams = [
+    { key: "A", name: "ROALCA FS A", color: "pink" },
+    { key: "B", name: "ROALCA FS B", color: "green" }
+  ];
+
+  container.innerHTML = teams.map(teamInfo => {
+    const round = getCurrentOrNextRound(teamInfo.key);
+    if (!round) return "";
+
+    const fixture = getRoundRoalcaFixture(teamInfo.key, round);
+    if (!fixture) return "";
+
+    const match = fixture.match;
+    const detail = fixture.detail;
+
+    const homeScore = match.homeScore;
+    const awayScore = match.awayScore;
+
+    const score = homeScore !== null && homeScore !== undefined
+      ? `${homeScore} - ${awayScore ?? 0}`
+      : "VS";
+
+    const date = detail?.[0] || round.date || "";
+    const time = detail?.[1] || "";
+    const venue = detail?.[2] || "";
+
+    return `
+      <article class="homeNextCard ${teamInfo.color}">
+        <div class="homeNextCardHead">
+          <b>${teamInfo.name}</b>
+          <span>JORNADA ${round.round}</span>
+        </div>
+
+        <div class="homeNextMatch">
+          <div class="homeNextTeam">
+            <span class="homeNextCrest">${crestHtml(match.home)}</span>
+            <b>${shortName(match.home)}</b>
+          </div>
+
+          <strong class="homeNextScore">${score}</strong>
+
+          <div class="homeNextTeam">
+            <span class="homeNextCrest">${crestHtml(match.away)}</span>
+            <b>${shortName(match.away)}</b>
+          </div>
+        </div>
+
+        <div class="homeNextMeta">
+          ${date ? `<span>📅 ${date}</span>` : ""}
+          ${time ? `<span>🕒 ${time} h</span>` : ""}
+          ${venue ? `<span>📍 ${venue}</span>` : ""}
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  if (!container.innerHTML.trim()) {
+    container.innerHTML =
+      '<div class="empty">Todavía no hay próximos partidos disponibles.</div>';
+  }
+}
+ /* =================================
    RESULTADOS
 ================================= */
 
