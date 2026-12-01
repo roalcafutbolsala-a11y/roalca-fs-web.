@@ -255,3 +255,166 @@ body:has(#plantilla:target) main > .selector {
  .homeMatchTeam strong { font-size:10px; }
  .homeMatchScore { font-size:28px; }
 }
+/* =================================
+   CLASIFICACIONES ROALCA A Y B
+================================= */
+
+.classificationBlock {
+  width: 100%;
+  margin-top: 35px;
+  padding: 20px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.classificationTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.classificationTitle h3 {
+  font-size: 25px;
+  margin: 8px 0;
+}
+
+.classificationTitle img {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+  flex: 0 0 55px;
+}
+
+.classificationTableWrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.classificationTable {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  font-size: 11px;
+  text-align: center;
+}
+
+.classificationTable th {
+  padding: 13px 9px;
+  color: var(--muted);
+  font-size: 9px;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--line);
+}
+
+.classificationTable td {
+  padding: 12px 9px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.classificationTable .teamColumn {
+  text-align: left;
+  min-width: 190px;
+}
+
+.classificationTeam {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-align: left;
+  font-weight: 800;
+}
+
+.classificationCrest {
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  flex: 0 0 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--panel2);
+  font-size: 9px;
+  font-weight: 900;
+}
+
+.classificationCrest img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 30px;
+  max-height: 30px;
+  object-fit: contain;
+}
+
+.classificationTable .points {
+  color: var(--pink);
+  font-weight: 900;
+}
+
+.roalcaClassificationRow {
+  background: #ff168b12;
+  font-weight: 900;
+}
+
+.classificationB .roalcaClassificationRow {
+  background: #43b66b12;
+}
+
+.formList {
+  display: flex;
+  justify-content: center;
+  gap: 3px;
+}
+
+.formResult {
+  width: 19px;
+  height: 19px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 4px;
+  font-size: 9px;
+  font-weight: 900;
+}
+
+.formResult.win {
+  background: #168b48;
+  color: white;
+}
+
+.formResult.draw {
+  background: #d69a19;
+  color: white;
+}
+
+.formResult.loss {
+  background: #c73545;
+  color: white;
+}
+
+@media (max-width: 650px) {
+  .classificationBlock {
+    padding: 13px 9px;
+    margin-top: 25px;
+  }
+
+  .classificationTitle h3 {
+    font-size: 22px;
+  }
+
+  .classificationTitle img {
+    width: 43px;
+    height: 43px;
+  }
+
+  .classificationTable {
+    min-width: 720px;
+  }
+}
