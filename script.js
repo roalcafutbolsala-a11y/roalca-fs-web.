@@ -1,4 +1,3 @@
-
 const D = window.ROALCA_DATA;
 
 let team = "A";
@@ -6,12 +5,6 @@ let position = "Todos";
 let agendaTeam = "A";
 let agendaMode = "roalca";
 let stat = "goals";
-
-// Guarda la jornada elegida manualmente para cada equipo.
-const selectedRoundByTeam = {
-  A: null,
-  B: null
-};
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -54,14 +47,11 @@ function renderClassification(target, rows) {
 
   container.innerHTML = rows.map((r, i) => {
     const isRoalca = isRoalcaTeam(r.name);
-
     const form = (r.form || []).map(result => {
       const label = result === "G" ? "Victoria" :
                     result === "E" ? "Empate" : "Derrota";
-
       const cls = result === "G" ? "win" :
                   result === "E" ? "draw" : "loss";
-
       return `<span class="formResult ${cls}" title="${label}">${result}</span>`;
     }).join("");
 
@@ -108,19 +98,15 @@ function renderPlayers() {
         ? `<img src="${p.photo}" alt="${p.name}" loading="lazy">`
         : `<div class="avatar">${p.number}</div>`
       }
-
       <div class="playerInfo">
         <small>#${String(p.number).padStart(2,"0")} · ${p.position.toUpperCase()}</small>
         <h3>${p.name}</h3>
-
         <div class="playerStats">
           <div><span>PJ</span><strong>${p.stats?.pj ?? 0}</strong></div>
-
           <div>
             <span>${p.position === "Portero" ? "G.E" : "GOL"}</span>
             <strong>${p.position === "Portero" ? -Math.abs(p.stats?.gol ?? 0) : (p.stats?.gol ?? 0)}</strong>
           </div>
-
           <div><span>AST</span><strong>${p.stats?.ast ?? 0}</strong></div>
           <div><span>TA</span><strong>${p.stats?.ta ?? 0}</strong></div>
           <div><span>TR</span><strong>${p.stats?.tr ?? 0}</strong></div>
@@ -156,7 +142,7 @@ function initials(name) {
 }
 
 function isRoalca(name) {
-  return String(name || "").includes('WWW.ROALCAFUTBOLSALA.COM');
+  return name.includes('WWW.ROALCAFUTBOLSALA.COM');
 }
 
 function isRoalcaTeam(name) {
@@ -164,7 +150,7 @@ function isRoalcaTeam(name) {
 }
 
 function crestPath(name) {
-  const n = String(name || "").toLowerCase();
+  const n = name.toLowerCase();
 
   if (isRoalca(name)) return "escudo-roalca.png";
 
@@ -193,13 +179,11 @@ function crestPath(name) {
   ];
 
   const encontrado = escudos.find(e => n.includes(e[0]));
-
   return encontrado ? "assets/escudos/" + encontrado[1] : "";
 }
 
 function crestHtml(name) {
   const path = crestPath(name);
-
   return path
     ? `<img src="${path}" alt="${shortName(name)}">`
     : initials(name);
@@ -240,7 +224,6 @@ const fixtureDetails = {
       ["15/11/2026", "11:00", "El Cerro"]
     ]
   },
-
   B: {
     1: [
       ["17/10/2026", "16:00", "Valleaguado P-3"],
@@ -276,129 +259,131 @@ const fixtureDetails = {
     ]
   }
 };
+/* =================================
+   PRÓXIMOS PARTIDOS EN PORTADA
+   Edita aquí los marcadores cuando termine cada encuentro.
+   Ejemplo: A: { 6: { homeScore: 3, awayScore: 2 } }
+================================= */
+const homeMatchResults = {
+  A: {},
+  B: {}
+};
+const selectedRoundByTeam = { A: null, B: null };
 
-/* Convierte fechas DD/MM/AAAA en fechas comparables. */
 function parseFixtureDate(value) {
   if (!value) return null;
-
-  const match = String(value).match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
-  if (!match) return null;
-
-  const day = Number(match[1]);
-  const month = Number(match[2]) - 1;
-  const year = Number(match[3]);
-
-  const date = new Date(year, month, day);
-  date.setHours(0, 0, 0, 0);
-
-  return Number.isNaN(date.getTime()) ? null : date;
+  const parts = String(value).split('/').map(Number);
+  if (parts.length !== 3 || parts.some(Number.isNaN)) return null;
+  return new Date(parts[2], parts[1] - 1, parts[0], 23, 59, 59, 999);
 }
 
-/* Busca la próxima jornada que todavía no ha comenzado. */
-function getNextRound(rounds) {
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
+function getRoalcaMatch(round) {
+  if (!round || !Array.isArray(round.matches)) return null;
+  const index = round.matches.findIndex(m => isRoalca(m.home) || isRoalca(m.away));
+  return index < 0 ? null : { ...round.matches[index], index };
+}
 
-  const upcoming = rounds
-    .map(round => ({
-      round,
-      date: parseFixtureDate(round.date)
-    }))
-    .filter(item => item.date && item.date >= today)
-    .sort((a, b) => a.date - b.date);
-
-  if (upcoming.length) {
-    return String(upcoming[0].round.round);
+function getMatchTiming(teamKey, round, match) {
+  const detail = fixtureDetails[teamKey]?.[round.round]?.[match.index] || null;
+  const dateText = detail?.[0] || round.date || '';
+  const date = parseFixtureDate(dateText);
+  if (date && detail?.[1]) {
+    const [hour, minute] = detail[1].split(':').map(Number);
+    date.setHours(hour || 0, minute || 0, 0, 0);
   }
+  return { detail, dateText, date };
+}
 
-  // Si ya terminó toda la competición, mostramos la última jornada.
-  if (rounds.length) {
-    return String(rounds[rounds.length - 1].round);
-  }
+function getCurrentOrNextRound(teamKey) {
+  const rounds = (teamKey === 'A' ? D.fixturesA : D.fixturesB) || [];
+  const now = new Date();
+  const fixtures = rounds.map(round => {
+    const match = getRoalcaMatch(round);
+    if (!match) return null;
+    const timing = getMatchTiming(teamKey, round, match);
+    return { round, match, ...timing };
+  }).filter(Boolean).filter(item => item.date);
 
-  return "";
+  if (!fixtures.length) return null;
+  fixtures.sort((a, b) => a.date - b.date);
+
+  // Mantiene el encuentro hasta 48 horas después de su fecha/hora.
+  const stillInWindow = fixtures.find(item => {
+    const expiry = new Date(item.date.getTime() + 48 * 60 * 60 * 1000);
+    return now >= item.date && now <= expiry;
+  });
+  if (stillInWindow) return stillInWindow;
+
+  const upcoming = fixtures.find(item => item.date > now);
+  return upcoming || fixtures[fixtures.length - 1];
+}
+
+function renderHomeNextMatches() {
+  const container = $('#homeNextMatches');
+  if (!container) return;
+
+  container.innerHTML = ['A', 'B'].map(teamKey => {
+    const item = getCurrentOrNextRound(teamKey);
+    if (!item) return `<article class="homeMatchCard homeMatch${teamKey}"><p class="eyebrow">ROALCA FS ${teamKey}</p><p class="homeMatchUnavailable">Calendario pendiente de cargar.</p></article>`;
+
+    const { round, match, detail, dateText } = item;
+    const scores = homeMatchResults[teamKey]?.[round.round] || { homeScore: 0, awayScore: 0 };
+    const home = isRoalca(match.home);
+    const homeName = shortName(match.home);
+    const awayName = shortName(match.away);
+    const meta = [dateText ? `📅 ${dateText}` : '', detail?.[1] ? `🕒 ${detail[1]} h` : '', detail?.[2] ? `📍 ${detail[2]}` : ''].filter(Boolean).join(' · ');
+
+    return `
+      <article class="homeMatchCard homeMatch${teamKey}">
+        <div class="homeMatchTop"><span>ROALCA FS ${teamKey}</span><b>JORNADA ${round.round}</b></div>
+        <div class="homeMatchTeams">
+          <div class="homeMatchTeam ${home ? 'isRoalca' : ''}"><span class="homeMatchCrest">${crestHtml(match.home)}</span><strong>${homeName}</strong></div>
+          <div class="homeMatchScore">${scores.homeScore ?? 0} <i>–</i> ${scores.awayScore ?? 0}</div>
+          <div class="homeMatchTeam away ${!home ? 'isRoalca' : ''}"><span class="homeMatchCrest">${crestHtml(match.away)}</span><strong>${awayName}</strong></div>
+        </div>
+        <div class="homeMatchMeta">${meta || 'Horario y pabellón pendientes de confirmar'}</div>
+      </article>
+    `;
+  }).join('');
 }
 
 function renderFixtures() {
-  const sel = $("#roundFilter");
+  const sel = $('#roundFilter');
   if (!sel) return;
+  const rounds = (agendaTeam === 'A' ? D.fixturesA : D.fixturesB) || [];
+  sel.innerHTML = rounds.map(f => `<option value="${f.round}">Jornada ${f.round}</option>`).join('');
 
-  const all = agendaTeam === "A" ? D.fixturesA : D.fixturesB;
-  const rounds = all || [];
-
-  sel.innerHTML = rounds.map(f =>
-    `<option value="${f.round}">Jornada ${f.round}</option>`
-  ).join("");
-
-  const savedRound = selectedRoundByTeam[agendaTeam];
-
-  const savedIsValid = savedRound &&
-    rounds.some(f => String(f.round) === String(savedRound));
-
-  const chosenRound = savedIsValid
-    ? String(savedRound)
-    : getNextRound(rounds);
-
-  sel.value = chosenRound;
-
-  const round = rounds.find(f => String(f.round) === sel.value);
+  const autoRound = getCurrentOrNextRound(agendaTeam)?.round;
+  const saved = selectedRoundByTeam[agendaTeam];
+  const chosen = rounds.some(f => String(f.round) === String(saved))
+    ? String(saved)
+    : (autoRound != null ? String(autoRound) : (rounds.length ? String(rounds[0].round) : ''));
+  sel.value = chosen;
+  const round = rounds.find(f => String(f.round) === chosen);
 
   const matches = round
-    ? round.matches
-        .map((m, index) => ({ ...m, index }))
-        .filter(m =>
-          agendaMode === "todos" ||
-          isRoalca(m.home) ||
-          isRoalca(m.away)
-        )
+    ? round.matches.map((m, index) => ({ ...m, index })).filter(m =>
+        agendaMode === 'todos' || isRoalca(m.home) || isRoalca(m.away)
+      )
     : [];
 
-  $("#fixtures").innerHTML = matches.length
-    ? `
-      <div class="fixtureRoundHead">
-        <b>JORNADA ${round.round}</b>
-        <span>${round.date}</span>
-      </div>
-    ` +
+  $('#fixtures').innerHTML = matches.length
+    ? `<div class="fixtureRoundHead"><b>JORNADA ${round.round}</b><span>${round.date || ''}</span></div>` +
       matches.map(m => {
         const home = isRoalca(m.home);
         const away = isRoalca(m.away);
-
         const score = m.homeScore !== null && m.homeScore !== undefined
-          ? `${m.homeScore} - ${m.awayScore}`
-          : "VS";
-
+          ? `${m.homeScore} - ${m.awayScore}` : 'VS';
         const detail = fixtureDetails[agendaTeam]?.[round.round]?.[m.index];
-
-        // Clase de color para los partidos de Roalca.
-        const roalcaClass = home || away
-          ? (agendaTeam === "A" ? "roalcaMatchA" : "roalcaMatchB")
-          : "";
-
+        const meta = detail ? [detail[0] ? `📅 ${detail[0]}` : '', detail[1] ? `🕒 ${detail[1]} h` : '', detail[2] ? `📍 ${detail[2]}` : ''].filter(Boolean).join(' · ') : '';
         return `
-          <article class="fixture ${roalcaClass}">
-            <div class="fixtureTeam ${home ? "roalcaTeam" : ""}">
-              <span class="teamCrest">${crestHtml(m.home)}</span>
-              <b>${shortName(m.home)}</b>
-            </div>
-
+          <article class="fixture">
+            <div class="fixtureTeam ${home ? 'roalcaTeam' : ''}"><span class="teamCrest">${crestHtml(m.home)}</span><b>${shortName(m.home)}</b></div>
             <div class="fixtureScore">${score}</div>
-
-            <div class="fixtureTeam away ${away ? "roalcaTeam" : ""}">
-              <b>${shortName(m.away)}</b>
-              <span class="teamCrest">${crestHtml(m.away)}</span>
-            </div>
-
-            ${detail ? `
-              <div class="fixtureMeta">
-                <span>📅 ${detail[0]}</span>
-                <span>🕒 ${detail[1]} h</span>
-                <span>📍 ${detail[2]}</span>
-              </div>
-            ` : ""}
-          </article>
-        `;
-      }).join("")
+            <div class="fixtureTeam away ${away ? 'roalcaTeam' : ''}"><b>${shortName(m.away)}</b><span class="teamCrest">${crestHtml(m.away)}</span></div>
+            ${meta ? `<div class="fixtureMeta">${meta}</div>` : ''}
+          </article>`;
+      }).join('')
     : '<div class="empty">No hay partidos para esta jornada.</div>';
 }
 
@@ -451,7 +436,7 @@ function getPlayerStatRows(kind) {
 }
 
 function renderStats() {
-  if (stat === "zamoras") {
+    if (stat === "zamoras") {
     const porteros = (D.teams[team]?.players || [])
       .filter(p => p.position === "Portero")
       .map(p => ({
@@ -488,29 +473,21 @@ function renderStats() {
       `Zamoras de Roalca FS ${team} · Temporada 2026/27.`;
 
     return;
-  }
-
-  const sourceKey = stat === "goals"
-    ? "scorers"
-    : stat === "assists"
-      ? "assists"
-      : "cards";
-
+    } 
+  const sourceKey = stat === "goals" ? "scorers" : stat === "assists" ? "assists" : "cards";
   const teamKey = sourceKey + team;
   const legacyTeamA = sourceKey + "A";
-
-  const savedRows = D?.[teamKey] ||
-    (team === "A" ? D?.[legacyTeamA] : null);
-
+  const savedRows = D?.[teamKey] || (team === "A" ? D?.[legacyTeamA] : null);
   const rows = (
-    team === "A" && stat !== "goals"
-      ? getPlayerStatRows(stat)
-      : (
-          Array.isArray(savedRows) && savedRows.length > 0
-            ? savedRows
-            : getPlayerStatRows(stat)
-        )
-  ).filter(p => {
+  team === "A" && stat !== "goals"
+    ? getPlayerStatRows(stat)
+    : (
+        Array.isArray(savedRows) && savedRows.length > 0
+          ? savedRows
+          : getPlayerStatRows(stat)
+      )
+)
+  .filter(p => {
     if (stat !== "goals") return true;
 
     const player = D.teams[team].players.find(x =>
@@ -521,20 +498,11 @@ function renderStats() {
     return player && player.position !== "Portero";
   });
 
-  const heading = stat === "goals"
-    ? "GOLES"
-    : stat === "assists"
-      ? "ASISTENCIAS"
-      : "TARJETAS";
-
+  const heading = stat === "goals" ? "GOLES" : stat === "assists" ? "ASISTENCIAS" : "TARJETAS";
   const valueFor = p => {
     if (stat === "goals") return p.goals ?? p.value ?? 0;
     if (stat === "assists") return p.assists ?? p.value ?? 0;
-
-    if (p.yellow !== undefined || p.red !== undefined) {
-      return `🟨 ${p.yellow ?? 0} · 🟥 ${p.red ?? 0}`;
-    }
-
+    if (p.yellow !== undefined || p.red !== undefined) return `🟨 ${p.yellow ?? 0} · 🟥 ${p.red ?? 0}`;
     return p.value ?? 0;
   };
 
@@ -542,11 +510,7 @@ function renderStats() {
     ? `
       <table class="statTable">
         <thead>
-          <tr>
-            <th>#</th>
-            <th>JUGADOR</th>
-            <th>${heading}</th>
-          </tr>
+          <tr><th>#</th><th>JUGADOR</th><th>${heading}</th></tr>
         </thead>
         <tbody>
           ${rows.map((p, i) => `
@@ -562,7 +526,7 @@ function renderStats() {
     : '<div class="empty">Esta estadística todavía no tiene datos confirmados para publicar.</div>';
 
   $("#statsNote").textContent =
-    `Estadísticas de Roalca FS ${team} · Temporada 2026/27.`;
+  `Estadísticas de Roalca FS ${team} · Temporada 2026/27.`;
 }
 
 /* =================================
@@ -594,11 +558,9 @@ $$("[data-team]").forEach(b =>
 $$("[data-position]").forEach(b =>
   b.onclick = () => {
     position = b.dataset.position;
-
     $$("[data-position]").forEach(x =>
       x.classList.toggle("active", x === b)
     );
-
     renderPlayers();
   }
 );
@@ -606,11 +568,9 @@ $$("[data-position]").forEach(b =>
 $$("[data-agenda]").forEach(b =>
   b.onclick = () => {
     agendaTeam = b.dataset.agenda;
-
     $$("[data-agenda]").forEach(x =>
       x.classList.toggle("active", x === b)
     );
-
     renderFixtures();
   }
 );
@@ -618,11 +578,9 @@ $$("[data-agenda]").forEach(b =>
 $$("[data-mode]").forEach(b =>
   b.onclick = () => {
     agendaMode = b.dataset.mode;
-
     $$("[data-mode]").forEach(x =>
       x.classList.toggle("active", x === b)
     );
-
     renderFixtures();
   }
 );
@@ -630,11 +588,9 @@ $$("[data-mode]").forEach(b =>
 $$("[data-stat]").forEach(b =>
   b.onclick = () => {
     stat = b.dataset.stat;
-
     $$("[data-stat]").forEach(x =>
       x.classList.toggle("active", x === b)
     );
-
     renderStats();
   }
 );
@@ -642,26 +598,16 @@ $$("[data-stat]").forEach(b =>
 $$("[data-stat-team]").forEach(b =>
   b.onclick = () => {
     team = b.dataset.statTeam;
-
     $$("[data-stat-team]").forEach(x =>
       x.classList.toggle("active", x === b)
     );
-
     renderStats();
   }
 );
 
-// Al cambiar manualmente de jornada, recordamos la elección.
-$("#roundFilter").onchange = () => {
-  selectedRoundByTeam[agendaTeam] = $("#roundFilter").value;
-  renderFixtures();
-};
-
-$("#themeBtn").onclick = () =>
-  document.body.classList.toggle("light");
-
-$("#menuBtn").onclick = () =>
-  $("#nav").classList.toggle("open");
+$("#roundFilter").onchange = () => { selectedRoundByTeam[agendaTeam] = $("#roundFilter").value; renderFixtures(); };
+$("#themeBtn").onclick = () => document.body.classList.toggle("light");
+$("#menuBtn").onclick = () => $("#nav").classList.toggle("open");
 
 $$("nav a").forEach(a =>
   a.onclick = () => $("#nav").classList.remove("open")
@@ -675,6 +621,7 @@ $("#year").textContent = new Date().getFullYear();
 
 renderClassifications();
 renderPlayers();
+renderHomeNextMatches();
 renderFixtures();
 renderResults();
 renderStats();
