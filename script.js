@@ -259,130 +259,119 @@ const fixtureDetails = {
     ]
   }
 };
-/* =================================
-   PRÓXIMOS PARTIDOS EN PORTADA
-   Edita aquí los marcadores cuando termine cada encuentro.
-   Ejemplo: A: { 6: { homeScore: 3, awayScore: 2 } }
-================================= */
-const homeMatchResults = {
-  A: {},
-  B: {}
-};
-const selectedRoundByTeam = { A: null, B: null };
-
-function parseFixtureDate(value) {
-  if (!value) return null;
-  const parts = String(value).split('/').map(Number);
+// Fecha local DD/MM/YYYY, opcionalmente con hora HH:MM.
+function parseFixtureDate(dateText, timeText) {
+  if (!dateText) return null;
+  const parts = String(dateText).split('/').map(Number);
   if (parts.length !== 3 || parts.some(Number.isNaN)) return null;
-  return new Date(parts[2], parts[1] - 1, parts[0], 23, 59, 59, 999);
+  const [day, month, year] = parts;
+  // Si el calendario solo aporta el día, usamos las 00:00 como referencia.
+  // Así la ventana de 48 horas no prolonga una jornada hasta el tercer día.
+  let hours = 0, minutes = 0, seconds = 0;
+  if (timeText) {
+    const timeParts = String(timeText).split(':').map(Number);
+    if (timeParts.length >= 2 && timeParts.every(Number.isFinite)) {
+      hours = timeParts[0];
+      minutes = timeParts[1];
+      seconds = 0;
+    }
+  }
+  return new Date(year, month - 1, day, hours, minutes, seconds, 999);
 }
 
-function getRoalcaMatch(round) {
+function getRoundRoalcaFixture(teamKey, round) {
   if (!round || !Array.isArray(round.matches)) return null;
   const index = round.matches.findIndex(m => isRoalca(m.home) || isRoalca(m.away));
-  return index < 0 ? null : { ...round.matches[index], index };
+  if (index < 0) return null;
+
+  const detail = fixtureDetails[teamKey]?.[round.round]?.[index] || null;
+  const dateText = detail?.[0] || round.date;
+  const timeText = detail?.[1] || null;
+  const scheduledAt = parseFixtureDate(dateText, timeText);
+  if (!scheduledAt) return null;
+
+  return { index, match: round.matches[index], detail, scheduledAt };
 }
 
-function getMatchTiming(teamKey, round, match) {
-  const detail = fixtureDetails[teamKey]?.[round.round]?.[match.index] || null;
-  const dateText = detail?.[0] || round.date || '';
-  const date = parseFixtureDate(dateText);
-  if (date && detail?.[1]) {
-    const [hour, minute] = detail[1].split(':').map(Number);
-    date.setHours(hour || 0, minute || 0, 0, 0);
-  }
-  return { detail, dateText, date };
-}
-
+// Mantiene la jornada durante 48 horas tras el partido y, después,
+// selecciona la siguiente fecha futura disponible.
 function getCurrentOrNextRound(teamKey) {
   const rounds = (teamKey === 'A' ? D.fixturesA : D.fixturesB) || [];
   const now = new Date();
-  const fixtures = rounds.map(round => {
-    const match = getRoalcaMatch(round);
-    if (!match) return null;
-    const timing = getMatchTiming(teamKey, round, match);
-    return { round, match, ...timing };
-  }).filter(Boolean).filter(item => item.date);
+  const fixtures = rounds
+    .map(round => ({ round, fixture: getRoundRoalcaFixture(teamKey, round) }))
+    .filter(item => item.fixture)
+    .sort((a, b) => a.fixture.scheduledAt - b.fixture.scheduledAt);
 
-  if (!fixtures.length) return null;
-  fixtures.sort((a, b) => a.date - b.date);
-
-  // Mantiene el encuentro hasta 48 horas después de su fecha/hora.
-  const stillInWindow = fixtures.find(item => {
-    const expiry = new Date(item.date.getTime() + 48 * 60 * 60 * 1000);
-    return now >= item.date && now <= expiry;
+  const stillInResultWindow = fixtures.find(item => {
+    const endOfWindow = new Date(item.fixture.scheduledAt.getTime() + 48 * 60 * 60 * 1000);
+    return now >= item.fixture.scheduledAt && now <= endOfWindow;
   });
-  if (stillInWindow) return stillInWindow;
+  if (stillInResultWindow) return stillInResultWindow.round;
 
-  const upcoming = fixtures.find(item => item.date > now);
-  return upcoming || fixtures[fixtures.length - 1];
+  const upcoming = fixtures.find(item => item.fixture.scheduledAt > now);
+  if (upcoming) return upcoming.round;
+
+  return fixtures.length ? fixtures[fixtures.length - 1].round : null;
 }
 
-function renderHomeNextMatches() {
-  const container = $('#homeNextMatches');
-  if (!container) return;
-
-  container.innerHTML = ['A', 'B'].map(teamKey => {
-    const item = getCurrentOrNextRound(teamKey);
-    if (!item) return `<article class="homeMatchCard homeMatch${teamKey}"><p class="eyebrow">ROALCA FS ${teamKey}</p><p class="homeMatchUnavailable">Calendario pendiente de cargar.</p></article>`;
-
-    const { round, match, detail, dateText } = item;
-    const scores = homeMatchResults[teamKey]?.[round.round] || { homeScore: 0, awayScore: 0 };
-    const home = isRoalca(match.home);
-    const homeName = shortName(match.home);
-    const awayName = shortName(match.away);
-    const meta = [dateText ? `📅 ${dateText}` : '', detail?.[1] ? `🕒 ${detail[1]} h` : '', detail?.[2] ? `📍 ${detail[2]}` : ''].filter(Boolean).join(' · ');
-
-    return `
-      <article class="homeMatchCard homeMatch${teamKey}">
-        <div class="homeMatchTop"><span>ROALCA FS ${teamKey}</span><b>JORNADA ${round.round}</b></div>
-        <div class="homeMatchTeams">
-          <div class="homeMatchTeam ${home ? 'isRoalca' : ''}"><span class="homeMatchCrest">${crestHtml(match.home)}</span><strong>${homeName}</strong></div>
-          <div class="homeMatchScore">${scores.homeScore ?? 0} <i>–</i> ${scores.awayScore ?? 0}</div>
-          <div class="homeMatchTeam away ${!home ? 'isRoalca' : ''}"><span class="homeMatchCrest">${crestHtml(match.away)}</span><strong>${awayName}</strong></div>
-        </div>
-        <div class="homeMatchMeta">${meta || 'Horario y pabellón pendientes de confirmar'}</div>
-      </article>
-    `;
-  }).join('');
-}
+// La elección manual se conserva mientras la página permanezca abierta.
+const selectedRoundByTeam = { A: null, B: null };
 
 function renderFixtures() {
   const sel = $('#roundFilter');
-  if (!sel) return;
+  const container = $('#fixtures');
+  if (!sel || !container) return;
+
   const rounds = (agendaTeam === 'A' ? D.fixturesA : D.fixturesB) || [];
-  sel.innerHTML = rounds.map(f => `<option value="${f.round}">Jornada ${f.round}</option>`).join('');
+  const previous = selectedRoundByTeam[agendaTeam];
+  const automaticRound = getCurrentOrNextRound(agendaTeam);
+  const defaultRound = previous ?? automaticRound?.round ?? rounds[0]?.round ?? '';
 
-  const autoRound = getCurrentOrNextRound(agendaTeam)?.round;
-  const saved = selectedRoundByTeam[agendaTeam];
-  const chosen = rounds.some(f => String(f.round) === String(saved))
-    ? String(saved)
-    : (autoRound != null ? String(autoRound) : (rounds.length ? String(rounds[0].round) : ''));
-  sel.value = chosen;
-  const round = rounds.find(f => String(f.round) === chosen);
+  sel.innerHTML = rounds.map(round =>
+    `<option value="${round.round}">Jornada ${round.round}</option>`
+  ).join('');
 
+  const validSelection = rounds.some(round => String(round.round) === String(defaultRound));
+  sel.value = validSelection ? String(defaultRound) : (rounds[0] ? String(rounds[0].round) : '');
+  selectedRoundByTeam[agendaTeam] = Number(sel.value) || null;
+
+  const round = rounds.find(item => String(item.round) === sel.value);
   const matches = round
-    ? round.matches.map((m, index) => ({ ...m, index })).filter(m =>
-        agendaMode === 'todos' || isRoalca(m.home) || isRoalca(m.away)
-      )
+    ? round.matches
+        .map((match, index) => ({ ...match, index }))
+        .filter(match => agendaMode === 'todos' || isRoalca(match.home) || isRoalca(match.away))
     : [];
 
-  $('#fixtures').innerHTML = matches.length
+  container.innerHTML = matches.length
     ? `<div class="fixtureRoundHead"><b>JORNADA ${round.round}</b><span>${round.date || ''}</span></div>` +
-      matches.map(m => {
-        const home = isRoalca(m.home);
-        const away = isRoalca(m.away);
-        const score = m.homeScore !== null && m.homeScore !== undefined
-          ? `${m.homeScore} - ${m.awayScore}` : 'VS';
-        const detail = fixtureDetails[agendaTeam]?.[round.round]?.[m.index];
-        const meta = detail ? [detail[0] ? `📅 ${detail[0]}` : '', detail[1] ? `🕒 ${detail[1]} h` : '', detail[2] ? `📍 ${detail[2]}` : ''].filter(Boolean).join(' · ') : '';
-        return `
-          <article class="fixture">
-            <div class="fixtureTeam ${home ? 'roalcaTeam' : ''}"><span class="teamCrest">${crestHtml(m.home)}</span><b>${shortName(m.home)}</b></div>
-            <div class="fixtureScore">${score}</div>
-            <div class="fixtureTeam away ${away ? 'roalcaTeam' : ''}"><b>${shortName(m.away)}</b><span class="teamCrest">${crestHtml(m.away)}</span></div>
-            ${meta ? `<div class="fixtureMeta">${meta}</div>` : ''}
-          </article>`;
+      matches.map(match => {
+        const home = isRoalca(match.home);
+        const away = isRoalca(match.away);
+        const score = match.homeScore !== null && match.homeScore !== undefined
+          ? `${match.homeScore} - ${match.awayScore}`
+          : 'VS';
+        const detail = fixtureDetails[agendaTeam]?.[round.round]?.[match.index];
+        const meta = detail
+          ? `<div class="fixtureMeta">
+               ${detail[0] ? `<span>📅 ${detail[0]}</span>` : ''}
+               ${detail[1] ? `<span>🕒 ${detail[1]} h</span>` : ''}
+               ${detail[2] ? `<span>📍 ${detail[2]}</span>` : ''}
+             </div>`
+          : '';
+
+        return `<article class="fixture">
+          <div class="fixtureTeam ${home ? 'roalcaTeam' : ''}">
+            <span class="teamCrest">${crestHtml(match.home)}</span>
+            <b>${shortName(match.home)}</b>
+          </div>
+          <div class="fixtureScore">${score}</div>
+          <div class="fixtureTeam away ${away ? 'roalcaTeam' : ''}">
+            <b>${shortName(match.away)}</b>
+            <span class="teamCrest">${crestHtml(match.away)}</span>
+          </div>
+          ${meta}
+        </article>`;
       }).join('')
     : '<div class="empty">No hay partidos para esta jornada.</div>';
 }
@@ -605,7 +594,10 @@ $$("[data-stat-team]").forEach(b =>
   }
 );
 
-$("#roundFilter").onchange = () => { selectedRoundByTeam[agendaTeam] = $("#roundFilter").value; renderFixtures(); };
+$("#roundFilter").onchange = () => {
+  selectedRoundByTeam[agendaTeam] = Number($("#roundFilter").value) || null;
+  renderFixtures();
+};
 $("#themeBtn").onclick = () => document.body.classList.toggle("light");
 $("#menuBtn").onclick = () => $("#nav").classList.toggle("open");
 
@@ -621,7 +613,6 @@ $("#year").textContent = new Date().getFullYear();
 
 renderClassifications();
 renderPlayers();
-renderHomeNextMatches();
 renderFixtures();
 renderResults();
 renderStats();
