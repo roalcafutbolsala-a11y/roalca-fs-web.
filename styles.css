@@ -537,3 +537,87 @@ body:has(#plantilla:target) main > .selector {
   overflow: hidden;
   vertical-align: middle;
 }
+
+
+/* BOTONES DE SELECCION DE EQUIPO EN ESTADISTICAS */
+.statsTeamTabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 18px 0 22px;
+  padding: 4px;
+  width: fit-content;
+  max-width: 100%;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+.statsTeamTabs button {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--muted);
+  padding: 11px 20px;
+  min-height: 40px;
+  font: 900 10px/1 Inter, Arial, sans-serif;
+  letter-spacing: .09em;
+  cursor: pointer;
+  transition: background .18s ease, color .18s ease;
+}
+.statsTeamTabs button.active {
+  background: var(--pink);
+  color: #fff;
+  box-shadow: 0 5px 16px #ff168b35;
+}
+.statsTeamTabs button:focus-visible,
+.statsTabs button:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 2px;
+}
+.statsTabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 22px 0 18px;
+}
+.statsTabs button {
+  border: 1px solid transparent;
+  background: var(--panel);
+  color: var(--muted);
+  padding: 10px 13px;
+  min-height: 42px;
+  border-radius: 6px;
+  font: 800 10px/1.2 Inter, Arial, sans-serif;
+  cursor: pointer;
+}
+.statsTabs button.active {
+  background: var(--pink);
+  border-color: var(--pink);
+  color: #fff;
+}
+@media (max-width: 650px) {
+  .statsTeamTabs {
+    width: 100%;
+    gap: 5px;
+    margin: 16px 0 18px;
+  }
+  .statsTeamTabs button {
+    flex: 1 1 0;
+    padding: 10px 12px;
+    min-height: 38px;
+    font-size: 10px;
+  }
+  .statsTabs {
+    gap: 5px;
+    margin: 18px 0 16px;
+  }
+  .statsTabs button {
+    flex: 1 1 calc(50% - 5px);
+    padding: 10px 8px;
+    min-height: 40px;
+    font-size: 9px;
+  }
+}
