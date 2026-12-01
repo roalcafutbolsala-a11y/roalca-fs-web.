@@ -1,3 +1,4 @@
+
 const D = window.ROALCA_DATA;
 
 let team = "A";
@@ -5,6 +6,12 @@ let position = "Todos";
 let agendaTeam = "A";
 let agendaMode = "roalca";
 let stat = "goals";
+
+// Guarda la jornada elegida manualmente para cada equipo.
+const selectedRoundByTeam = {
+  A: null,
+  B: null
+};
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -47,11 +54,14 @@ function renderClassification(target, rows) {
 
   container.innerHTML = rows.map((r, i) => {
     const isRoalca = isRoalcaTeam(r.name);
+
     const form = (r.form || []).map(result => {
       const label = result === "G" ? "Victoria" :
                     result === "E" ? "Empate" : "Derrota";
+
       const cls = result === "G" ? "win" :
                   result === "E" ? "draw" : "loss";
+
       return `<span class="formResult ${cls}" title="${label}">${result}</span>`;
     }).join("");
 
@@ -98,15 +108,19 @@ function renderPlayers() {
         ? `<img src="${p.photo}" alt="${p.name}" loading="lazy">`
         : `<div class="avatar">${p.number}</div>`
       }
+
       <div class="playerInfo">
         <small>#${String(p.number).padStart(2,"0")} · ${p.position.toUpperCase()}</small>
         <h3>${p.name}</h3>
+
         <div class="playerStats">
           <div><span>PJ</span><strong>${p.stats?.pj ?? 0}</strong></div>
+
           <div>
             <span>${p.position === "Portero" ? "G.E" : "GOL"}</span>
             <strong>${p.position === "Portero" ? -Math.abs(p.stats?.gol ?? 0) : (p.stats?.gol ?? 0)}</strong>
           </div>
+
           <div><span>AST</span><strong>${p.stats?.ast ?? 0}</strong></div>
           <div><span>TA</span><strong>${p.stats?.ta ?? 0}</strong></div>
           <div><span>TR</span><strong>${p.stats?.tr ?? 0}</strong></div>
@@ -142,7 +156,7 @@ function initials(name) {
 }
 
 function isRoalca(name) {
-  return name.includes('WWW.ROALCAFUTBOLSALA.COM');
+  return String(name || "").includes('WWW.ROALCAFUTBOLSALA.COM');
 }
 
 function isRoalcaTeam(name) {
@@ -150,7 +164,7 @@ function isRoalcaTeam(name) {
 }
 
 function crestPath(name) {
-  const n = name.toLowerCase();
+  const n = String(name || "").toLowerCase();
 
   if (isRoalca(name)) return "escudo-roalca.png";
 
@@ -179,11 +193,13 @@ function crestPath(name) {
   ];
 
   const encontrado = escudos.find(e => n.includes(e[0]));
+
   return encontrado ? "assets/escudos/" + encontrado[1] : "";
 }
 
 function crestHtml(name) {
   const path = crestPath(name);
+
   return path
     ? `<img src="${path}" alt="${shortName(name)}">`
     : initials(name);
@@ -224,6 +240,7 @@ const fixtureDetails = {
       ["15/11/2026", "11:00", "El Cerro"]
     ]
   },
+
   B: {
     1: [
       ["17/10/2026", "16:00", "Valleaguado P-3"],
@@ -259,19 +276,70 @@ const fixtureDetails = {
     ]
   }
 };
+
+/* Convierte fechas DD/MM/AAAA en fechas comparables. */
+function parseFixtureDate(value) {
+  if (!value) return null;
+
+  const match = String(value).match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (!match) return null;
+
+  const day = Number(match[1]);
+  const month = Number(match[2]) - 1;
+  const year = Number(match[3]);
+
+  const date = new Date(year, month, day);
+  date.setHours(0, 0, 0, 0);
+
+  return Number.isNaN(date.getTime()) ? null : date;
+}
+
+/* Busca la próxima jornada que todavía no ha comenzado. */
+function getNextRound(rounds) {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  const upcoming = rounds
+    .map(round => ({
+      round,
+      date: parseFixtureDate(round.date)
+    }))
+    .filter(item => item.date && item.date >= today)
+    .sort((a, b) => a.date - b.date);
+
+  if (upcoming.length) {
+    return String(upcoming[0].round.round);
+  }
+
+  // Si ya terminó toda la competición, mostramos la última jornada.
+  if (rounds.length) {
+    return String(rounds[rounds.length - 1].round);
+  }
+
+  return "";
+}
+
 function renderFixtures() {
   const sel = $("#roundFilter");
+  if (!sel) return;
+
   const all = agendaTeam === "A" ? D.fixturesA : D.fixturesB;
   const rounds = all || [];
-  const previous = sel.value;
 
   sel.innerHTML = rounds.map(f =>
     `<option value="${f.round}">Jornada ${f.round}</option>`
   ).join("");
 
-  sel.value = rounds.some(f => String(f.round) === previous)
-    ? previous
-    : (rounds.length ? "1" : "");
+  const savedRound = selectedRoundByTeam[agendaTeam];
+
+  const savedIsValid = savedRound &&
+    rounds.some(f => String(f.round) === String(savedRound));
+
+  const chosenRound = savedIsValid
+    ? String(savedRound)
+    : getNextRound(rounds);
+
+  sel.value = chosenRound;
 
   const round = rounds.find(f => String(f.round) === sel.value);
 
@@ -286,21 +354,29 @@ function renderFixtures() {
     : [];
 
   $("#fixtures").innerHTML = matches.length
-    ? `<div class="fixtureRoundHead">
-         <b>JORNADA ${round.round}</b>
-         <span>${round.date}</span>
-       </div>` +
+    ? `
+      <div class="fixtureRoundHead">
+        <b>JORNADA ${round.round}</b>
+        <span>${round.date}</span>
+      </div>
+    ` +
       matches.map(m => {
         const home = isRoalca(m.home);
         const away = isRoalca(m.away);
+
         const score = m.homeScore !== null && m.homeScore !== undefined
           ? `${m.homeScore} - ${m.awayScore}`
           : "VS";
 
         const detail = fixtureDetails[agendaTeam]?.[round.round]?.[m.index];
 
+        // Clase de color para los partidos de Roalca.
+        const roalcaClass = home || away
+          ? (agendaTeam === "A" ? "roalcaMatchA" : "roalcaMatchB")
+          : "";
+
         return `
-          <article class="fixture">
+          <article class="fixture ${roalcaClass}">
             <div class="fixtureTeam ${home ? "roalcaTeam" : ""}">
               <span class="teamCrest">${crestHtml(m.home)}</span>
               <b>${shortName(m.home)}</b>
@@ -375,7 +451,7 @@ function getPlayerStatRows(kind) {
 }
 
 function renderStats() {
-    if (stat === "zamoras") {
+  if (stat === "zamoras") {
     const porteros = (D.teams[team]?.players || [])
       .filter(p => p.position === "Portero")
       .map(p => ({
@@ -412,21 +488,29 @@ function renderStats() {
       `Zamoras de Roalca FS ${team} · Temporada 2026/27.`;
 
     return;
-    } 
-  const sourceKey = stat === "goals" ? "scorers" : stat === "assists" ? "assists" : "cards";
+  }
+
+  const sourceKey = stat === "goals"
+    ? "scorers"
+    : stat === "assists"
+      ? "assists"
+      : "cards";
+
   const teamKey = sourceKey + team;
   const legacyTeamA = sourceKey + "A";
-  const savedRows = D?.[teamKey] || (team === "A" ? D?.[legacyTeamA] : null);
+
+  const savedRows = D?.[teamKey] ||
+    (team === "A" ? D?.[legacyTeamA] : null);
+
   const rows = (
-  team === "A" && stat !== "goals"
-    ? getPlayerStatRows(stat)
-    : (
-        Array.isArray(savedRows) && savedRows.length > 0
-          ? savedRows
-          : getPlayerStatRows(stat)
-      )
-)
-  .filter(p => {
+    team === "A" && stat !== "goals"
+      ? getPlayerStatRows(stat)
+      : (
+          Array.isArray(savedRows) && savedRows.length > 0
+            ? savedRows
+            : getPlayerStatRows(stat)
+        )
+  ).filter(p => {
     if (stat !== "goals") return true;
 
     const player = D.teams[team].players.find(x =>
@@ -437,11 +521,20 @@ function renderStats() {
     return player && player.position !== "Portero";
   });
 
-  const heading = stat === "goals" ? "GOLES" : stat === "assists" ? "ASISTENCIAS" : "TARJETAS";
+  const heading = stat === "goals"
+    ? "GOLES"
+    : stat === "assists"
+      ? "ASISTENCIAS"
+      : "TARJETAS";
+
   const valueFor = p => {
     if (stat === "goals") return p.goals ?? p.value ?? 0;
     if (stat === "assists") return p.assists ?? p.value ?? 0;
-    if (p.yellow !== undefined || p.red !== undefined) return `🟨 ${p.yellow ?? 0} · 🟥 ${p.red ?? 0}`;
+
+    if (p.yellow !== undefined || p.red !== undefined) {
+      return `🟨 ${p.yellow ?? 0} · 🟥 ${p.red ?? 0}`;
+    }
+
     return p.value ?? 0;
   };
 
@@ -449,7 +542,11 @@ function renderStats() {
     ? `
       <table class="statTable">
         <thead>
-          <tr><th>#</th><th>JUGADOR</th><th>${heading}</th></tr>
+          <tr>
+            <th>#</th>
+            <th>JUGADOR</th>
+            <th>${heading}</th>
+          </tr>
         </thead>
         <tbody>
           ${rows.map((p, i) => `
@@ -465,7 +562,7 @@ function renderStats() {
     : '<div class="empty">Esta estadística todavía no tiene datos confirmados para publicar.</div>';
 
   $("#statsNote").textContent =
-  `Estadísticas de Roalca FS ${team} · Temporada 2026/27.`;
+    `Estadísticas de Roalca FS ${team} · Temporada 2026/27.`;
 }
 
 /* =================================
@@ -497,9 +594,11 @@ $$("[data-team]").forEach(b =>
 $$("[data-position]").forEach(b =>
   b.onclick = () => {
     position = b.dataset.position;
+
     $$("[data-position]").forEach(x =>
       x.classList.toggle("active", x === b)
     );
+
     renderPlayers();
   }
 );
@@ -507,9 +606,11 @@ $$("[data-position]").forEach(b =>
 $$("[data-agenda]").forEach(b =>
   b.onclick = () => {
     agendaTeam = b.dataset.agenda;
+
     $$("[data-agenda]").forEach(x =>
       x.classList.toggle("active", x === b)
     );
+
     renderFixtures();
   }
 );
@@ -517,9 +618,11 @@ $$("[data-agenda]").forEach(b =>
 $$("[data-mode]").forEach(b =>
   b.onclick = () => {
     agendaMode = b.dataset.mode;
+
     $$("[data-mode]").forEach(x =>
       x.classList.toggle("active", x === b)
     );
+
     renderFixtures();
   }
 );
@@ -527,9 +630,11 @@ $$("[data-mode]").forEach(b =>
 $$("[data-stat]").forEach(b =>
   b.onclick = () => {
     stat = b.dataset.stat;
+
     $$("[data-stat]").forEach(x =>
       x.classList.toggle("active", x === b)
     );
+
     renderStats();
   }
 );
@@ -537,16 +642,26 @@ $$("[data-stat]").forEach(b =>
 $$("[data-stat-team]").forEach(b =>
   b.onclick = () => {
     team = b.dataset.statTeam;
+
     $$("[data-stat-team]").forEach(x =>
       x.classList.toggle("active", x === b)
     );
+
     renderStats();
   }
 );
 
-$("#roundFilter").onchange = renderFixtures;
-$("#themeBtn").onclick = () => document.body.classList.toggle("light");
-$("#menuBtn").onclick = () => $("#nav").classList.toggle("open");
+// Al cambiar manualmente de jornada, recordamos la elección.
+$("#roundFilter").onchange = () => {
+  selectedRoundByTeam[agendaTeam] = $("#roundFilter").value;
+  renderFixtures();
+};
+
+$("#themeBtn").onclick = () =>
+  document.body.classList.toggle("light");
+
+$("#menuBtn").onclick = () =>
+  $("#nav").classList.toggle("open");
 
 $$("nav a").forEach(a =>
   a.onclick = () => $("#nav").classList.remove("open")
