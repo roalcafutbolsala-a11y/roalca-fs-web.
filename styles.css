@@ -499,3 +499,41 @@ body:has(#plantilla:target) main > .selector {
   }
 }
 
+
+/* CORRECCION ESTRICTA: LOGOS DENTRO DE CLASIFICACIONES */
+#clasificacion .classificationBlock img,
+#clasificacion .classificationTable img,
+#clasificacion .classificationTableWrap img,
+#clasificacion table img,
+#clasificacion td img,
+#clasificacion th img {
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  max-width: 28px !important;
+  min-height: 28px !important;
+  max-height: 28px !important;
+  object-fit: contain !important;
+  display: inline-block !important;
+  vertical-align: middle !important;
+  flex: 0 0 28px !important;
+}
+
+/* El escudo decorativo del encabezado conserva un tamaño moderado */
+#clasificacion .classificationTitle > img,
+#clasificacion .classificationTitle img {
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+  max-width: 48px !important;
+  min-height: 48px !important;
+  max-height: 48px !important;
+  flex: 0 0 48px !important;
+}
+
+/* Evita que una imagen dentro de una celda ensanche la tabla */
+#clasificacion .classificationTable td,
+#clasificacion .classificationTable th {
+  overflow: hidden;
+  vertical-align: middle;
+}
