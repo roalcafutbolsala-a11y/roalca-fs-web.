@@ -471,3 +471,111 @@ body:has(#plantilla:target) main > .selector {
     padding: 14px 10px;
   }
 }
+
+/* CORRECCION TARJETAS PORTADA ROALCA */
+
+.homeNextCards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+  padding: 18px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.homeNextCards.rosa {
+  border-color: #ff168b;
+}
+
+.homeNextCards.verde {
+  border-color: #43b66b;
+}
+
+.homeNextCardHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.homeNextMatch {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+  align-items: center;
+  gap: 8px;
+  margin: 22px 0;
+}
+
+.homeNextTeam {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 9px;
+}
+
+.homeNextCrest {
+  width: 55px;
+  height: 55px;
+  flex: 0 0 55px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--panel2);
+  border: 1px solid var(--line);
+}
+
+.homeNextCrest img {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.homeNextTeam b {
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+
+.homeNextScore {
+  font: 900 34px 'Barlow Condensed', sans-serif;
+  white-space: nowrap;
+  color: var(--pink);
+}
+
+.homeNextCards.verde .homeNextScore {
+  color: #43b66b;
+}
+
+.homeNextMeta {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 10px;
+}
+
+@media(max-width:650px) {
+  .homeNextCards {
+    grid-template-columns: 1fr;
+    padding: 15px;
+    gap: 14px;
+  }
+
+  .homeNextCrest {
+    width: 48px;
+    height: 48px;
+    flex-basis: 48px;
+  }
+}
