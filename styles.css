@@ -335,3 +335,167 @@ body:has(#plantilla:target) main > .selector {
     padding-bottom: 86px !important;
   }
 }
+
+/* DATOS DEL PARTIDO EN UNA SOLA FILA: FECHA · HORA · PABELLON */
+.fixtureMeta {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  min-width: 0;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.fixtureMeta::-webkit-scrollbar {
+  display: none;
+}
+
+.fixtureMeta span {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 3px;
+  font-size: inherit;
+}
+
+@media (max-width: 650px) {
+  .fixtureMeta {
+    gap: 9px;
+    margin-top: 7px;
+    font-size: 11px;
+  }
+}
+
+
+/* =========================================
+   CLASIFICACIONES ROALCA A / ROALCA B
+   Recupera el tamaño correcto de escudos y tablas
+========================================= */
+.classificationBlock {
+  margin-top: 30px;
+  padding: 20px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.classificationTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.classificationTitle .eyebrow {
+  margin: 0 0 5px;
+}
+.classificationTitle h3 {
+  margin: 0;
+  font: 900 28px/1 'Barlow Condensed', sans-serif;
+  color: var(--text);
+}
+.classificationTitle h3 em {
+  color: var(--pink);
+  font-style: normal;
+}
+.classificationTitle img {
+  display: block;
+  width: 58px;
+  height: 58px;
+  max-width: 58px;
+  max-height: 58px;
+  object-fit: contain;
+  flex: 0 0 58px;
+}
+.classificationTableWrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+.classificationTable {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 11px;
+}
+.classificationTable th,
+.classificationTable td {
+  padding: 11px 9px;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+  white-space: nowrap;
+  font-size: 11px;
+}
+.classificationTable th {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .06em;
+  background: var(--panel2);
+}
+.classificationTable th.teamColumn,
+.classificationTable td.teamColumn,
+.classificationTable td:nth-child(2) {
+  text-align: left;
+}
+.classificationTable td:nth-child(2) {
+  font-weight: 800;
+}
+.classificationTable tr:last-child td {
+  border-bottom: 0;
+}
+.classificationA {
+  border-top: 2px solid var(--pink);
+}
+.classificationB {
+  border-top: 2px solid #43b66b;
+}
+.classificationB .classificationTitle h3 em {
+  color: #43b66b;
+}
+@media (max-width: 650px) {
+  .classificationBlock {
+    margin-top: 22px;
+    padding: 12px 10px;
+    border-radius: 8px;
+  }
+  .classificationTitle {
+    margin-bottom: 12px;
+  }
+  .classificationTitle h3 {
+    font-size: 24px;
+  }
+  .classificationTitle img {
+    width: 46px;
+    height: 46px;
+    max-width: 46px;
+    max-height: 46px;
+    flex-basis: 46px;
+  }
+  .classificationTable {
+    min-width: 740px;
+  }
+  .classificationTable th,
+  .classificationTable td {
+    padding: 9px 7px;
+    font-size: 10px;
+  }
+  .classificationTable th {
+    font-size: 8px;
+  }
+}
+
