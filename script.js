@@ -358,71 +358,96 @@ PRÓXIMOS PARTIDOS EN INICIO
 ================================= */
 
 function renderHomeNextMatches() {
-const container = $("#homeNextMatches");
-if (!container) return;
+  const container = document.querySelector("#homeNextMatches");
+  if (!container || !D) return;
 
-const teams = [
-{ key: "A", name: "ROALCA FS A", color: "pink" },
-{ key: "B", name: "ROALCA FS B", color: "green" }
-];
+  const teams = [
+    { key: "A", name: "ROALCA FS A", color: "homeMatchA" },
+    { key: "B", name: "ROALCA FS B", color: "homeMatchB" }
+  ];
 
-container.innerHTML = teams.map(teamInfo => {
-const round = getCurrentOrNextRound(teamInfo.key);
-if (!round) return "";
+  const now = new Date();
 
-const fixture = getRoundRoalcaFixture(teamInfo.key, round);  
-if (!fixture) return "";  
+  function getNextMatch(teamKey) {
+    const rounds = teamKey === "A" ? D.fixturesA : D.fixturesB;
+    if (!Array.isArray(rounds)) return null;
 
-const match = fixture.match;  
-const detail = fixture.detail;  
+    const matches = rounds.map(round => {
+      const index = round.matches.findIndex(m =>
+        isRoalca(m.home) || isRoalca(m.away)
+      );
 
-const homeScore = match.homeScore;  
-const awayScore = match.awayScore;  
+      if (index < 0) return null;
 
-const score = homeScore !== null && homeScore !== undefined  
-  ? `${homeScore} - ${awayScore ?? 0}`  
-  : "VS";  
+      const match = round.matches[index];
+      const detail = fixtureDetails[teamKey]?.[round.round]?.[index];
+      const dateText = detail?.[0] || round.date;
 
-const date = detail?.[0] || round.date || "";  
-const time = detail?.[1] || "";  
-const venue = detail?.[2] || "";  
+      if (!dateText) return null;
 
-return `  
-  <article class="homeNextCard ${teamInfo.color}">  
-    <div class="homeNextCardHead">  
-      <b>${teamInfo.name}</b>  
-      <span>JORNADA ${round.round}</span>  
-    </div>  
+      const [day, month, year] = dateText.split("/").map(Number);
+      const time = detail?.[1] || "23:59";
+      const [hours, minutes] = time.split(":").map(Number);
 
-    <div class="homeNextMatch">  
-      <div class="homeNextTeam">  
-        <span class="homeNextCrest">${crestHtml(match.home)}</span>  
-        <b>${shortName(match.home)}</b>  
-      </div>  
+      const date = new Date(year, month - 1, day, hours, minutes);
 
-      <strong class="homeNextScore">${score}</strong>  
+      return { round, match, detail, date };
+    }).filter(Boolean).sort((a, b) => a.date - b.date);
 
-      <div class="homeNextTeam">  
-        <span class="homeNextCrest">${crestHtml(match.away)}</span>  
-        <b>${shortName(match.away)}</b>  
-      </div>  
-    </div>  
+    const current = matches.find(item => {
+      const end = item.date.getTime() + 48 * 60 * 60 * 1000;
+      return now >= item.date && now.getTime() <= end;
+    });
 
-    <div class="homeNextMeta">  
-      ${date ? `<span>📅 ${date}</span>` : ""}  
-      ${time ? `<span>🕒 ${time} h</span>` : ""}  
-      ${venue ? `<span>📍 ${venue}</span>` : ""}  
-    </div>  
-  </article>  
-`;
+    return current || matches.find(item => item.date > now) || null;
+  }
 
-}).join("");
+  container.innerHTML = teams.map(info => {
+    const fixture = getNextMatch(info.key);
+    if (!fixture) return "";
 
-if (!container.innerHTML.trim()) {
-container.innerHTML =
-'<div class="empty">Todavía no hay próximos partidos disponibles.</div>';
+    const { round, match, detail } = fixture;
+
+    const score = match.homeScore !== null && match.homeScore !== undefined
+      ? `${match.homeScore} - ${match.awayScore}`
+      : "VS";
+
+    return `
+      <article class="homeMatchCard ${info.color}">
+        <div class="homeMatchTop">
+          <b>${info.name}</b>
+          <span>JORNADA ${round.round}</span>
+        </div>
+
+        <div class="homeMatchTeams">
+          <div class="homeMatchTeam">
+            <span class="homeMatchCrest">${crestHtml(match.home)}</span>
+            <strong>${shortName(match.home)}</strong>
+          </div>
+
+          <strong class="homeMatchScore">${score}</strong>
+
+          <div class="homeMatchTeam away">
+            <span class="homeMatchCrest">${crestHtml(match.away)}</span>
+            <strong>${shortName(match.away)}</strong>
+          </div>
+        </div>
+
+        <div class="homeMatchMeta">
+          ${detail?.[0] || round.date || ""}
+          ${detail?.[1] ? " · " + detail[1] + " h" : ""}
+          ${detail?.[2] ? " · " + detail[2] : ""}
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  if (!container.innerHTML.trim()) {
+    container.innerHTML =
+      '<div class="homeMatchUnavailable">Todavía no hay próximos partidos disponibles.</div>';
+  }
 }
-}
+
 /* =================================
 RESULTADOS
 ================================= */
