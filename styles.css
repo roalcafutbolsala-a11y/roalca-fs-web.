@@ -657,3 +657,30 @@ body:has(#plantilla:target) main > .selector {
     font-size: 15px !important;
   }
 }
+
+
+/* PORTADA: PARTIDOS EN TARJETAS COMPACTAS COMO LA REFERENCIA */
+@media (max-width: 650px) {
+  .heroText > .eyebrow,
+  .heroText > h1 { display: none !important; }
+  .hero { padding-top: 26px !important; }
+  .heroText > p:not(.eyebrow) { margin-top: 0 !important; font-size: 16px; line-height: 1.35; }
+  .heroBtns { margin-top: 18px !important; }
+}
+.homeMatchCard { padding: 12px 14px !important; border-width: 2px !important; border-radius: 12px !important; }
+.homeMatchRound { margin: 8px 0 10px !important; font: 800 17px/1.15 Inter, Arial, sans-serif !important; color: var(--text); }
+.homeMatchTeams { grid-template-columns: minmax(0,1fr) 104px minmax(0,1fr) !important; gap: 8px !important; margin: 8px 0 10px !important; }
+.homeMatchTeam { flex-direction: row !important; align-items: center !important; justify-content: flex-start !important; text-align: left !important; gap: 8px !important; }
+.homeMatchTeam.away { flex-direction: row-reverse !important; justify-content: flex-start !important; text-align: right !important; }
+.homeMatchCrest { width: 46px !important; height: 46px !important; flex: 0 0 46px !important; }
+.homeMatchTeam strong { font-size: 11px !important; line-height: 1.2 !important; }
+.homeMatchScore { min-width: 104px; padding: 6px 8px; border: 1px solid var(--pink); border-radius: 8px; text-align: center; font-size: 28px !important; }
+.homeMatchB .homeMatchScore { border-color: #43b66b; }
+.homeMatchMeta { padding-top: 9px !important; font-size: 9px !important; line-height: 1.2 !important; white-space: nowrap; overflow-x: auto; }
+@media (max-width: 380px) {
+  .homeMatchTeams { grid-template-columns: minmax(0,1fr) 76px minmax(0,1fr) !important; gap: 4px !important; }
+  .homeMatchScore { min-width: 76px; font-size: 23px !important; }
+  .homeMatchCrest { width: 38px !important; height: 38px !important; flex-basis: 38px !important; }
+  .homeMatchTeam strong { font-size: 9px !important; }
+}
+
