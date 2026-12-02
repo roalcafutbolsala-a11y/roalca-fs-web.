@@ -690,10 +690,7 @@ body:has(#plantilla:target) main > .selector {
    Añadir AL FINAL de styles.css
 ========================================= */
 
-/* Selector de equipo en ESTADÍSTICAS:
-   mismo tamaño compacto que el selector de PLANTILLA */
-.statsTeamTabs {
-  /* ESTADISTICAS - SELECTOR DE EQUIPOS */
+/* ESTADISTICAS - SELECTOR DE EQUIPOS */
 #estadisticas .statsTeamTabs {
   display: flex !important;
   justify-content: flex-start !important;
@@ -725,6 +722,37 @@ body:has(#plantilla:target) main > .selector {
   color: #fff !important;
 }
 
+#estadisticas .statsTeamTabs button[data-stat-team="B"] {
+  color: #43d66f !important;
+}
+
+#estadisticas .statsTeamTabs button[data-stat-team="B"].active {
+  background: #20a94c !important;
+  color: #fff !important;
+}
+
+/* AJUSTE DEFINITIVO: BOTONES ROALCA A / B EN ESTADISTICAS */
+
+#estadisticas .statsTeamTabs button[data-stat-team] {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  padding: 10px 18px !important;
+  font-size: 10px !important;
+  border-radius: 6px !important;
+  white-space: nowrap !important;
+}
+
+/* ROALCA A */
+#estadisticas .statsTeamTabs button[data-stat-team="A"].active {
+  background: #ff1493 !important;
+  color: #fff !important;
+}
+
+/* ROALCA B */
 #estadisticas .statsTeamTabs button[data-stat-team="B"] {
   color: #43d66f !important;
 }
