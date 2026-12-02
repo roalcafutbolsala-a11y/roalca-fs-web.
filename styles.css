@@ -693,140 +693,43 @@ body:has(#plantilla:target) main > .selector {
 /* Selector de equipo en ESTADÍSTICAS:
    mismo tamaño compacto que el selector de PLANTILLA */
 .statsTeamTabs {
-  display: flex;
-  width: 100%;
-  max-width: 640px;
-  gap: 4px;
-  margin: 22px 0 18px;
-  padding: 4px;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  box-sizing: border-box;
-}
-
-.statsTeamTabs button {
-  flex: 1 1 0;
-  min-width: 0;
-  min-height: 56px;
-  padding: 11px 18px;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--muted);
-  font: 900 10px Inter, Arial, sans-serif;
-  letter-spacing: .08em;
-  cursor: pointer;
-}
-
-.statsTeamTabs button.active,
-#teamTabs button.active[data-team="A"],
-button[data-agenda="A"].active {
-  background: var(--pink);
-  color: #fff;
-}
-
-/* AJUSTE FINAL: botones de equipo en ESTADÍSTICAS
-   Mismo tamaño compacto que el selector de PLANTILLA */
-.statsTeamTabs {
+  /* ESTADISTICAS - SELECTOR DE EQUIPOS */
+#estadisticas .statsTeamTabs {
   display: flex !important;
-  align-items: center !important;
   justify-content: flex-start !important;
+  align-items: center !important;
   gap: 4px !important;
   width: 100% !important;
   max-width: 640px !important;
-  min-height: 0 !important;
   padding: 4px !important;
   box-sizing: border-box !important;
 }
 
-.statsTeamTabs button {
+#estadisticas .statsTeamTabs > button {
+  display: inline-flex !important;
   flex: 0 0 auto !important;
-  width: auto !important;
+  width: max-content !important;
   min-width: 0 !important;
-  min-height: 0 !important;
+  max-width: max-content !important;
   height: auto !important;
+  min-height: 0 !important;
   padding: 11px 18px !important;
-  margin: 0 !important;
+  font-size: 10px !important;
   border: 0 !important;
-  border-radius: 4px !important;
-  font: 900 10px/1.2 Inter, Arial, sans-serif !important;
-  letter-spacing: .08em !important;
+  border-radius: 5px !important;
   white-space: nowrap !important;
 }
 
-/* Roalca A: rosa flúor */
-.statsTeamTabs button[data-stat-team="A"].active {
-  background: var(--pink) !important;
-  color: #fff !important;
-}
-
-/* Roalca B: verde corporativo, texto blanco al seleccionarlo */
-.statsTeamTabs button[data-stat-team="B"] {
-  color: #43d66f !important;
-}
-.statsTeamTabs button[data-stat-team="B"].active {
-  background: #20a94c !important;
-  color: #fff !important;
-}
-
-@media (max-width: 650px) {
-  .statsTeamTabs {
-    max-width: 100% !important;
-  }
-  .statsTeamTabs button {
-    flex: 0 0 auto !important;
-    min-height: 0 !important;
-    height: auto !important;
-    padding: 11px 18px !important;
-    font-size: 10px !important;
-  }
-}
-
-
-/* Estadísticas: reducir botones de equipo */
-.statsTeamTabs button {
-  flex: 0 0 auto !important;
-  width: auto !important;
-  min-width: 0 !important;
-  min-height: 0 !important;
-  height: auto !important;
-  padding: 9px 16px !important;
-  font-size: 10px !important;
-  border-radius: 5px !important;
-}
-
-
-/* ESTADÍSTICAS: botones compactos como PLANTILLA */
-.statsTeamTabs {
-  display: flex !important;
-  justify-content: flex-start !important;
-  align-items: center !important;
-  gap: 4px !important;
-}
-
-.statsTeamTabs button {
-  flex: 0 0 auto !important;
-  width: auto !important;
-  min-width: 0 !important;
-  min-height: 0 !important;
-  height: auto !important;
-  padding: 11px 18px !important;
-  font-size: 10px !important;
-}
-
-/* ROALCA A */
-.statsTeamTabs button[data-stat-team="A"].active {
+#estadisticas .statsTeamTabs button[data-stat-team="A"].active {
   background: #ff1493 !important;
   color: #fff !important;
 }
 
-/* ROALCA B */
-.statsTeamTabs button[data-stat-team="B"] {
+#estadisticas .statsTeamTabs button[data-stat-team="B"] {
   color: #43d66f !important;
 }
 
-.statsTeamTabs button[data-stat-team="B"].active {
+#estadisticas .statsTeamTabs button[data-stat-team="B"].active {
   background: #20a94c !important;
   color: #fff !important;
 }
