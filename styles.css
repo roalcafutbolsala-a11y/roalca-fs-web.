@@ -726,32 +726,60 @@ button[data-agenda="A"].active {
   color: #fff;
 }
 
-/* ROALCA B: verde corporativo en todos los selectores de equipo.
-   Inactivo: texto verde y fondo discreto.
-   Activo: fondo verde para identificar claramente al equipo. */
-#teamTabs button[data-team="B"],
-.statsTeamTabs button[data-stat-team="B"],
-button[data-agenda="B"] {
-  color: #43d66f;
+/* AJUSTE FINAL: botones de equipo en ESTADÍSTICAS
+   Mismo tamaño compacto que el selector de PLANTILLA */
+.statsTeamTabs {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 4px !important;
+  width: 100% !important;
+  max-width: 640px !important;
+  min-height: 0 !important;
+  padding: 4px !important;
+  box-sizing: border-box !important;
 }
 
-#teamTabs button[data-team="B"].active,
-.statsTeamTabs button[data-stat-team="B"].active,
-button[data-agenda="B"].active {
-  background: #20a94c;
-  color: #fff;
+.statsTeamTabs button {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+  padding: 11px 18px !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 4px !important;
+  font: 900 10px/1.2 Inter, Arial, sans-serif !important;
+  letter-spacing: .08em !important;
+  white-space: nowrap !important;
 }
 
-/* Conserva el mismo tamaño compacto también en móvil */
+/* Roalca A: rosa flúor */
+.statsTeamTabs button[data-stat-team="A"].active {
+  background: var(--pink) !important;
+  color: #fff !important;
+}
+
+/* Roalca B: verde corporativo, texto blanco al seleccionarlo */
+.statsTeamTabs button[data-stat-team="B"] {
+  color: #43d66f !important;
+}
+.statsTeamTabs button[data-stat-team="B"].active {
+  background: #20a94c !important;
+  color: #fff !important;
+}
+
 @media (max-width: 650px) {
   .statsTeamTabs {
-    max-width: 100%;
-    margin-top: 18px;
+    max-width: 100% !important;
   }
-
   .statsTeamTabs button {
-    min-height: 56px;
-    padding: 11px 10px;
-    font-size: 10px;
+    flex: 0 0 auto !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 11px 18px !important;
+    font-size: 10px !important;
   }
 }
+
