@@ -795,3 +795,38 @@ button[data-agenda="A"].active {
   font-size: 10px !important;
   border-radius: 5px !important;
 }
+
+
+/* ESTADÍSTICAS: botones compactos como PLANTILLA */
+.statsTeamTabs {
+  display: flex !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+  gap: 4px !important;
+}
+
+.statsTeamTabs button {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+  padding: 11px 18px !important;
+  font-size: 10px !important;
+}
+
+/* ROALCA A */
+.statsTeamTabs button[data-stat-team="A"].active {
+  background: #ff1493 !important;
+  color: #fff !important;
+}
+
+/* ROALCA B */
+.statsTeamTabs button[data-stat-team="B"] {
+  color: #43d66f !important;
+}
+
+.statsTeamTabs button[data-stat-team="B"].active {
+  background: #20a94c !important;
+  color: #fff !important;
+}
