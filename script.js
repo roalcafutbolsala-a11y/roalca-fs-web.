@@ -222,7 +222,14 @@ const fixtureDetails = {
       ["14/11/2026", "16:00", "El Cerro"],
       ["15/11/2026", "19:15", "El Cerro"],
       ["15/11/2026", "11:00", "El Cerro"]
-    ]
+    ],
+    6: [
+      ["12/12/2026", "15:00", "Justo Gómez Salto"],
+      ["13/12/2026", "13:00", "Camino de la Huerta"],
+      ["13/12/2026", "20:30", "Valleaguado P-2"],
+      ["13/12/2026", "10:00", "Justo Gómez Salto"],
+      ["13/12/2026", "15:00", "El Cerro"]
+    ],   
   },
   B: {
     1: [
@@ -256,7 +263,15 @@ const fixtureDetails = {
       null,
       ["15/11/2026", "17:15", "Valleaguado P-2"],
       ["14/11/2026", "20:00", "Camino de la Huerta"]
-    ]
+    ],
+    6: [
+      ["12/12/2026", "16:00", "Valleaguado P-2"],
+      ["12/12/2026", "18:00", "El Cerro"],
+      null,
+      ["13/12/2026", "19:30", "El Cerro"],
+      ["12/12/2026", "19:00", "El Cerro"],
+      ["13/12/2026", "17:30", "Camino de la Huerta"]
+    ],
   }
 };
 // Fecha local DD/MM/YYYY, opcionalmente con hora HH:MM.
@@ -386,8 +401,12 @@ function renderHomeNextMatches() {
 
   // Horarios y pabellones confirmados que aparecen en la referencia del club.
   const homeDetails = {
-    A: { 6: ['12/12/2026', '19:00', 'Pabellón Justo Gómez Salto', 'San Fernando de Henares'] },
-    B: { 6: ['12/12/2026', '20:15', 'Pabellón Camino de la Huerta', 'San Fernando de Henares'] }
+  A: {
+    6: ['12/12/2026', '15:00', 'Pabellón Justo Gómez Salto', 'San Fernando de Henares']
+  },
+  B: {
+    6: ['12/12/2026', '16:00', 'Pabellón Valleaguado P-2', 'Coslada']
+  }
   };
 
   container.innerHTML = ['A', 'B'].map(teamKey => {
