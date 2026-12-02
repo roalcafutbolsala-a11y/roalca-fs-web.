@@ -222,8 +222,14 @@ const fixtureDetails = {
       ["14/11/2026", "16:00", "El Cerro"],
       ["15/11/2026", "19:15", "El Cerro"],
       ["15/11/2026", "11:00", "El Cerro"]
+   },
+       6: [
+      ["12/12/2026", "15:00", "Justo Gómez Salto"],
+      ["13/12/2026", "13:00", "Camino de la Huerta"],
+      ["13/12/2026", "20:30", "Valleaguado P-2"],
+      ["13/12/2026", "10:00", "Justo Gómez Salto"],
+      ["13/12/2026", "15:00", "El Cerro"]
     ]
-  },
   B: {
     1: [
       ["17/10/2026", "16:00", "Valleaguado P-3"],
@@ -256,7 +262,14 @@ const fixtureDetails = {
       null,
       ["15/11/2026", "17:15", "Valleaguado P-2"],
       ["14/11/2026", "20:00", "Camino de la Huerta"]
-    ]
+    ],      
+    6: [
+      ["12/12/2026", "16:00", "Valleaguado P-2"],
+      ["12/12/2026", "18:00", "El Cerro"],
+      null,
+      ["13/12/2026", "19:30", "El Cerro"],
+      ["12/12/2026", "19:00", "El Cerro"],
+      ["13/12/2026", "17:30", "Camino de la Huerta"]
   }
 };
 // Fecha local DD/MM/YYYY, opcionalmente con hora HH:MM.
