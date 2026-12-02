@@ -222,6 +222,7 @@ const fixtureDetails = {
       ["14/11/2026", "16:00", "El Cerro"],
       ["15/11/2026", "19:15", "El Cerro"],
       ["15/11/2026", "11:00", "El Cerro"]
+      ]       
    },
        6: [
       ["12/12/2026", "15:00", "Justo Gómez Salto"],
@@ -270,6 +271,7 @@ const fixtureDetails = {
       ["13/12/2026", "19:30", "El Cerro"],
       ["12/12/2026", "19:00", "El Cerro"],
       ["13/12/2026", "17:30", "Camino de la Huerta"]
+   ]  
   }
 };
 // Fecha local DD/MM/YYYY, opcionalmente con hora HH:MM.
