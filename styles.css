@@ -684,3 +684,74 @@ body:has(#plantilla:target) main > .selector {
   .homeMatchTeam strong { font-size: 9px !important; }
 }
 
+
+/* =========================================
+   AJUSTE BOTONES DE EQUIPO · ROALCA A / B
+   Añadir AL FINAL de styles.css
+========================================= */
+
+/* Selector de equipo en ESTADÍSTICAS:
+   mismo tamaño compacto que el selector de PLANTILLA */
+.statsTeamTabs {
+  display: flex;
+  width: 100%;
+  max-width: 640px;
+  gap: 4px;
+  margin: 22px 0 18px;
+  padding: 4px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  box-sizing: border-box;
+}
+
+.statsTeamTabs button {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 56px;
+  padding: 11px 18px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font: 900 10px Inter, Arial, sans-serif;
+  letter-spacing: .08em;
+  cursor: pointer;
+}
+
+.statsTeamTabs button.active,
+#teamTabs button.active[data-team="A"],
+button[data-agenda="A"].active {
+  background: var(--pink);
+  color: #fff;
+}
+
+/* ROALCA B: verde corporativo en todos los selectores de equipo.
+   Inactivo: texto verde y fondo discreto.
+   Activo: fondo verde para identificar claramente al equipo. */
+#teamTabs button[data-team="B"],
+.statsTeamTabs button[data-stat-team="B"],
+button[data-agenda="B"] {
+  color: #43d66f;
+}
+
+#teamTabs button[data-team="B"].active,
+.statsTeamTabs button[data-stat-team="B"].active,
+button[data-agenda="B"].active {
+  background: #20a94c;
+  color: #fff;
+}
+
+/* Conserva el mismo tamaño compacto también en móvil */
+@media (max-width: 650px) {
+  .statsTeamTabs {
+    max-width: 100%;
+    margin-top: 18px;
+  }
+
+  .statsTeamTabs button {
+    min-height: 56px;
+    padding: 11px 10px;
+    font-size: 10px;
+  }
+}
