@@ -762,22 +762,18 @@ body:has(#plantilla:target) main > .selector {
   color: #fff !important;
 }
 
-/* ROALCA: quitar el recuadro exterior de los selectores */
-#estadisticas .statsTeamTabs {
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  padding: 0 !important;
-  gap: 12px !important;
-}
-
-/* ESTADÍSTICAS: recuadro ajustado a los botones */
+/* ESTADÍSTICAS: selector compacto definitivo */
 #estadisticas .statsTeamTabs {
   display: inline-flex !important;
-  width: fit-content !important;
+  width: max-content !important;
   max-width: 100% !important;
-  padding: 4px !important;
-  gap: 4px !important;
+  align-self: flex-start !important;
+  justify-self: start !important;
+  flex: 0 0 auto !important;
+  padding: 3px !important;
+  gap: 2px !important;
+  height: auto !important;
+  min-height: 0 !important;
   background: var(--panel, #14141c) !important;
   border: 1px solid var(--line, #303039) !important;
   border-radius: 12px !important;
@@ -788,9 +784,10 @@ body:has(#plantilla:target) main > .selector {
   flex: 0 0 auto !important;
   width: auto !important;
   min-width: 0 !important;
+  max-width: none !important;
   height: 42px !important;
   min-height: 42px !important;
-  padding: 10px 18px !important;
+  padding: 10px 16px !important;
   border-radius: 7px !important;
   white-space: nowrap !important;
 }
