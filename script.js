@@ -222,7 +222,14 @@ const fixtureDetails = {
       ["14/11/2026", "16:00", "El Cerro"],
       ["15/11/2026", "19:15", "El Cerro"],
       ["15/11/2026", "11:00", "El Cerro"]
-    ]
+    ],
+    6: [
+      ["12/12/2026", "15:00", "Justo Gómez Salto"],
+      ["13/12/2026", "13:00", "Camino de la Huerta"],
+      ["13/12/2026", "20:30", "Valleaguado P-2"],
+      ["13/12/2026", "10:00", "Justo Gómez Salto"],
+      ["13/12/2026", "15:00", "El Cerro"]
+    ],   
   },
   B: {
     1: [
@@ -256,7 +263,15 @@ const fixtureDetails = {
       null,
       ["15/11/2026", "17:15", "Valleaguado P-2"],
       ["14/11/2026", "20:00", "Camino de la Huerta"]
-    ]
+    ],
+    6: [
+      ["12/12/2026", "16:00", "Valleaguado P-2"],
+      ["12/12/2026", "18:00", "El Cerro"],
+      null,
+      ["13/12/2026", "19:30", "El Cerro"],
+      ["12/12/2026", "19:00", "El Cerro"],
+      ["13/12/2026", "17:30", "Camino de la Huerta"]
+    ],
   }
 };
 // Fecha local DD/MM/YYYY, opcionalmente con hora HH:MM.
@@ -374,6 +389,65 @@ function renderFixtures() {
         </article>`;
       }).join('')
     : '<div class="empty">No hay partidos para esta jornada.</div>';
+}
+
+
+/* =================================
+   TARJETAS DE PRÓXIMOS PARTIDOS EN INICIO
+================================= */
+function renderHomeNextMatches() {
+  const container = $('#homeNextMatches');
+  if (!container || !D) return;
+
+  // Horarios y pabellones confirmados que aparecen en la referencia del club.
+  const homeDetails = {
+  A: {
+    6: ['12/12/2026', '15:00', 'Pabellón Justo Gómez Salto', 'San Fernando de Henares']
+  },
+  B: {
+    6: ['12/12/2026', '16:00', 'Pabellón Valleaguado P-2', 'Coslada']
+  }
+  };
+
+  container.innerHTML = ['A', 'B'].map(teamKey => {
+    const round = getCurrentOrNextRound(teamKey);
+    if (!round) return '';
+    const fixture = getRoundRoalcaFixture(teamKey, round);
+    if (!fixture) return '';
+
+    const { match, detail } = fixture;
+    const extra = homeDetails[teamKey]?.[round.round] || [];
+    const dateText = detail?.[0] || extra[0] || round.date || '';
+    const timeText = detail?.[1] || extra[1] || '';
+    const venue = detail?.[2] || extra[2] || '';
+    const town = extra[3] || '';
+    const home = isRoalca(match.home);
+    const score = match.homeScore !== null && match.homeScore !== undefined
+      ? `${match.homeScore} – ${match.awayScore}` : '0 – 0';
+    const meta = [timeText ? `◷ ${timeText} h` : '', venue ? `📍 ${venue}` : '', town]
+      .filter(Boolean).join('　│　');
+
+    return `
+      <article class="homeMatchCard homeMatch${teamKey}">
+        <div class="homeMatchTop">
+          <b>◷ PRÓXIMO PARTIDO</b>
+          <span>ROALCA ${teamKey}</span>
+        </div>
+        <h3 class="homeMatchRound">JORNADA ${round.round} · ${dateText}</h3>
+        <div class="homeMatchTeams">
+          <div class="homeMatchTeam ${home ? 'isRoalca' : ''}">
+            <span class="homeMatchCrest">${crestHtml(match.home)}</span>
+            <strong>${shortName(match.home)}</strong>
+          </div>
+          <strong class="homeMatchScore">${score}</strong>
+          <div class="homeMatchTeam away ${!home ? 'isRoalca' : ''}">
+            <span class="homeMatchCrest">${crestHtml(match.away)}</span>
+            <strong>${shortName(match.away)}</strong>
+          </div>
+        </div>
+        <div class="homeMatchMeta">${meta || 'Horario y pabellón pendientes de confirmar'}</div>
+      </article>`;
+  }).join('');
 }
 
 /* =================================
@@ -614,5 +688,6 @@ $("#year").textContent = new Date().getFullYear();
 renderClassifications();
 renderPlayers();
 renderFixtures();
+renderHomeNextMatches();
 renderResults();
 renderStats();
