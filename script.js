@@ -673,11 +673,50 @@ $("#roundFilter").onchange = () => {
   renderFixtures();
 };
 $("#themeBtn").onclick = () => document.body.classList.toggle("light");
-$("#menuBtn").onclick = () => $("#nav").classList.toggle("open");
 
-$$("nav a").forEach(a =>
-  a.onclick = () => $("#nav").classList.remove("open")
-);
+/* MENÚ MÓVIL: abrir/cerrar y cerrar al navegar */
+const menuButton = $("#menuBtn");
+const navMenu = $("#nav");
+
+function closeMobileMenu() {
+  if (!navMenu) return;
+  navMenu.classList.remove("open");
+  if (menuButton) {
+    menuButton.setAttribute("aria-expanded", "false");
+  }
+}
+
+if (menuButton && navMenu) {
+  menuButton.setAttribute("aria-expanded", navMenu.classList.contains("open") ? "true" : "false");
+
+  menuButton.addEventListener("click", event => {
+    event.stopPropagation();
+    const isOpen = navMenu.classList.toggle("open");
+    menuButton.setAttribute("aria-expanded", isOpen ? "true" : "false");
+  });
+
+  // Delegación: funciona también si los enlaces se generan o cambian dinámicamente.
+  navMenu.addEventListener("click", event => {
+    const link = event.target.closest("a");
+    if (link) closeMobileMenu();
+  });
+
+  // Cierra el desplegable al tocar fuera de él.
+  document.addEventListener("click", event => {
+    if (
+      navMenu.classList.contains("open") &&
+      !navMenu.contains(event.target) &&
+      !menuButton.contains(event.target)
+    ) {
+      closeMobileMenu();
+    }
+  });
+
+  // Cierra el menú con Escape.
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeMobileMenu();
+  });
+}
 
 /* =================================
    INICIO
