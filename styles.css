@@ -855,3 +855,164 @@ body:has(#plantilla:target) main > .selector {
 .mvpHistoryItem{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:7px;margin-bottom:8px}.mvpHistoryItem strong{font-size:11px}.mvpHistoryItem small{display:block;color:var(--muted);font-size:9px;margin-top:4px}.mvpHistoryItem b{color:var(--pink);font-size:10px;text-align:right}
 @media(max-width:900px){.lineupDashboard{grid-template-columns:1fr}.lineupSide{grid-template-columns:1fr 1fr;align-items:start}.lineupPitch,.lineupPlayers{min-height:480px}}
 @media(max-width:650px){.lineupDashboard{gap:14px;margin-top:22px}.lineupSide{grid-template-columns:1fr}.lineupPitch,.lineupPlayers{min-height:450px}.pitchMarkings{inset:9px}.pitchCenterCircle{width:88px;height:88px}.lineupPlayerAvatar{width:39px;height:39px}.lineupPlayer{min-width:56px}.lineupPlayer strong{font-size:8px;max-width:72px}.lineupBench{padding:13px}.lineupCoach{padding:13px}.lineupMatchCard,.mvpCard{padding:15px}.mvpNavigation{gap:6px}.mvpNavCard{padding:12px 4px}.mvpNavCard strong{font-size:9px}.mvpNavCard small{font-size:7px}}
+
+
+/* =========================================
+   ROALCA FS · AJUSTE FINAL TARJETAS DE PARTIDOS
+   Escudos centrados · nombres legibles · horarios
+========================================= */
+
+.homeMatchCard {
+  overflow: hidden;
+}
+
+.homeMatchTeams {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 104px minmax(0, 1fr) !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+
+.homeMatchTeam {
+  min-width: 0 !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 9px !important;
+  text-align: left !important;
+}
+
+.homeMatchTeam.away {
+  flex-direction: row-reverse !important;
+  text-align: right !important;
+}
+
+.homeMatchCrest {
+  width: 52px !important;
+  height: 52px !important;
+  min-width: 52px !important;
+  flex: 0 0 52px !important;
+  display: grid !important;
+  place-items: center !important;
+  overflow: hidden !important;
+  border-radius: 50% !important;
+}
+
+.homeMatchCrest img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+
+.homeMatchTeam strong {
+  min-width: 0 !important;
+  font-size: 12px !important;
+  line-height: 1.2 !important;
+  font-weight: 800 !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+  hyphens: none !important;
+}
+
+.homeMatchScore {
+  width: 100% !important;
+  min-width: 0 !important;
+  padding: 8px 5px !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  font-size: 34px !important;
+  border-radius: 10px !important;
+}
+
+.homeMatchMeta {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 5px 12px !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  line-height: 1.5 !important;
+  text-align: center !important;
+  font-size: 10px !important;
+}
+
+/* MÓVIL */
+@media (max-width: 650px) {
+  .homeMatchCard {
+    padding: 15px 12px !important;
+  }
+
+  .homeMatchTeams {
+    grid-template-columns: minmax(0, 1fr) 82px minmax(0, 1fr) !important;
+    gap: 5px !important;
+    margin: 16px 0 13px !important;
+  }
+
+  .homeMatchTeam,
+  .homeMatchTeam.away {
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 6px !important;
+    text-align: center !important;
+  }
+
+  .homeMatchCrest {
+    width: 48px !important;
+    height: 48px !important;
+    min-width: 48px !important;
+    flex-basis: 48px !important;
+  }
+
+  .homeMatchTeam strong {
+    width: 100% !important;
+    max-width: 125px !important;
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+    text-align: center !important;
+    overflow-wrap: break-word !important;
+  }
+
+  .homeMatchScore {
+    min-width: 0 !important;
+    width: 100% !important;
+    padding: 8px 2px !important;
+    font-size: 29px !important;
+  }
+
+  .homeMatchRound {
+    font-size: 17px !important;
+  }
+
+  .homeMatchMeta {
+    font-size: 9px !important;
+    gap: 5px 9px !important;
+  }
+}
+
+/* MÓVILES ESTRECHOS */
+@media (max-width: 370px) {
+  .homeMatchTeams {
+    grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr) !important;
+    gap: 3px !important;
+  }
+
+  .homeMatchCrest {
+    width: 43px !important;
+    height: 43px !important;
+    min-width: 43px !important;
+    flex-basis: 43px !important;
+  }
+
+  .homeMatchScore {
+    font-size: 25px !important;
+  }
+
+  .homeMatchTeam strong {
+    font-size: 9px !important;
+  }
+}
