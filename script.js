@@ -727,24 +727,46 @@ function saveMvpStore(store) {
 
 function findLineupMatch(teamKey, config) {
   const rounds = D?.[`fixtures${teamKey}`] || [];
+
+  function buildFixture(round) {
+    if (!round) return null;
+
+    const index = (round.matches || []).findIndex(
+      m => isRoalca(m.home) || isRoalca(m.away)
+    );
+
+    if (index < 0) return null;
+
+    const detail = fixtureDetails[teamKey]?.[round.round]?.[index] || null;
+
+    return {
+      round: round.round,
+      date: config?.date || detail?.[0] || round.date || "",
+      time: detail?.[1] || "",
+      detail,
+      match: round.matches[index]
+    };
+  }
+
   const targetRound = Number(config?.round);
+
   if (targetRound) {
     const selected = rounds.find(r => Number(r.round) === targetRound);
-    const match = selected?.matches?.find(m => isRoalca(m.home) || isRoalca(m.away));
-    if (match) return { round: selected.round, date: config.date || selected.date || "", match };
+    const result = buildFixture(selected);
+    if (result) return result;
   }
-  const today = new Date(); today.setHours(0,0,0,0);
-  const upcoming = rounds.map(r => ({
-    round: r.round, date: r.date,
-    match: (r.matches || []).find(m => isRoalca(m.home) || isRoalca(m.away))
-  })).filter(x => x.match && parseSpanishDate(x.date) >= today)
-    .sort((a,b) => parseSpanishDate(a.date) - parseSpanishDate(b.date))[0];
-  if (upcoming) return { ...upcoming, date: config.date || upcoming.date };
-  const latest = rounds.slice().reverse().map(r => ({
-    round: r.round, date: r.date,
-    match: (r.matches || []).find(m => isRoalca(m.home) || isRoalca(m.away))
-  })).find(x => x.match);
-  return latest ? { ...latest, date: config.date || latest.date || "" } : null;
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  const upcoming = rounds
+    .map(buildFixture)
+    .filter(x => x && parseSpanishDate(x.date) >= today)
+    .sort((a, b) => parseSpanishDate(a.date) - parseSpanishDate(b.date))[0];
+
+  if (upcoming) return upcoming;
+
+  return rounds.slice().reverse().map(buildFixture).find(Boolean) || null;
 }
 
 function parseSpanishDate(value) {
