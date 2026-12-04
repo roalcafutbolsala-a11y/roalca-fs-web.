@@ -799,3 +799,59 @@ body:has(#plantilla:target) main > .selector {
   justify-content: center !important;
   text-align: center !important;
 }
+/* =====================================================
+   ROALCA FS · DASHBOARD ALINEACIÓN + MVP
+   Estética negro / rosa flúor · responsive
+===================================================== */
+.lineupSection{overflow:hidden}
+.lineupDashboard{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(290px,.75fr);gap:22px;margin-top:30px;align-items:start}
+.lineupMain,.lineupSide{min-width:0}
+.lineupTeamHeader{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.lineupTeamBadge,.lineupRoundTag{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid #ff168b70;border-radius:5px;background:#ff168b12;color:var(--pink);font-size:10px;font-weight:900;letter-spacing:.13em}
+.lineupPitch{position:relative;min-height:520px;overflow:hidden;border:2px solid #ff168b9c;border-radius:12px;background:linear-gradient(135deg,#171720,#101016 60%,#1a111a);box-shadow:inset 0 0 50px #ff168b0b}
+.pitchMarkings{position:absolute;inset:12px;border:1px solid #ff168b85;border-radius:7px;pointer-events:none}
+.pitchCenterLine{position:absolute;left:0;right:0;top:50%;border-top:1px solid #ff168b85}
+.pitchCenterCircle{position:absolute;width:112px;height:112px;left:50%;top:50%;transform:translate(-50%,-50%);border:1px solid #ff168b85;border-radius:50%}
+.pitchTopArea,.pitchBottomArea{position:absolute;left:50%;transform:translateX(-50%);width:48%;height:17%;border:1px solid #ff168b85}
+.pitchTopArea{top:0;border-top:0;border-radius:0 0 50% 50%}
+.pitchBottomArea{bottom:0;border-bottom:0;border-radius:50% 50% 0 0}
+.pitchTopGoal,.pitchBottomGoal{position:absolute;left:50%;transform:translateX(-50%);width:23%;height:24px;border:1px solid #ff168b85;background:#ff168b0b}
+.pitchTopGoal{top:0;border-top:0}.pitchBottomGoal{bottom:0;border-bottom:0}
+.lineupPlayers{position:relative;z-index:1;min-height:520px;display:flex;flex-direction:column;justify-content:space-around;align-items:center;padding:24px 12px;gap:12px}
+.lineupPlaceholder{color:var(--muted);font-size:12px;text-align:center;padding:18px}
+.lineupPlayer{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:66px;text-align:center;color:#fff}
+.lineupPlayerAvatar{width:44px;height:44px;display:grid;place-items:center;border:2px solid var(--pink);border-radius:50%;background:#15151d;color:#fff;font:900 15px 'Barlow Condensed';box-shadow:0 0 16px #ff168b45}
+.lineupPlayer strong{font-size:9px;line-height:1.15;text-shadow:0 1px 5px #000;max-width:84px;overflow-wrap:anywhere}
+.lineupPlayer small{color:#ff8ac5;font-size:8px;font-weight:800}
+.lineupBench{margin-top:16px;padding:18px;background:var(--bg);border:1px solid var(--line);border-radius:9px}
+.lineupBench h3,.lineupCoach h3{margin:0 0 12px;font:800 21px 'Barlow Condensed';letter-spacing:.05em}
+#lineupBenchPlayers{display:flex;flex-wrap:wrap;gap:9px}
+#lineupBenchPlayers .lineupPlayer{flex-direction:row;min-width:0;gap:7px;padding:7px 10px;background:var(--panel);border:1px solid var(--line);border-radius:7px}
+#lineupBenchPlayers .lineupPlayerAvatar{width:32px;height:32px;font-size:12px}
+#lineupBenchPlayers .lineupPlayer strong{max-width:none}
+.lineupCoach{display:flex;gap:14px;align-items:center;margin-top:14px;padding:17px;background:linear-gradient(110deg,#ff168b18,transparent);border:1px solid #ff168b40;border-radius:9px}
+.lineupCoach h3{margin:0 0 4px}.lineupCoach p,.lineupCoach small{margin:0;color:var(--muted);font-size:10px;line-height:1.5}.lineupCoachIcon{width:42px;height:42px;display:grid;place-items:center;border-radius:8px;background:#ff168b20;color:var(--pink);font-size:22px;flex:none}
+.lineupSide{display:grid;gap:16px}
+.lineupMatchCard,.mvpCard{padding:19px;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow)}
+.lineupMatchTeams{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);align-items:center;gap:8px;margin:20px 0}
+.lineupMatchTeams>div{min-width:0;display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center}
+.lineupMatchTeams img,.lineupOpponentCrest{width:54px;height:54px;object-fit:contain;display:grid;place-items:center;border-radius:50%;background:var(--panel);border:1px solid var(--line);font-size:23px}
+.lineupMatchTeams strong{font-size:10px;line-height:1.25;overflow-wrap:anywhere}
+.lineupMatchScore{text-align:center;color:var(--pink);font:900 21px 'Barlow Condensed'}
+.lineupMatchMeta{display:grid;gap:8px;padding-top:13px;border-top:1px solid var(--line);color:var(--muted);font-size:10px;line-height:1.4}
+.mvpHeading{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.mvpHeading>span{width:42px;height:42px;display:grid;place-items:center;background:#ff168b18;border-radius:9px;font-size:21px}
+.mvpHeading h2{font-size:28px;margin:0 0 4px}.mvpHeading p{margin:0;color:var(--muted);font-size:10px}
+.mvpPlayers{display:grid;gap:8px}
+.mvpCandidate{display:flex;align-items:center;gap:10px;width:100%;padding:10px;background:var(--panel);border:1px solid var(--line);border-radius:7px;color:var(--text);text-align:left;cursor:pointer;transition:.18s}
+.mvpCandidate:hover,.mvpCandidate.selected{border-color:var(--pink);background:#ff168b13}
+.mvpCandidateAvatar{width:34px;height:34px;display:grid;place-items:center;flex:none;border-radius:50%;background:var(--panel2);color:var(--pink);font:900 13px 'Barlow Condensed'}
+.mvpCandidate strong{font-size:11px}.mvpCandidate small{display:block;color:var(--muted);font-size:9px;margin-top:3px}
+.mvpFeedback{min-height:16px;margin:10px 0 0;color:var(--pink);font-size:10px}
+.mvpNavigation{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.mvpNavCard{display:flex;flex-direction:column;align-items:center;gap:5px;padding:15px 8px;background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--muted);cursor:pointer;transition:.18s}
+.mvpNavCard>span{font-size:19px}.mvpNavCard strong{font-size:10px;letter-spacing:.06em}.mvpNavCard small{font-size:8px;letter-spacing:.1em}.mvpNavCard.active{border-color:var(--pink);background:#ff168b14;color:var(--pink)}
+.mvpExtraView{margin-top:14px}.mvpRankingList{display:grid;gap:8px}.mvpRankingRow{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:10px;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:7px}.mvpRankingRow .rankNo{color:var(--pink);font:900 20px 'Barlow Condensed'}.mvpRankingRow strong{font-size:11px}.mvpRankingRow small{display:block;color:var(--muted);font-size:9px;margin-top:3px}.mvpRankingRow b{color:var(--pink);font:900 20px 'Barlow Condensed'}
+.mvpHistoryItem{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:7px;margin-bottom:8px}.mvpHistoryItem strong{font-size:11px}.mvpHistoryItem small{display:block;color:var(--muted);font-size:9px;margin-top:4px}.mvpHistoryItem b{color:var(--pink);font-size:10px;text-align:right}
+@media(max-width:900px){.lineupDashboard{grid-template-columns:1fr}.lineupSide{grid-template-columns:1fr 1fr;align-items:start}.lineupPitch,.lineupPlayers{min-height:480px}}
+@media(max-width:650px){.lineupDashboard{gap:14px;margin-top:22px}.lineupSide{grid-template-columns:1fr}.lineupPitch,.lineupPlayers{min-height:450px}.pitchMarkings{inset:9px}.pitchCenterCircle{width:88px;height:88px}.lineupPlayerAvatar{width:39px;height:39px}.lineupPlayer{min-width:56px}.lineupPlayer strong{font-size:8px;max-width:72px}.lineupBench{padding:13px}.lineupCoach{padding:13px}.lineupMatchCard,.mvpCard{padding:15px}.mvpNavigation{gap:6px}.mvpNavCard{padding:12px 4px}.mvpNavCard strong{font-size:9px}.mvpNavCard small{font-size:7px}}
