@@ -812,19 +812,38 @@ function renderLineup() {
   const match = fixture?.match;
   const home = match?.home || `ROALCA FS ${lineupTeam}`;
   const away = match?.away || "RIVAL";
-  const roalcaIsHome = match ? isRoalca(home) : true;
   const homeName = document.querySelector("#lineupHomeName");
   const awayName = document.querySelector("#lineupAwayName");
   const score = document.querySelector("#lineupMatchScore");
   const round = document.querySelector("#lineupMatchRound");
   const date = document.querySelector("#lineupMatchDate");
   const venue = document.querySelector("#lineupMatchVenue");
+
+  // Actualiza los nombres y los dos escudos según quién juega como local.
   if (homeName) homeName.textContent = shortName(home);
   if (awayName) awayName.textContent = shortName(away);
+
+  const homeCrest = document.querySelector("#lineupHomeName")?.parentElement?.querySelector("img");
+  const awayCrest = document.querySelector("#lineupOpponentCrest");
+  const homePath = crestPath(home);
+  if (homeCrest && homePath) {
+    homeCrest.src = homePath;
+    homeCrest.alt = `Escudo de ${shortName(home)}`;
+  }
+  if (awayCrest) {
+    const awayMarkup = crestHtml(away);
+    awayCrest.innerHTML = awayMarkup || lineupEscape(initials(away));
+    awayCrest.setAttribute("aria-label", `Escudo de ${shortName(away)}`);
+  }
+
   if (score) score.textContent = match?.homeScore != null ? `${match.homeScore}–${match.awayScore}` : "VS";
   if (round) round.textContent = fixture ? `JORNADA ${fixture.round}` : "PRÓXIMO ENCUENTRO";
-  if (date) date.textContent = `📅 ${fixture?.date || "Fecha pendiente"}`;
-  if (venue) venue.textContent = `📍 ${config.venue || "Pabellón pendiente de confirmar"}`;
+
+  const matchDate = fixture?.date || "";
+  const matchTime = fixture?.time || fixture?.detail?.[1] || "";
+  const matchVenue = config.venue || fixture?.detail?.[2] || "";
+  if (date) date.textContent = `📅 ${matchDate || "Fecha pendiente"}${matchTime ? ` · ${matchTime} h` : ""}`;
+  if (venue) venue.textContent = `📍 ${matchVenue || "Pabellón pendiente de confirmar"}`;
 
   const candidates = (config.mvpCandidates?.length ? config.mvpCandidates : (config.starters || []).concat(config.bench || []))
     .map(n => playerByNumber(lineupTeam, n)).filter(Boolean);
