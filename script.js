@@ -828,3 +828,26 @@ renderFixtures();
 renderHomeNextMatches();
 renderResults();
 renderStats();
+
+/* =========================================
+   ROALCA MVP - SESIÓN ANÓNIMA
+========================================= */
+
+async function mvpEnsureSession() {
+  const { data: sessionData, error: sessionError } =
+    await supabaseClient.auth.getSession();
+
+  if (sessionError) throw sessionError;
+
+  if (sessionData.session) {
+    return sessionData.session;
+  }
+
+  const { data, error } =
+    await supabaseClient.auth.signInAnonymously();
+
+  if (error) throw error;
+
+  return data.session;
+}
+
