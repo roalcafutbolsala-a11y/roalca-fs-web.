@@ -1010,3 +1010,4 @@ body:has(#plantilla:target) main > .selector {
 .resultsContainer.theme-ALL .divisionBResult{--result-accent:#19f545;--result-glow:#19f54518}
 .resultsContainer.theme-ALL .allResultMatch.ourResultMatch{border-color:color-mix(in srgb,var(--result-accent) 65%,transparent);box-shadow:0 0 12px var(--result-glow)}
 .resultsContainer.theme-ALL .allResultDivision,.resultsContainer.theme-ALL .allResultScore,.resultsContainer.theme-ALL .allResultScorers b{color:var(--result-accent)}
+
