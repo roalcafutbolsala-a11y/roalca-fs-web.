@@ -851,3 +851,22 @@ async function mvpEnsureSession() {
   return data.session;
 }
 
+
+/* =========================================
+   ROALCA MVP - CARGAR JORNADAS
+========================================= */
+
+async function mvpLoadMatches() {
+  const { data, error } = await supabaseClient
+    .from("mvp_matches")
+    .select("*")
+    .order("round_number", { ascending: false });
+
+  if (error) {
+    console.error("Error cargando jornadas MVP:", error);
+    throw error;
+  }
+
+  return data || [];
+}
+
