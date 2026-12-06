@@ -454,7 +454,7 @@ function renderHomeNextMatches() {
    RESULTADOS
 ================================= */
 
-const resultFilter = { team: 'A', round: 1 };
+const resultFilter = { team: 'A', round: null, autoRound: true };
 
 const resultScorers = {
   A: {
@@ -479,6 +479,27 @@ function resultRounds() {
     A: roundsA.find(r => Number(r.round) === n),
     B: roundsB.find(r => Number(r.round) === n)
   }));
+}
+
+function latestCompletedResultRound(rounds) {
+  // Default: última jornada cuya fecha ya llegó y en la que se ha cargado
+  // al menos un marcador real. No se basa en el número de jornada,
+  // por lo que jornadas aplazadas no adelantan el histórico.
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const completed = rounds.filter(round => {
+    const dateText = round.A?.date || round.B?.date || '';
+    const parts = dateText.split('/');
+    if (parts.length !== 3) return false;
+    const date = new Date(Number(parts[2]), Number(parts[1]) - 1, Number(parts[0]));
+    if (Number.isNaN(date.getTime()) || date > today) return false;
+    const fixtures = [...(round.A?.matches || []), ...(round.B?.matches || [])];
+    return fixtures.some(match =>
+      Number.isFinite(Number(match.homeScore)) && match.homeScore !== null && match.homeScore !== '' &&
+      Number.isFinite(Number(match.awayScore)) && match.awayScore !== null && match.awayScore !== ''
+    );
+  });
+  return completed.sort((a, b) => Number(b.round) - Number(a.round))[0]?.round || 1;
 }
 
 function resultDate(roundA, roundB, match) {
@@ -554,6 +575,9 @@ function renderResults() {
   const roundSelect = $('#resultsRoundFilter');
   if (!container || !roundSelect) return;
   const rounds = resultRounds();
+  if (resultFilter.autoRound || !resultFilter.round) {
+    resultFilter.round = latestCompletedResultRound(rounds);
+  }
   roundSelect.innerHTML = rounds.map(r => `<option value="${r.round}">Jornada ${r.round}</option>`).join('');
   roundSelect.value = String(resultFilter.round);
   const selected = rounds.find(r => r.round === Number(resultFilter.round)) || rounds[0];
@@ -572,6 +596,7 @@ $$('[data-result-team]').forEach(btn => btn.addEventListener('click', () => {
 }));
 $('#resultsRoundFilter')?.addEventListener('change', e => {
   resultFilter.round = Number(e.target.value) || 1;
+  resultFilter.autoRound = false; // respetar la jornada que el visitante elige
   renderResults();
 });
 
