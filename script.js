@@ -536,7 +536,8 @@ function renderAllResults(roundObj) {
       const teamKey = match.home.includes('"B"') || match.away.includes('"B"') ? 'B' : 'A';
       scorers = resultScorers[teamKey]?.[roundObj.round] || [];
     }
-    return `<article class="allResultMatch ${isOurMatch ? 'ourResultMatch' : ''}">
+    const divisionClass = idx === 0 ? 'divisionAResult' : 'divisionBResult';
+    return `<article class="allResultMatch ${divisionClass} ${isOurMatch ? 'ourResultMatch' : ''}">
       <small class="allResultDivision">${division}</small>
       <div class="allResultTeams"><div class="allResultTeam"><span>${crestHtml(match.home)}</span><b>${shortName(match.home)}</b></div><strong class="allResultScore">${score}</strong><div class="allResultTeam away"><span>${crestHtml(match.away)}</span><b>${shortName(match.away)}</b></div></div>
       ${isOurMatch && scorers.length ? `<div class="allResultScorers"><b>Goleadores Roalca:</b> ${scorers.join(' · ')}</div>` : ''}
@@ -553,6 +554,8 @@ function renderResults() {
   roundSelect.value = String(resultFilter.round);
   const selected = rounds.find(r => r.round === Number(resultFilter.round)) || rounds[0];
   const selectedTeam = resultFilter.team;
+  container.classList.remove('theme-A', 'theme-B', 'theme-ALL');
+  container.classList.add(`theme-${selectedTeam}`);
   container.innerHTML = `<div class="resultsRoundHeading"><b>JORNADA ${selected.round}</b><span>${selected.A?.date || selected.B?.date || ''}</span></div>` +
     (selectedTeam === 'A' ? renderRoalcaResult('A', selected) :
      selectedTeam === 'B' ? renderRoalcaResult('B', selected) : renderAllResults(selected));
