@@ -523,7 +523,7 @@ function renderAllResults(roundObj) {
   const matches = [];
   [roundObj.A, roundObj.B].forEach((round, idx) => {
     if (!round) return;
-    round.matches.forEach(match => matches.push({ match, division: idx === 0 ? 'DIVISIÓN DE HONOR' : 'AFICIONADOS · GRUPO A' }));
+    round.matches.forEach(match => matches.push({ match, division: idx === 0 ? 'DIVISIÓN DE HONOR' : 'AFICIONADOS · GRUPO A', divisionClass: idx === 0 ? 'divisionAResult' : 'divisionBResult' }));
   });
   if (!matches.length) return '<div class="empty">No hay calendario cargado para esta jornada.</div>';
   return `<div class="allResultsList">${matches.map(({match, division}) => {
@@ -536,7 +536,6 @@ function renderAllResults(roundObj) {
       const teamKey = match.home.includes('"B"') || match.away.includes('"B"') ? 'B' : 'A';
       scorers = resultScorers[teamKey]?.[roundObj.round] || [];
     }
-    const divisionClass = idx === 0 ? 'divisionAResult' : 'divisionBResult';
     return `<article class="allResultMatch ${divisionClass} ${isOurMatch ? 'ourResultMatch' : ''}">
       <small class="allResultDivision">${division}</small>
       <div class="allResultTeams"><div class="allResultTeam"><span>${crestHtml(match.home)}</span><b>${shortName(match.home)}</b></div><strong class="allResultScore">${score}</strong><div class="allResultTeam away"><span>${crestHtml(match.away)}</span><b>${shortName(match.away)}</b></div></div>
