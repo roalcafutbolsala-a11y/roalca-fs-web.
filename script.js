@@ -1,6 +1,14 @@
 const D = window.ROALCA_DATA;
 
 let team = "A";
+// SUPABASE - VOTACIONES MVP
+const SUPABASE_URL = "https://hogwfqpbmwrsyhxwcevp.supabase.co";
+const SUPABASE_KEY = "sb_publishable_H0sQ6-4qKHN8AsEXL4mEFw_Yr-a4HiH";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 let position = "Todos";
 let agendaTeam = "A";
 let agendaMode = "roalca";
