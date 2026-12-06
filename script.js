@@ -521,19 +521,24 @@ function renderRoalcaResult(teamKey, roundObj) {
 
 function renderAllResults(roundObj) {
   const matches = [];
+  // Cada competición conserva su índice al construir la lista; no se usa
+  // idx dentro del map posterior (allí no existía y provocaba ReferenceError).
   [roundObj.A, roundObj.B].forEach((round, idx) => {
-    if (!round) return;
-    round.matches.forEach(match => matches.push({ match, division: idx === 0 ? 'DIVISIÓN DE HONOR' : 'AFICIONADOS · GRUPO A', divisionClass: idx === 0 ? 'divisionAResult' : 'divisionBResult' }));
+    if (!round || !Array.isArray(round.matches)) return;
+    round.matches.forEach(match => matches.push({
+      match,
+      division: idx === 0 ? 'DIVISIÓN DE HONOR' : 'AFICIONADOS · GRUPO A',
+      divisionClass: idx === 0 ? 'divisionAResult' : 'divisionBResult'
+    }));
   });
   if (!matches.length) return '<div class="empty">No hay calendario cargado para esta jornada.</div>';
-  return `<div class="allResultsList">${matches.map(({match, division}) => {
+  return `<div class="allResultsList">${matches.map(({match, division, divisionClass}) => {
     const homeRoalca = isRoalca(match.home), awayRoalca = isRoalca(match.away);
     const isOurMatch = homeRoalca || awayRoalca;
     const score = scoreText(match);
-    const roundKey = homeRoalca ? 'A' : awayRoalca ? 'A' : '';
     let scorers = [];
     if (isOurMatch) {
-      const teamKey = match.home.includes('"B"') || match.away.includes('"B"') ? 'B' : 'A';
+      const teamKey = String(match.home).includes('"B"') || String(match.away).includes('"B"') ? 'B' : 'A';
       scorers = resultScorers[teamKey]?.[roundObj.round] || [];
     }
     return `<article class="allResultMatch ${divisionClass} ${isOurMatch ? 'ourResultMatch' : ''}">
