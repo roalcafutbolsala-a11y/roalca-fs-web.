@@ -870,3 +870,23 @@ async function mvpLoadMatches() {
   return data || [];
 }
 
+
+/* =========================================
+   ROALCA MVP - CARGAR CONVOCATORIA
+========================================= */
+
+async function mvpLoadCandidates(matchId) {
+  const { data, error } = await supabaseClient
+    .from("mvp_candidates")
+    .select("*")
+    .eq("match_id", matchId)
+    .order("shirt_number", { ascending: true });
+
+  if (error) {
+    console.error("Error cargando candidatos MVP:", error);
+    throw error;
+  }
+
+  return data || [];
+}
+
