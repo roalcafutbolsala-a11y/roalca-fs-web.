@@ -691,3 +691,213 @@ renderFixtures();
 renderHomeNextMatches();
 renderResults();
 renderStats();
+/* =====================================================
+   ROALCA FS · ALINEACIÓN + MVP
+   Configuración de convocatorias y votos del dispositivo
+   Para cada partido se rellenan los dorsales en ROALCA_LINEUPS.
+===================================================== */
+
+// Completa aquí los dorsales titulares y suplentes cuando se confirme cada convocatoria.
+// Ejemplo: A: { round: 6, starters: [13, 5, 7, 9, 10], bench: [2, 3, 6, 8] }
+// El quinteto se muestra en el orden indicado. Los jugadores se buscan en data.js.
+window.ROALCA_LINEUPS = window.ROALCA_LINEUPS || {
+  A: { round: null, starters: [], bench: [], date: "", venue: "" },
+  B: { round: null, starters: [], bench: [], date: "", venue: "" }
+};
+
+let lineupTeam = "A";
+let mvpView = "vote";
+const MVP_STORAGE_KEY = "roalca_fs_mvp_v1";
+
+function lineupEscape(value) {
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[ch]));
+}
+
+function getMvpStore() {
+  try { return JSON.parse(localStorage.getItem(MVP_STORAGE_KEY) || '{"votes":{},"history":[]}'); }
+  catch { return { votes: {}, history: [] }; }
+}
+
+function saveMvpStore(store) {
+  try { localStorage.setItem(MVP_STORAGE_KEY, JSON.stringify(store)); }
+  catch (error) { console.warn("No se pudo guardar el MVP en este navegador", error); }
+}
+
+function findLineupMatch(teamKey, config) {
+  const rounds = D?.[`fixtures${teamKey}`] || [];
+  const targetRound = Number(config?.round);
+  if (targetRound) {
+    const selected = rounds.find(r => Number(r.round) === targetRound);
+    const match = selected?.matches?.find(m => isRoalca(m.home) || isRoalca(m.away));
+    if (match) return { round: selected.round, date: config.date || selected.date || "", match };
+  }
+  const today = new Date(); today.setHours(0,0,0,0);
+  const upcoming = rounds.map(r => ({
+    round: r.round, date: r.date,
+    match: (r.matches || []).find(m => isRoalca(m.home) || isRoalca(m.away))
+  })).filter(x => x.match && parseSpanishDate(x.date) >= today)
+    .sort((a,b) => parseSpanishDate(a.date) - parseSpanishDate(b.date))[0];
+  if (upcoming) return { ...upcoming, date: config.date || upcoming.date };
+  const latest = rounds.slice().reverse().map(r => ({
+    round: r.round, date: r.date,
+    match: (r.matches || []).find(m => isRoalca(m.home) || isRoalca(m.away))
+  })).find(x => x.match);
+  return latest ? { ...latest, date: config.date || latest.date || "" } : null;
+}
+
+function parseSpanishDate(value) {
+  const parts = String(value || "").split("/");
+  if (parts.length !== 3) return new Date("invalid");
+  return new Date(Number(parts[2]), Number(parts[1])-1, Number(parts[0]));
+}
+
+function playerByNumber(teamKey, number) {
+  return (D?.teams?.[teamKey]?.players || []).find(p => String(p.number) === String(number));
+}
+
+function lineupPlayerMarkup(player, compact = false) {
+  if (!player) return "";
+  const initialsText = lineupEscape((player.name || "?").split(/\s+/).map(x => x[0]).slice(0,2).join(""));
+  return `<div class="lineupPlayer ${compact ? "compact" : ""}">
+    <span class="lineupPlayerAvatar">${lineupEscape(player.number)}</span>
+    <strong>${lineupEscape(player.name)}</strong>
+    <small>#${lineupEscape(player.number)} · ${lineupEscape(player.position || "Jugador")}</small>
+  </div>`;
+}
+
+function renderLineup() {
+  const config = window.ROALCA_LINEUPS?.[lineupTeam] || {};
+  const roster = D?.teams?.[lineupTeam]?.players || [];
+  const fixture = findLineupMatch(lineupTeam, config);
+  const badge = document.querySelector("#lineupTeamBadge");
+  if (badge) badge.textContent = `ROALCA ${lineupTeam}`;
+  const roundLabel = document.querySelector("#lineupRoundLabel");
+  if (roundLabel) roundLabel.textContent = fixture ? `JORNADA ${fixture.round}` : "ONCE / QUINTETO";
+
+  const starters = (config.starters || []).map(n => playerByNumber(lineupTeam, n)).filter(Boolean);
+  const bench = (config.bench || []).map(n => playerByNumber(lineupTeam, n)).filter(Boolean);
+  const pitch = document.querySelector("#lineupPlayers");
+  const benchBox = document.querySelector("#lineupBenchPlayers");
+  if (pitch) pitch.innerHTML = starters.length
+    ? starters.map(p => lineupPlayerMarkup(p)).join("")
+    : '<div class="lineupPlaceholder">El quinteto titular se publicará cuando se confirme la convocatoria.</div>';
+  if (benchBox) benchBox.innerHTML = bench.length
+    ? bench.map(p => lineupPlayerMarkup(p, true)).join("")
+    : '<p class="lineupPlaceholder">Suplentes pendientes de confirmar.</p>';
+
+  const match = fixture?.match;
+  const home = match?.home || `ROALCA FS ${lineupTeam}`;
+  const away = match?.away || "RIVAL";
+  const roalcaIsHome = match ? isRoalca(home) : true;
+  const homeName = document.querySelector("#lineupHomeName");
+  const awayName = document.querySelector("#lineupAwayName");
+  const score = document.querySelector("#lineupMatchScore");
+  const round = document.querySelector("#lineupMatchRound");
+  const date = document.querySelector("#lineupMatchDate");
+  const venue = document.querySelector("#lineupMatchVenue");
+  if (homeName) homeName.textContent = shortName(home);
+  if (awayName) awayName.textContent = shortName(away);
+  if (score) score.textContent = match?.homeScore != null ? `${match.homeScore}–${match.awayScore}` : "VS";
+  if (round) round.textContent = fixture ? `JORNADA ${fixture.round}` : "PRÓXIMO ENCUENTRO";
+  if (date) date.textContent = `📅 ${fixture?.date || "Fecha pendiente"}`;
+  if (venue) venue.textContent = `📍 ${config.venue || "Pabellón pendiente de confirmar"}`;
+
+  const candidates = (config.mvpCandidates?.length ? config.mvpCandidates : (config.starters || []).concat(config.bench || []))
+    .map(n => playerByNumber(lineupTeam, n)).filter(Boolean);
+  renderMvpCandidates(candidates, fixture);
+  renderMvpExtraView();
+}
+
+function renderMvpCandidates(candidates, fixture) {
+  const box = document.querySelector("#mvpPlayers");
+  const feedback = document.querySelector("#mvpFeedback");
+  if (!box) return;
+  if (!fixture || !candidates.length) {
+    box.innerHTML = '<div class="empty">La votación se activará cuando publiquemos la convocatoria del partido.</div>';
+    if (feedback) feedback.textContent = "";
+    return;
+  }
+  const voteId = `${lineupTeam}-${fixture.round}-${fixture.date || "sin-fecha"}`;
+  const store = getMvpStore();
+  const alreadyVoted = Boolean(store.votes[voteId]);
+  box.innerHTML = candidates.map(p => `
+    <button class="mvpCandidate ${store.votes[voteId] === String(p.number) ? "selected" : ""}" type="button" data-mvp-player="${lineupEscape(p.number)}" ${alreadyVoted ? "disabled" : ""}>
+      <span class="mvpCandidateAvatar">#${lineupEscape(p.number)}</span>
+      <span><strong>${lineupEscape(p.name)}</strong><small>${lineupEscape(p.position || "Jugador")}</small></span>
+    </button>`).join("");
+  if (feedback) feedback.textContent = alreadyVoted
+    ? "¡Gracias! Ya has votado en este partido desde este navegador."
+    : "Selecciona un jugador para registrar tu voto en este dispositivo.";
+  box.querySelectorAll("[data-mvp-player]").forEach(button => {
+    button.addEventListener("click", () => castMvpVote(voteId, button.dataset.mvpPlayer, candidates, fixture));
+  });
+}
+
+function castMvpVote(voteId, playerNumber, candidates, fixture) {
+  const store = getMvpStore();
+  if (store.votes[voteId]) return;
+  const player = candidates.find(p => String(p.number) === String(playerNumber));
+  if (!player) return;
+  store.votes[voteId] = String(player.number);
+  const existing = store.history.find(x => x.id === voteId);
+  if (existing) existing.votes[String(player.number)] = (existing.votes[String(player.number)] || 0) + 1;
+  else store.history.push({ id: voteId, team: lineupTeam, round: fixture.round, date: fixture.date || "", votes: { [String(player.number)]: 1 } });
+  saveMvpStore(store);
+  renderMvpCandidates(candidates, fixture);
+  renderMvpExtraView();
+}
+
+function renderMvpExtraView() {
+  const target = document.querySelector("#mvpExtraView");
+  if (!target) return;
+  const store = getMvpStore();
+  const history = store.history.filter(x => x.team === lineupTeam);
+  if (mvpView === "vote") {
+    target.innerHTML = '<p class="note">Cada navegador puede registrar un voto por partido. Los votos todavía no se comparten entre distintos dispositivos.</p>';
+    return;
+  }
+  if (mvpView === "ranking") {
+    const totals = {};
+    history.forEach(item => Object.entries(item.votes || {}).forEach(([number, count]) => {
+      totals[number] = (totals[number] || 0) + Number(count || 0);
+    }));
+    const rows = Object.entries(totals).map(([number, votes]) => ({ player: playerByNumber(lineupTeam, number), votes }))
+      .filter(x => x.player).sort((a,b) => b.votes-a.votes);
+    target.innerHTML = rows.length ? `<div class="mvpRankingList">${rows.map((x,i) => `
+      <div class="mvpRankingRow"><span class="rankNo">${i+1}</span><div><strong>${lineupEscape(x.player.name)}</strong><small>ROALCA ${lineupTeam} · #${x.player.number}</small></div><b>${x.votes} voto${x.votes===1?"":"s"}</b></div>`).join("")}</div>`
+      : '<div class="empty">El ranking aparecerá cuando se registren los primeros votos en este navegador.</div>';
+    return;
+  }
+  const items = history.slice().reverse();
+  target.innerHTML = items.length ? items.map(item => {
+    const winner = Object.entries(item.votes || {}).sort((a,b) => b[1]-a[1])[0];
+    const player = winner ? playerByNumber(lineupTeam, winner[0]) : null;
+    return `<div class="mvpHistoryItem"><div><strong>JORNADA ${lineupEscape(item.round)}</strong><small>${lineupEscape(item.date || "Fecha pendiente")}</small></div><b>${player ? lineupEscape(player.name) : "Sin resultado"}</b></div>`;
+  }).join("") : '<div class="empty">Todavía no hay MVP registrados para este equipo.</div>';
+}
+
+function setupLineupControls() {
+  const header = document.querySelector(".lineupTeamHeader");
+  if (header && !document.querySelector("#lineupTeamTabs")) {
+    const tabs = document.createElement("div");
+    tabs.id = "lineupTeamTabs";
+    tabs.className = "tabs small";
+    tabs.innerHTML = '<button type="button" class="active" data-lineup-team="A">ROALCA A</button><button type="button" data-lineup-team="B">ROALCA B</button>';
+    header.appendChild(tabs);
+    tabs.querySelectorAll("[data-lineup-team]").forEach(button => button.addEventListener("click", () => {
+      lineupTeam = button.dataset.lineupTeam;
+      tabs.querySelectorAll("button").forEach(x => x.classList.toggle("active", x === button));
+      renderLineup();
+    }));
+  }
+  document.querySelectorAll("[data-mvp-view]").forEach(button => button.addEventListener("click", () => {
+    mvpView = button.dataset.mvpView;
+    document.querySelectorAll("[data-mvp-view]").forEach(x => x.classList.toggle("active", x === button));
+    renderMvpExtraView();
+  }));
+}
+
+setupLineupControls();
+renderLineup();
