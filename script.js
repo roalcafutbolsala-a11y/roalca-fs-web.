@@ -890,3 +890,38 @@ async function mvpLoadCandidates(matchId) {
   return data || [];
 }
 
+
+/* =========================================
+   ROALCA MVP - SELECTOR DE JORNADAS
+========================================= */
+
+async function mvpInitMatchSelector() {
+  const selector = document.getElementById("mvpMatchSelector");
+
+  if (!selector) {
+    console.warn("No se encuentra #mvpMatchSelector");
+    return;
+  }
+
+  selector.innerHTML = '<option value="">Cargando jornadas...</option>';
+
+  try {
+    const matches = await mvpLoadMatches();
+
+    selector.innerHTML = '<option value="">Selecciona jornada</option>';
+
+    matches.forEach(match => {
+      const option = document.createElement("option");
+      option.value = match.id;
+      option.textContent =
+        `Jornada ${match.round_number} · Roalca ${match.team}`;
+
+      selector.appendChild(option);
+    });
+
+  } catch (error) {
+    console.error(error);
+    selector.innerHTML = '<option value="">Error al cargar jornadas</option>';
+  }
+}
+
