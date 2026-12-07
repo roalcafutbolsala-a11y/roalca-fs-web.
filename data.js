@@ -1007,8 +1007,8 @@ window.ROALCA_DATA = {
       {
         "home": "CASTILLA 2.0 LAST DANCE",
         "away": "CUBATASARAY F.C",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 0,
+        "awayScore": 2
       }
     ]
   },
