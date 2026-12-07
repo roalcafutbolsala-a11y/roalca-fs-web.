@@ -1025,3 +1025,48 @@ async function mvpCastVote(matchId, candidateId) {
   }
 }
 
+
+/* =========================================
+   ROALCA MVP - BOTÓN DE VOTACIÓN
+========================================= */
+
+document
+  .getElementById("mvpVoteButton")
+  ?.addEventListener("click", async () => {
+    const selector = document.getElementById("mvpMatchSelector");
+    const message = document.getElementById("mvpVoteMessage");
+
+    const matchId = selector?.value;
+    const selected = document.querySelector(
+      'input[name="mvpCandidate"]:checked'
+    );
+
+    if (!matchId) {
+      message.textContent = "Selecciona primero una jornada.";
+      return;
+    }
+
+    if (!selected) {
+      message.textContent = "Selecciona un jugador para votar.";
+      return;
+    }
+
+    const button = document.getElementById("mvpVoteButton");
+    button.disabled = true;
+    message.textContent = "Registrando tu voto...";
+
+    const result = await mvpCastVote(matchId, selected.value);
+
+    if (result.success) {
+      message.textContent = "¡Tu voto se ha registrado correctamente! ⚽";
+      document.querySelectorAll(
+        'input[name="mvpCandidate"]'
+      ).forEach(input => input.disabled = true);
+    } else {
+      message.textContent =
+        result.message || "No se pudo registrar el voto.";
+    }
+
+    button.disabled = false;
+  });
+
