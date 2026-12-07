@@ -821,135 +821,62 @@ renderHomeNextMatches();
 renderResults();
 renderStats();
 
-/* =================================
-   MVP MANUAL POR JORNADA — ROALCA
-================================= */
-(function initManualMVP(){
-  const mvpData = {
-    A: {1:"Fran", 2:"D. Jiménez", 3:"Juanjo", 4:"Fran"},
-    B: {1:"Berlanga", 2:"Berlanga", 3:"Berlanga", 4:"Alex"}
-  };
 
-  const maxRounds = {A:18, B:11};
-  let mvpTeam = "A";
-  let mvpRound = 1;
+<!-- ================= MVP MANUAL ================= -->
 
-  const byId = id => document.getElementById(id);
+<section class="section darkPanel" id="mvp">
 
-  const norm = s => String(s||"")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g,"")
-    .toLowerCase()
-    .replace(/[^a-z0-9]/g,"");
+  <div class="sectionHead">
+    <div>
+      <p class="eyebrow">03 / RECONOCIMIENTO</p>
+      <h2>EL MVP DE <em>LA JORNADA.</em></h2>
+    </div>
+    <span class="pill">TEMPORADA 2026/27</span>
+  </div>
 
-  function playerFor(teamKey, name){
-    const roster = D && D.teams && D.teams[teamKey]
-      && D.teams[teamKey].players || [];
+  <div class="mvpControls">
+    <div class="tabs" id="mvpTeamTabs">
+      <button class="active" data-mvp-team="A">ROALCA A</button>
+      <button data-mvp-team="B">ROALCA B</button>
+    </div>
 
-    return roster.find(p => norm(p.name) === norm(name))
-      || roster.find(p =>
-        norm(p.name).includes(norm(name))
-        || norm(name).includes(norm(p.name))
-      )
-      || null;
-  }
+    <label>
+      JORNADA
+      <select id="mvpRound"></select>
+    </label>
+  </div>
 
-  function render(){
-    const select=byId("mvpRound");
-    const board=byId("mvpBoard");
+  <div class="mvpBoard" id="mvpBoard">
 
-    if(!select || !board) return;
+    <div class="mvpPlayerPhoto">
+      <img id="mvpPhoto"
+           src="escudo-roalca.png"
+           alt="Jugador MVP">
+    </div>
 
-    const total=maxRounds[mvpTeam];
-    select.innerHTML="";
+    <div class="mvpBoardInfo">
+      <span class="mvpAward">★ JUGADOR DESTACADO ★</span>
 
-    for(let r=1;r<=total;r++){
-      const opt=document.createElement("option");
-      opt.value=String(r);
-      opt.textContent="Jornada "+r;
-      select.appendChild(opt);
-    }
+      <p id="mvpTeamLabel">ROALCA FS A</p>
 
-    mvpRound=Math.min(Math.max(1,mvpRound),total);
-    select.value=String(mvpRound);
+      <h3 id="mvpRoundTitle">JORNADA 1</h3>
 
-    const chosen=mvpData[mvpTeam][mvpRound];
-    const player=chosen ? playerFor(mvpTeam,chosen) : null;
+      <div class="mvpDivider"></div>
 
-    const nameEl=byId("mvpPlayerName");
-    const photo=byId("mvpPhoto");
-    const label=byId("mvpTeamLabel");
-    const title=byId("mvpRoundTitle");
+      <span>MVP</span>
 
-    if(label)
-      label.textContent=mvpTeam==="A"?"ROALCA FS A":"ROALCA FS B";
+      <h2 id="mvpPlayerName">POR ANUNCIAR</h2>
 
-    if(title)
-      title.textContent="Jornada "+mvpRound;
+      <p>EL MEJOR DE LA JORNADA</p>
+    </div>
 
-    if(nameEl)
-      nameEl.textContent=chosen || "MVP pendiente";
+  </div>
 
-    if(photo){
-      photo.src=player && player.photo
-        ? player.photo
-        : "assets/escudo-roalca.png";
+  <div class="mvpHistory">
+    <p class="eyebrow">TEMPORADA 2026 / 2027</p>
+    <h3>HISTÓRICO <em>MVP.</em></h3>
+    <div id="mvpHistoryList"></div>
+  </div>
 
-      photo.alt=chosen
-        ? "MVP "+chosen
-        : "Escudo Roalca";
-    }
+</section>
 
-    board.dataset.team=mvpTeam;
-    board.dataset.round=String(mvpRound);
-
-    document.querySelectorAll("[data-mvp-team]")
-      .forEach(b=>b.classList.toggle(
-        "active",
-        b.dataset.mvpTeam===mvpTeam
-      ));
-
-    const history=byId("mvpHistoryList");
-
-    if(history){
-      history.innerHTML="";
-
-      for(let r=1;r<=total;r++){
-        const li=document.createElement("div");
-        li.className="mvp-history-item";
-
-        const who=mvpData[mvpTeam][r] || "Pendiente";
-
-        li.innerHTML='<span>Jornada '+r+'</span><strong></strong>';
-        li.querySelector("strong").textContent=who;
-
-        if(r===mvpRound)
-          li.classList.add("active");
-
-        li.addEventListener("click",()=>{
-          mvpRound=r;
-          render();
-        });
-
-        history.appendChild(li);
-      }
-    }
-  }
-
-  document.querySelectorAll("[data-mvp-team]")
-    .forEach(btn=>btn.addEventListener("click",()=>{
-      mvpTeam=btn.dataset.mvpTeam;
-      mvpRound=1;
-      render();
-    }));
-
-  const sel=byId("mvpRound");
-
-  if(sel)
-    sel.addEventListener("change",()=>{
-      mvpRound=Number(sel.value)||1;
-      render();
-    });
-
-  render();
-})();
