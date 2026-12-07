@@ -820,3 +820,136 @@ renderFixtures();
 renderHomeNextMatches();
 renderResults();
 renderStats();
+
+/* =================================
+   MVP MANUAL POR JORNADA — ROALCA
+================================= */
+(function initManualMVP(){
+  const mvpData = {
+    A: {1:"Fran", 2:"D. Jiménez", 3:"Juanjo", 4:"Fran"},
+    B: {1:"Berlanga", 2:"Berlanga", 3:"Berlanga", 4:"Alex"}
+  };
+
+  const maxRounds = {A:18, B:11};
+  let mvpTeam = "A";
+  let mvpRound = 1;
+
+  const byId = id => document.getElementById(id);
+
+  const norm = s => String(s||"")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g,"")
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g,"");
+
+  function playerFor(teamKey, name){
+    const roster = D && D.teams && D.teams[teamKey]
+      && D.teams[teamKey].players || [];
+
+    return roster.find(p => norm(p.name) === norm(name))
+      || roster.find(p =>
+        norm(p.name).includes(norm(name))
+        || norm(name).includes(norm(p.name))
+      )
+      || null;
+  }
+
+  function render(){
+    const select=byId("mvpRound");
+    const board=byId("mvpBoard");
+
+    if(!select || !board) return;
+
+    const total=maxRounds[mvpTeam];
+    select.innerHTML="";
+
+    for(let r=1;r<=total;r++){
+      const opt=document.createElement("option");
+      opt.value=String(r);
+      opt.textContent="Jornada "+r;
+      select.appendChild(opt);
+    }
+
+    mvpRound=Math.min(Math.max(1,mvpRound),total);
+    select.value=String(mvpRound);
+
+    const chosen=mvpData[mvpTeam][mvpRound];
+    const player=chosen ? playerFor(mvpTeam,chosen) : null;
+
+    const nameEl=byId("mvpPlayerName");
+    const photo=byId("mvpPhoto");
+    const label=byId("mvpTeamLabel");
+    const title=byId("mvpRoundTitle");
+
+    if(label)
+      label.textContent=mvpTeam==="A"?"ROALCA FS A":"ROALCA FS B";
+
+    if(title)
+      title.textContent="Jornada "+mvpRound;
+
+    if(nameEl)
+      nameEl.textContent=chosen || "MVP pendiente";
+
+    if(photo){
+      photo.src=player && player.photo
+        ? player.photo
+        : "assets/escudo-roalca.png";
+
+      photo.alt=chosen
+        ? "MVP "+chosen
+        : "Escudo Roalca";
+    }
+
+    board.dataset.team=mvpTeam;
+    board.dataset.round=String(mvpRound);
+
+    document.querySelectorAll("[data-mvp-team]")
+      .forEach(b=>b.classList.toggle(
+        "active",
+        b.dataset.mvpTeam===mvpTeam
+      ));
+
+    const history=byId("mvpHistoryList");
+
+    if(history){
+      history.innerHTML="";
+
+      for(let r=1;r<=total;r++){
+        const li=document.createElement("div");
+        li.className="mvp-history-item";
+
+        const who=mvpData[mvpTeam][r] || "Pendiente";
+
+        li.innerHTML='<span>Jornada '+r+'</span><strong></strong>';
+        li.querySelector("strong").textContent=who;
+
+        if(r===mvpRound)
+          li.classList.add("active");
+
+        li.addEventListener("click",()=>{
+          mvpRound=r;
+          render();
+        });
+
+        history.appendChild(li);
+      }
+    }
+  }
+
+  document.querySelectorAll("[data-mvp-team]")
+    .forEach(btn=>btn.addEventListener("click",()=>{
+      mvpTeam=btn.dataset.mvpTeam;
+      mvpRound=1;
+      render();
+    }));
+
+  const sel=byId("mvpRound");
+
+  if(sel)
+    sel.addEventListener("change",()=>{
+      mvpRound=Number(sel.value)||1;
+      render();
+    });
+
+  render();
+})();
