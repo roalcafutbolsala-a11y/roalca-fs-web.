@@ -1095,7 +1095,7 @@ document
    ROALCA MVP - INICIALIZACIÓN
 ========================================= */
 
-document.addEventListener("DOMContentLoaded", async () => {
+async function mvpInitialize() {
   try {
     await mvpEnsureSession();
     await mvpInitMatchSelector();
@@ -1104,5 +1104,11 @@ document.addEventListener("DOMContentLoaded", async () => {
   } catch (error) {
     console.error("Error inicializando MVP:", error);
   }
-});
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", mvpInitialize);
+} else {
+  mvpInitialize();
+}
 
