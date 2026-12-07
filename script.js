@@ -1070,3 +1070,19 @@ document
     button.disabled = false;
   });
 
+
+/* =========================================
+   ROALCA MVP - INICIALIZACIÓN
+========================================= */
+
+document.addEventListener("DOMContentLoaded", async () => {
+  try {
+    await mvpEnsureSession();
+    await mvpInitMatchSelector();
+
+    console.log("Sistema MVP Roalca inicializado correctamente.");
+  } catch (error) {
+    console.error("Error inicializando MVP:", error);
+  }
+});
+
