@@ -9,6 +9,17 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
+console.log("Supabase cargado:", !!window.supabase);
+console.log("Cliente creado:", !!supabaseClient);
+
+supabaseClient
+  .from("mvp_matches")
+  .select("id,team,round_number")
+  .limit(3)
+  .then(({ data, error }) => {
+    console.log("Prueba jornadas:", data);
+    console.error("Error Supabase:", error);
+  });
 let position = "Todos";
 let agendaTeam = "A";
 let agendaMode = "roalca";
