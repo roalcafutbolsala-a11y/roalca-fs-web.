@@ -991,3 +991,37 @@ document
     }
   });
 
+
+/* =========================================
+   ROALCA MVP - EMITIR VOTO
+========================================= */
+
+async function mvpCastVote(matchId, candidateId) {
+  try {
+    await mvpEnsureSession();
+
+    const { data, error } = await supabaseClient.rpc(
+      "cast_mvp_vote",
+      {
+        p_match_id: matchId,
+        p_candidate_id: candidateId
+      }
+    );
+
+    if (error) throw error;
+
+    return {
+      success: true,
+      voteId: data
+    };
+
+  } catch (error) {
+    console.error("Error al votar MVP:", error);
+
+    return {
+      success: false,
+      message: error.message || "No se pudo registrar el voto."
+    };
+  }
+}
+
