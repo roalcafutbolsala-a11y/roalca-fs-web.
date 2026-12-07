@@ -851,7 +851,6 @@ async function mvpEnsureSession() {
   return data.session;
 }
 
-
 /* =========================================
    ROALCA MVP - CARGAR JORNADAS
 ========================================= */
@@ -903,14 +902,34 @@ async function mvpInitMatchSelector() {
     return;
   }
 
-  selector.innerHTML = '<option value="">Cargando jornadas...</option>';
+  selector.innerHTML =
+    '<option value="">Consultando jornadas...</option>';
 
   try {
-    const matches = await mvpLoadMatches();
+    console.log("MVP: consultando Supabase...");
 
-    selector.innerHTML = '<option value="">Selecciona jornada</option>';
+    const { data, error } = await supabaseClient
+      .from("mvp_matches")
+      .select("id, team, season, round_number, status")
+      .order("round_number", { ascending: false });
 
-    matches.forEach(match => {
+    if (error) {
+      console.error("Supabase MVP error:", error);
+      throw error;
+    }
+
+    console.log("Jornadas recibidas:", data);
+
+    selector.innerHTML =
+      '<option value="">Selecciona jornada</option>';
+
+    if (!data || data.length === 0) {
+      selector.innerHTML =
+        '<option value="">No hay jornadas publicadas</option>';
+      return;
+    }
+
+    data.forEach(match => {
       const option = document.createElement("option");
       option.value = match.id;
       option.textContent =
@@ -920,11 +939,12 @@ async function mvpInitMatchSelector() {
     });
 
   } catch (error) {
-    console.error(error);
-    selector.innerHTML = '<option value="">Error al cargar jornadas</option>';
+    console.error("Error cargando jornadas MVP:", error);
+
+    selector.innerHTML =
+      '<option value="">Error al cargar jornadas</option>';
   }
 }
-
 
 /* =========================================
    ROALCA MVP - MOSTRAR CONVOCADOS
