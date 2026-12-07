@@ -925,3 +925,69 @@ async function mvpInitMatchSelector() {
   }
 }
 
+
+/* =========================================
+   ROALCA MVP - MOSTRAR CONVOCADOS
+========================================= */
+
+async function mvpRenderCandidates(matchId) {
+  const container = document.getElementById("mvpCandidates");
+
+  if (!container) return;
+
+  container.innerHTML = "<p>Cargando convocados...</p>";
+
+  try {
+    const candidates = await mvpLoadCandidates(matchId);
+
+    container.innerHTML = "";
+
+    if (!candidates.length) {
+      container.innerHTML =
+        "<p>Esta jornada todavía no tiene convocatoria publicada.</p>";
+      return;
+    }
+
+    candidates.forEach(player => {
+      const item = document.createElement("div");
+      item.className = "mvp-candidate";
+
+      const label = document.createElement("label");
+      const radio = document.createElement("input");
+
+      radio.type = "radio";
+      radio.name = "mvpCandidate";
+      radio.value = player.id;
+
+      label.appendChild(radio);
+
+      const text = document.createElement("span");
+      text.textContent =
+        `#${player.shirt_number ?? "-"} ${player.player_name}`;
+
+      label.appendChild(text);
+      item.appendChild(label);
+      container.appendChild(item);
+    });
+
+  } catch (error) {
+    console.error(error);
+    container.innerHTML =
+      "<p>No se pudieron cargar los convocados.</p>";
+  }
+}
+
+/* Escuchar cambios de jornada */
+document
+  .getElementById("mvpMatchSelector")
+  ?.addEventListener("change", event => {
+    const matchId = event.target.value;
+
+    const container = document.getElementById("mvpCandidates");
+    if (container) container.innerHTML = "";
+
+    if (matchId) {
+      mvpRenderCandidates(matchId);
+    }
+  });
+
