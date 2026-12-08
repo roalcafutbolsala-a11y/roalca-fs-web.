@@ -1000,3 +1000,37 @@ scroll-margin-top: 76px !important;
 .resultsContainer.theme-ALL .divisionBResult{--result-accent:#19f545;--result-glow:#19f54518}
 .resultsContainer.theme-ALL .allResultMatch.ourResultMatch{border-color:color-mix(in srgb,var(--result-accent) 65%,transparent);box-shadow:0 0 12px var(--result-glow)}
 .resultsContainer.theme-ALL .allResultDivision,.resultsContainer.theme-ALL .allResultScore,.resultsContainer.theme-ALL .allResultScorers b{color:var(--result-accent)}
+
+/* ROALCA FS — MVP: corrección aislada para móvil y escritorio */
+#mvp .mvpTeamTabs{display:flex!important;gap:8px!important;flex-wrap:wrap!important}
+#mvp .mvpTeamTabs button{appearance:none!important;-webkit-appearance:none!important;border:1px solid #444!important;background:#17171f!important;color:#f7f5f7!important;padding:12px 20px!important;border-radius:10px!important;font:900 12px/1.2 Inter,Arial,sans-serif!important;min-height:44px!important;cursor:pointer!important}
+#mvp .mvpTeamTabs button.active[data-mvp-team="A"]{background:#ff168b!important;border-color:#ff168b!important;color:#fff!important}
+#mvp .mvpTeamTabs button.active[data-mvp-team="B"]{background:#20a94c!important;border-color:#20a94c!important;color:#fff!important}
+#mvp .mvpRoundSelect{display:flex!important;align-items:center!important;gap:10px!important;font-size:11px!important;font-weight:900!important}
+#mvp #mvpRound{background:#17171f!important;color:#fff!important;border:1px solid #444!important;border-radius:9px!important;padding:12px!important;min-height:44px!important}
+#mvp .mvpShowcase{display:grid!important;grid-template-columns:minmax(120px,210px) minmax(0,1fr)!important;align-items:center!important;gap:24px!important;padding:24px!important;max-width:100%!important;overflow:hidden!important;border:1px solid #383842!important;border-radius:16px!important;background:linear-gradient(135deg,#14141c,#1b1b25)!important}
+#mvp .mvpPhotoWrap{display:block!important;width:100%!important;max-width:210px!important;height:auto!important;aspect-ratio:4/5!important;margin:0 auto!important;overflow:hidden!important;border-radius:12px!important;background:#0b0b10!important;border:1px solid #383842!important}
+#mvp #mvpPhoto{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center!important;background:#0b0b10!important}
+#mvp .mvpShowcase>div:last-child{min-width:0!important}
+#mvp #mvpPlayerName{font-size:clamp(24px,5vw,54px)!important;line-height:1!important;overflow-wrap:anywhere!important;margin:8px 0!important}
+#mvp #mvpRoundTitle{font-size:clamp(18px,3vw,30px)!important;margin:8px 0!important}
+#mvp #mvpHistoryList{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+#mvp .mvp-history-item{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;min-width:0!important;padding:12px!important;border:1px solid #393943!important;border-radius:10px!important;background:#15151d!important;color:#fff!important;text-align:left!important}
+#mvp .mvp-history-item.active[data-team="A"]{border-color:#ff168b!important;box-shadow:inset 0 0 0 1px #ff168b!important}
+#mvp .mvp-history-item.active[data-team="B"]{border-color:#43b66b!important;box-shadow:inset 0 0 0 1px #43b66b!important}
+@media(max-width:650px){
+ #mvp .mvpControls{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:14px!important}
+ #mvp .mvpTeamTabs{width:100%!important}
+ #mvp .mvpTeamTabs button{flex:1 1 0!important;min-width:0!important;padding:12px 8px!important}
+ #mvp .mvpRoundSelect{justify-content:space-between!important}
+ #mvp #mvpRound{flex:1!important;min-width:0!important}
+ #mvp .mvpShowcase{grid-template-columns:100px minmax(0,1fr)!important;gap:14px!important;padding:14px!important;border-radius:13px!important}
+ #mvp .mvpPhotoWrap{width:100px!important;max-width:100px!important;aspect-ratio:3/4!important;border-radius:9px!important}
+ #mvp .mvpMedal{font-size:34px!important;margin-bottom:8px!important}
+ #mvp #mvpPlayerName{font-size:clamp(21px,7vw,32px)!important}
+ #mvp #mvpRoundTitle{font-size:18px!important}
+ #mvp #mvpHistoryList{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #mvp .mvp-history-item{padding:10px 8px!important;flex-direction:column!important;align-items:flex-start!important}
+ #mvp .mvp-history-item span,#mvp .mvp-history-item strong{font-size:10px!important;text-align:left!important}
+}
+@media(max-width:360px){#mvp .mvpShowcase{grid-template-columns:82px minmax(0,1fr)!important;gap:10px!important;padding:11px!important}#mvp .mvpPhotoWrap{width:82px!important}#mvp #mvpPlayerName{font-size:20px!important}}
