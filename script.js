@@ -859,7 +859,7 @@ renderStats();
     if(history){
       history.innerHTML="";
       for(let r=1;r<=total;r++){
-        const li=document.createElement("div"); li.className="mvp-history-item";
+        const li=document.createElement("div"); li.className="mvp-history-item"; li.dataset.team=mvpTeam;
         const who=mvpData[mvpTeam][r] || "Pendiente";
         li.innerHTML='<span>Jornada '+r+'</span><strong></strong>';
         li.querySelector("strong").textContent=who;
