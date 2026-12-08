@@ -7,6 +7,7 @@
 <meta name="description" content="Roalca Fútbol Sala · Equipos, plantillas, agenda, resultados, clasificación y estadísticas.">
 <title>ROALCA FS · Fútbol Sala</title>
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="manual-mvp.css">
 </head>
 <body>
 <header class="topbar">
@@ -16,7 +17,7 @@
  </a>
  <button class="menuBtn" id="menuBtn" aria-label="Abrir menú">☰</button>
  <nav id="nav">
-  <a href="#inicio">Inicio</a><a href="#clasificacion">Clasificación</a><a href="#plantilla">Plantilla</a><a href="#alineacion">Alineación</a><a href="#agenda">Agenda</a><a href="#resultados">Resultados</a><a href="#estadisticas">Estadísticas</a>
+  <a href="#inicio">Inicio</a><a href="#clasificacion">Clasificación</a><a href="#plantilla">Plantilla</a><a href="#alineacion">Alineación</a><a href="#mvp">MVP</a><a href="#agenda">Agenda</a><a href="#resultados">Resultados</a><a href="#estadisticas">Estadísticas</a>
  </nav>
  <button class="themeBtn" id="themeBtn" aria-label="Cambiar tema">☼</button>
 </header>
@@ -54,16 +55,23 @@
 <section class="section darkPanel" id="alineacion"><div class="sectionHead"><div><p class="eyebrow">03 / DÍA DE PARTIDO</p><h2>LA <em>ALINEACIÓN.</em></h2></div><span class="pill">ONCE / QUINTETO</span></div>
  <div class="lineupEmpty"><div class="court"><div class="centerCircle"></div><div class="goal"></div><span class="courtLabel">ROALCA FS</span></div><div><h3>LA PIZARRA DEL MÍSTER</h3><p>Las alineaciones y los suplentes se publicarán aquí antes de cada encuentro.</p><small>Próxima actualización: cuando se confirme la convocatoria.</small></div></div>
 </section>
-<section class="section" id="agenda"><div class="sectionHead"><div><p class="eyebrow">04 / COMPETICIÓN</p><h2>CALENDARIO <em>2026–2027.</em></h2></div><span class="pill">DIVISIÓN DE HONOR</span></div>
+<section class="section" id="mvp">
+ <div class="sectionHead"><div><p class="eyebrow">04 / RECONOCIMIENTO</p><h2>EL MVP DE <em>LA JORNADA.</em></h2></div><span class="pill">ELECCIÓN DEL MÍSTER</span></div>
+ <p class="mvpIntro">El jugador más destacado de cada jornada, elegido por el club. Consulta el reconocimiento de Roalca A y Roalca B.</p>
+ <div class="mvpControls"><div class="mvpTeamTabs"><button class="active" data-mvp-team="A">ROALCA A</button><button data-mvp-team="B">ROALCA B</button></div><label class="mvpRoundSelect">JORNADA <select id="mvpRound" aria-label="Elegir jornada MVP"></select></label></div>
+ <article class="mvpShowcase" id="mvpBoard" data-team="A"><div class="mvpPhotoWrap"><img id="mvpPhoto" src="escudo-roalca.png" alt="Jugador MVP"></div><div><div class="mvpMedal">🏆</div><div class="mvpKicker" id="mvpTeamLabel">ROALCA FS A</div><h3 id="mvpRoundTitle">Jornada 1</h3><p id="mvpPlayerName">Fran</p></div></article>
+ <div class="mvpHistory"><div class="mvpHistoryHead"><h3>Histórico de jornadas</h3><span class="pill">TEMPORADA 2026/27</span></div><div id="mvpHistoryList"></div></div><p class="mvpFootnote">Los MVP se publican manualmente por la dirección del equipo. Las jornadas pendientes aparecerán como “Pendiente”.</p>
+</section>
+<section class="section" id="agenda"><div class="sectionHead"><div><p class="eyebrow">05 / COMPETICIÓN</p><h2>CALENDARIO <em>2026–2027.</em></h2></div><span class="pill">DIVISIÓN DE HONOR</span></div>
  <div class="agendaTools"><div class="tabs small" id="agendaMode"><button class="active" data-mode="roalca">ROALCA</button><button data-mode="todos">TODOS</button></div><div class="tabs small"><button class="active" data-agenda="A">ROALCA A</button><button data-agenda="B">ROALCA B</button></div><select id="roundFilter" aria-label="Filtrar jornada"><option value="all">Todas las jornadas</option></select></div><div id="fixtures" class="fixtureList"></div>
 </section>
-<section class="section darkPanel" id="resultados"><div class="sectionHead"><div><p class="eyebrow">05 / MARCADORES</p><h2>ÚLTIMOS <em>RESULTADOS.</em></h2></div><span class="pill">OFICIALES</span></div><div class="resultsTools"><div class="tabs small resultsTeamTabs"><button class="active" data-result-team="A">ROALCA A</button><button data-result-team="B">ROALCA B</button><button data-result-team="ALL">TODOS</button></div><label class="resultsRoundLabel">JORNADA <select id="resultsRoundFilter" aria-label="Seleccionar jornada de resultados"></select></label></div><div id="results" class="resultsContainer"></div></section>
-<section class="section" id="estadisticas"><div class="sectionHead"><div><p class="eyebrow">06 / NÚMEROS DEL EQUIPO</p><h2>ESTADÍSTICAS <em>ROALCA.</em></h2></div><span class="pill">TEMPORADA 2026/27</span></div>
+<section class="section darkPanel" id="resultados"><div class="sectionHead"><div><p class="eyebrow">06 / MARCADORES</p><h2>ÚLTIMOS <em>RESULTADOS.</em></h2></div><span class="pill">OFICIALES</span></div><div class="resultsTools"><div class="tabs small resultsTeamTabs"><button class="active" data-result-team="A">ROALCA A</button><button data-result-team="B">ROALCA B</button><button data-result-team="ALL">TODOS</button></div><label class="resultsRoundLabel">JORNADA <select id="resultsRoundFilter" aria-label="Seleccionar jornada de resultados"></select></label></div><div id="results" class="resultsContainer"></div></section>
+<section class="section" id="estadisticas"><div class="sectionHead"><div><p class="eyebrow">07 / NÚMEROS DEL EQUIPO</p><h2>ESTADÍSTICAS <em>ROALCA.</em></h2></div><span class="pill">TEMPORADA 2026/27</span></div>
  <div class="statsTeamTabs"><button class="active" data-stat-team="A">ROALCA A</button><button data-stat-team="B">ROALCA B</button></div><div class="statsTabs"><button class="active" data-stat="goals">Goleadores ⚽️</button><button data-stat="assists">Asistencias 🙋🏻‍♂️</button><button data-stat="cards">Tarjetas 🟨🟥</button><button data-stat="zamoras">Zamoras 🧤</button></div><div id="statsTable"></div><p class="note" id="statsNote"></p>
 </section>
 <section class="section sponsors"><p class="eyebrow">GRACIAS POR JUGAR CON NOSOTROS</p><h2>NUESTROS <em>PATROCINADORES.</em></h2><div class="sponsorGrid"><div>MILLENIUM</div><div>BAR <b>SIMSOM</b></div><div>URBAN COMBAT</div></div></section>
 </main>
 <footer><span class="brand"><img class="crest" src="escudo-roalca.png" alt="Escudo oficial de Roalca Fútbol Sala"><span>ROALCA <b>FS</b></span></span><small>FÚTBOL SALA · SAN FERNANDO DE HENARES · © <span id="year"></span></small><a href="#inicio">VOLVER ARRIBA ↑</a></footer>
-<nav class="bottom-nav"><a href="#inicio"><span>⌂</span>Inicio</a><a href="#clasificacion"><span>🏆</span>Clasificación</a><a href="#plantilla"><span>⚽</span>Jugadores</a><a href="#resultados"><span>📊</span>Resultados</a><a href="#estadisticas"><span>📈</span>Estadísticas</a></nav>
+<nav class="bottom-nav"><a href="#inicio"><span>⌂</span>Inicio</a><a href="#clasificacion"><span>🏆</span>Clasificación</a><a href="#plantilla"><span>⚽</span>Jugadores</a><a href="#mvp"><span>🏅</span>MVP</a><a href="#resultados"><span>📊</span>Resultados</a><a href="#estadisticas"><span>📈</span>Estadísticas</a></nav>
 <script src="data.js"></script><script src="script.js"></script>
 </body></html>
