@@ -830,46 +830,54 @@ renderStats();
   };
   const maxRounds = {A:18, B:11};
   let mvpTeam = "A";
-  let mvpRound = 1;
+  let mvpRound = latestAwarded("A") || 1;
   const byId = id => document.getElementById(id);
   const norm = s => String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+  function latestAwarded(team){
+    const rounds=Object.keys(mvpData[team]||{}).map(Number).filter(r=>mvpData[team][r]);
+    return rounds.length?Math.max(...rounds):1;
+  }
   function playerFor(teamKey, name){
     const roster = D && D.teams && D.teams[teamKey] && D.teams[teamKey].players || [];
     return roster.find(p => norm(p.name) === norm(name)) || roster.find(p => norm(p.name).includes(norm(name)) || norm(name).includes(norm(p.name))) || null;
   }
   function render(){
-    const select=byId("mvpRound"), board=byId("mvpBoard");
-    if(!select || !board) return;
+    const board=byId("mvpBoard");
+    if(!board) return;
     const total=maxRounds[mvpTeam];
-    select.innerHTML="";
-    for(let r=1;r<=total;r++){
-      const opt=document.createElement("option"); opt.value=String(r); opt.textContent="Jornada "+r; select.appendChild(opt);
-    }
-    mvpRound=Math.min(Math.max(1,mvpRound),total); select.value=String(mvpRound);
+    mvpRound=Math.min(Math.max(1,mvpRound),total);
     const chosen=mvpData[mvpTeam][mvpRound];
     const player=chosen ? playerFor(mvpTeam,chosen) : null;
     const nameEl=byId("mvpPlayerName"), photo=byId("mvpPhoto"), label=byId("mvpTeamLabel"), title=byId("mvpRoundTitle");
     if(label) label.textContent=mvpTeam==="A"?"ROALCA FS A":"ROALCA FS B";
     if(title) title.textContent="Jornada "+mvpRound;
     if(nameEl) nameEl.textContent=chosen || "MVP pendiente";
-    if(photo){ photo.src=player && player.photo ? player.photo : "escudo-roalca.png"; photo.alt=chosen?"MVP "+chosen:"Escudo Roalca"; }
+    if(photo){ photo.src=player && player.photo ? player.photo : "escudo-roalca.png"; photo.alt=chosen?"MVP "+chosen:"MVP pendiente"; }
     board.dataset.team=mvpTeam; board.dataset.round=String(mvpRound);
-    document.querySelectorAll('[data-mvp-team]').forEach(b=>b.classList.toggle("active",b.dataset.mvpTeam===mvpTeam));
+    board.classList.toggle("mvpPending",!chosen);
+    document.querySelectorAll('[data-mvp-team]').forEach(b=>{
+      b.classList.toggle("active",b.dataset.mvpTeam===mvpTeam);
+      b.setAttribute("aria-pressed",b.dataset.mvpTeam===mvpTeam?"true":"false");
+    });
     const history=byId("mvpHistoryList");
     if(history){
       history.innerHTML="";
       for(let r=1;r<=total;r++){
-        const li=document.createElement("div"); li.className="mvp-history-item"; li.dataset.team=mvpTeam;
+        const li=document.createElement("button"); li.type="button"; li.className="mvp-history-item";
+        li.dataset.team=mvpTeam;
         const who=mvpData[mvpTeam][r] || "Pendiente";
         li.innerHTML='<span>Jornada '+r+'</span><strong></strong>';
         li.querySelector("strong").textContent=who;
+        li.classList.toggle("awarded",!!mvpData[mvpTeam][r]);
         if(r===mvpRound) li.classList.add("active");
+        li.setAttribute("aria-pressed",r===mvpRound?"true":"false");
         li.addEventListener("click",()=>{mvpRound=r;render();});
         history.appendChild(li);
       }
     }
   }
-  document.querySelectorAll('[data-mvp-team]').forEach(btn=>btn.addEventListener("click",()=>{mvpTeam=btn.dataset.mvpTeam; mvpRound=1; render();}));
-  const sel=byId("mvpRound"); if(sel) sel.addEventListener("change",()=>{mvpRound=Number(sel.value)||1;render();});
+  document.querySelectorAll('[data-mvp-team]').forEach(btn=>btn.addEventListener("click",()=>{
+    mvpTeam=btn.dataset.mvpTeam; mvpRound=latestAwarded(mvpTeam); render();
+  }));
   render();
 })();
