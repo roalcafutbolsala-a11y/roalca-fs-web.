@@ -875,6 +875,32 @@ renderStats();
         history.appendChild(li);
       }
     }
+    // Ranking acumulado: número de jornadas en las que cada jugador ha sido MVP.
+    const ranking=byId("mvpRankingList");
+    if(ranking){
+      const totals={};
+      Object.values(mvpData[mvpTeam]||{}).forEach(name=>{
+        if(name) totals[name]=(totals[name]||0)+1;
+      });
+      const rows=Object.entries(totals).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],"es"));
+      ranking.innerHTML="";
+      let previousCount=null, rank=0;
+      rows.forEach((entry,index)=>{
+        if(entry[1]!==previousCount) rank=index+1;
+        previousCount=entry[1];
+        if(rank>3) return;
+        const card=document.createElement("article");
+        card.className="mvp-rank-card rank-"+rank;
+        const medal=rank===1?"🥇":rank===2?"🥈":"🥉";
+        card.innerHTML='<span class="mvp-rank-medal"></span><div class="mvp-rank-copy"><strong class="mvp-rank-position"></strong><span class="mvp-rank-name"></span></div><b class="mvp-rank-count"></b>';
+        card.querySelector(".mvp-rank-medal").textContent=medal;
+        card.querySelector(".mvp-rank-position").textContent=rank===1?"1.º puesto":rank===2?"2.º puesto":"3.º puesto";
+        card.querySelector(".mvp-rank-name").textContent=entry[0];
+        card.querySelector(".mvp-rank-count").textContent=entry[1]+(entry[1]===1?" MVP":" MVPs");
+        ranking.appendChild(card);
+      });
+      if(!rows.length) ranking.innerHTML='<p class="mvp-ranking-empty">Todavía no hay MVP asignados.</p>';
+    }
   }
   document.querySelectorAll('[data-mvp-team]').forEach(btn=>btn.addEventListener("click",()=>{
     mvpTeam=btn.dataset.mvpTeam; mvpRound=latestAwarded(mvpTeam); render();
