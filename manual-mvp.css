@@ -282,3 +282,36 @@
     border-radius: 10px !important;
   }
 }
+
+
+/* ESTADÍSTICAS · CATEGORÍAS AL ESTILO MVP */
+#estadisticas .statsTabs button {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  background: #17171f !important;
+  color: #f7f5f7 !important;
+  border: 1px solid #444 !important;
+  border-radius: 10px !important;
+  min-height: 44px !important;
+  height: 44px !important;
+  padding: 12px 20px !important;
+  font: 900 12px/1.2 Inter, Arial, sans-serif !important;
+  letter-spacing: .04em !important;
+  cursor: pointer !important;
+}
+
+#estadisticas .statsTabs button.active {
+  background: #ff168b !important;
+  color: #fff !important;
+  border-color: #ff168b !important;
+}
+
+@media(max-width:650px) {
+  #estadisticas .statsTabs button {
+    min-height: 42px !important;
+    height: 42px !important;
+    padding: 11px 15px !important;
+    font-size: 11px !important;
+    border-radius: 10px !important;
+  }
+}
