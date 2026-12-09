@@ -283,7 +283,6 @@
   }
 }
 
-
 /* ESTADÍSTICAS · CATEGORÍAS AL ESTILO MVP */
 #estadisticas .statsTabs button {
   appearance: none !important;
@@ -314,4 +313,23 @@
     font-size: 11px !important;
     border-radius: 10px !important;
   }
+}
+
+/* ESTADÍSTICAS: TEXTO BLANCO CUANDO NO ESTÁ ACTIVO */
+#estadisticas .statsTeamTabs button:not(.active) {
+  color: #f7f5f7 !important;
+}
+
+/* ROALCA A ACTIVO */
+#estadisticas .statsTeamTabs button.active[data-stat-team="A"] {
+  background: #ff168b !important;
+  border-color: #ff168b !important;
+  color: #fff !important;
+}
+
+/* ROALCA B ACTIVO */
+#estadisticas .statsTeamTabs button.active[data-stat-team="B"] {
+  background: #20a94c !important;
+  border-color: #20a94c !important;
+  color: #fff !important;
 }
