@@ -1,0 +1,47 @@
+/* ROALCA FS · MVP MANUAL — CSS unificado y aislado */
+#mvp.section{padding-top:clamp(36px,6vw,72px);padding-bottom:clamp(36px,6vw,72px)}
+#mvp .mvpIntro{max-width:680px;color:var(--muted);margin:0 0 22px}
+#mvp .mvpControls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:18px 0 22px}
+#mvp .mvpTeamTabs{display:flex;gap:8px;flex-wrap:wrap}
+#mvp .mvpTeamTabs button{appearance:none;-webkit-appearance:none;border:1px solid #444;background:#17171f;color:#f7f5f7;padding:12px 20px;border-radius:10px;font:900 12px/1.2 Inter,Arial,sans-serif;min-height:44px;cursor:pointer}
+#mvp .mvpTeamTabs button.active[data-mvp-team="A"]{background:#ff168b;border-color:#ff168b;color:#fff}
+#mvp .mvpTeamTabs button.active[data-mvp-team="B"]{background:#78bd38;border-color:#78bd38;color:#111}
+#mvp .mvpRoundSelect{display:flex;align-items:center;gap:10px;font-size:.75rem;font-weight:900;letter-spacing:.08em}
+#mvp #mvpRound{background:#17171f;color:#fff;border:1px solid #444;border-radius:9px;padding:12px;min-height:44px}
+#mvp .mvpShowcase{position:relative;display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr);align-items:center;gap:24px;padding:24px;max-width:100%;overflow:hidden;border:1px solid #383842;border-radius:16px;background:linear-gradient(135deg,#14141c,#1b1b25)}
+#mvp .mvpShowcase[data-team="A"]{box-shadow:inset 4px 0 #ff2d91}
+#mvp .mvpShowcase[data-team="B"]{box-shadow:inset 4px 0 #a5d65e}
+#mvp .mvpPhotoWrap{display:block;width:100%;max-width:190px;aspect-ratio:4/5;height:auto;margin:0 auto;overflow:hidden;border-radius:12px;background:#0b0b10;border:1px solid #383842;min-width:0}
+#mvp #mvpPhoto{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center;background:#0b0b10}
+#mvp .mvpShowcase>div:last-child{min-width:0}
+#mvp .mvpMedal{font-size:clamp(34px,6vw,60px);line-height:1;margin-bottom:10px}
+#mvp .mvpKicker{font-size:.72rem;font-weight:900;letter-spacing:.15em;color:var(--muted);text-transform:uppercase}
+#mvp #mvpRoundTitle{font-size:clamp(18px,3vw,30px);margin:8px 0;color:var(--muted)}
+#mvp #mvpPlayerName{font-size:clamp(24px,5vw,54px);line-height:1;font-weight:900;text-transform:uppercase;overflow-wrap:anywhere;margin:8px 0;color:var(--text)}
+#mvp .mvpHistory{margin-top:26px}
+#mvp .mvpHistoryHead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+#mvp .mvpHistoryHead h3{margin:0;font-size:1rem;text-transform:uppercase;letter-spacing:.06em}
+#mvp #mvpHistoryList{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}
+#mvp .mvp-history-item{appearance:none;font:inherit;display:flex;justify-content:space-between;gap:10px;align-items:center;min-width:0;padding:13px 14px;border:1px solid #393943;border-radius:12px;background:#15151d;color:#fff;cursor:pointer;text-align:left}
+#mvp .mvp-history-item span{font-size:.75rem;color:var(--muted);font-weight:700}
+#mvp .mvp-history-item strong{text-align:right;font-size:.85rem;overflow-wrap:anywhere}
+#mvp .mvp-history-item.active[data-team="A"]{border-color:#ff168b;box-shadow:inset 0 0 0 1px #ff168b}
+#mvp .mvp-history-item.active[data-team="B"]{border-color:#78bd38;box-shadow:inset 0 0 0 1px #78bd38}
+#mvp .mvpFootnote{margin-top:15px;font-size:.78rem;color:var(--muted)}
+@media(max-width:650px){
+ #mvp .mvpControls{flex-direction:column;align-items:stretch;gap:14px}
+ #mvp .mvpTeamTabs{width:100%}
+ #mvp .mvpTeamTabs button{flex:1 1 0;min-width:0;padding:12px 8px}
+ #mvp .mvpRoundSelect{justify-content:space-between}
+ #mvp #mvpRound{flex:1;min-width:0}
+ #mvp .mvpShowcase{grid-template-columns:100px minmax(0,1fr);gap:14px;padding:14px;border-radius:13px}
+ #mvp .mvpPhotoWrap{width:100px;max-width:100px;aspect-ratio:3/4;border-radius:9px}
+ #mvp .mvpMedal{font-size:34px;margin-bottom:8px}
+ #mvp #mvpPlayerName{font-size:clamp(21px,7vw,32px)}
+ #mvp #mvpRoundTitle{font-size:18px}
+ #mvp .mvpHistoryHead{align-items:flex-start;flex-direction:column}
+ #mvp #mvpHistoryList{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #mvp .mvp-history-item{padding:10px 8px;flex-direction:column;align-items:flex-start}
+ #mvp .mvp-history-item span,#mvp .mvp-history-item strong{font-size:10px;text-align:left}
+}
+@media(max-width:360px){#mvp .mvpShowcase{grid-template-columns:82px minmax(0,1fr);gap:10px;padding:11px}#mvp .mvpPhotoWrap{width:82px}#mvp #mvpPlayerName{font-size:20px}}
