@@ -333,3 +333,23 @@
   border-color: #20a94c !important;
   color: #fff !important;
 }
+/* ESTADÍSTICAS: BOTONES A/B */
+#estadisticas .statsTeamTabs button {
+  background: #17171f !important;
+  color: #fff !important;
+  border: 1px solid #444 !important;
+}
+
+/* ROALCA A */
+#estadisticas .statsTeamTabs button.active[data-stat-team="A"] {
+  background: #ff168b !important;
+  border-color: #ff168b !important;
+  color: #fff !important;
+}
+
+/* ROALCA B */
+#estadisticas .statsTeamTabs button.active[data-stat-team="B"] {
+  background: #20a94c !important;
+  border-color: #20a94c !important;
+  color: #fff !important;
+}
