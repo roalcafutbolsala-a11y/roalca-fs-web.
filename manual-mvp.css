@@ -45,3 +45,78 @@
  #mvp .mvp-history-item span,#mvp .mvp-history-item strong{font-size:10px;text-align:left}
 }
 @media(max-width:360px){#mvp .mvpShowcase{grid-template-columns:82px minmax(0,1fr);gap:10px;padding:11px}#mvp .mvpPhotoWrap{width:82px}#mvp #mvpPlayerName{font-size:20px}}
+/* ROALCA FS - Ranking MVP ordenado */
+#mvp .mvp-ranking-list{
+  display:grid!important;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr))!important;
+  gap:14px!important;
+  width:100%!important;
+}
+
+#mvp .mvp-rank-card{
+  display:grid!important;
+  grid-template-columns:52px minmax(0,1fr)!important;
+  align-items:center!important;
+  gap:14px!important;
+  padding:16px!important;
+  border:1px solid var(--line,#34343d)!important;
+  border-radius:16px!important;
+  background:var(--panel,#14141c)!important;
+  min-width:0!important;
+}
+
+#mvp .mvp-rank-medal{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  font-size:32px!important;
+  line-height:1!important;
+}
+
+#mvp .mvp-rank-copy{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  gap:5px!important;
+  min-width:0!important;
+  width:100%!important;
+}
+
+#mvp .mvp-rank-position{
+  display:block!important;
+  font-size:12px!important;
+  font-weight:800!important;
+  color:var(--muted)!important;
+  text-transform:uppercase!important;
+  letter-spacing:.06em!important;
+}
+
+#mvp .mvp-rank-name{
+  display:block!important;
+  font-size:20px!important;
+  line-height:1.15!important;
+  font-weight:900!important;
+  overflow-wrap:anywhere!important;
+}
+
+#mvp .mvp-rank-count{
+  display:block!important;
+  font-size:13px!important;
+  font-weight:700!important;
+  color:var(--muted)!important;
+}
+
+@media(max-width:600px){
+  #mvp .mvp-ranking-list{
+    grid-template-columns:1fr!important;
+  }
+
+  #mvp .mvp-rank-card{
+    grid-template-columns:48px minmax(0,1fr)!important;
+    padding:14px!important;
+  }
+
+  #mvp .mvp-rank-name{
+    font-size:19px!important;
+  }
+}
