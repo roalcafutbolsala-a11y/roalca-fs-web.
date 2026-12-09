@@ -1037,7 +1037,7 @@ scroll-margin-top: 76px !important;
 
 /* Barra inferior: texto más pequeño, sin tocar distribución */
 .bottom-nav a {
-  font-size: 8px !important;
+  font-size: 7px !important;
   white-space: nowrap !important;
 }
 
