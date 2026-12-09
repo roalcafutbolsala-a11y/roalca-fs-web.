@@ -1046,3 +1046,41 @@ scroll-margin-top: 76px !important;
 .bottom-nav a span {
   font-size: 20px !important;
 }
+
+/* ESTADÍSTICAS: BOTONES ROALCA A / B ESTILO MVP */
+
+#estadisticas .statsTeamTabs {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+}
+
+#estadisticas .statsTeamTabs button {
+  appearance: none !important;
+  border: 1px solid var(--line, #34343d) !important;
+  background: var(--panel, #14141c) !important;
+  color: var(--text, #f7f5f7) !important;
+  padding: 11px 18px !important;
+  min-height: 42px !important;
+  border-radius: 999px !important;
+  font: 800 12px/1.2 Inter, Arial, sans-serif !important;
+  letter-spacing: .08em !important;
+  cursor: pointer !important;
+  transition: .18s ease !important;
+}
+
+/* ROALCA A ACTIVO */
+#estadisticas .statsTeamTabs button[data-stat-team="A"].active {
+  background: #ff1493 !important;
+  color: #fff !important;
+  border-color: #ff1493 !important;
+}
+
+/* ROALCA B ACTIVO */
+#estadisticas .statsTeamTabs button[data-stat-team="B"].active {
+  background: #20a94e !important;
+  color: #fff !important;
+  border-color: #20a94e !important;
+}
