@@ -744,18 +744,16 @@ white-space: nowrap !important;
 
 /* ROALCA A */
 #estadisticas .statsTeamTabs button[data-stat-team="A"].active {
-background: #ff1493 !important;
-color: #fff !important;
+  background: #ff1493 !important;
+  color: #fff !important;
+  border-color: #ff1493 !important;
 }
 
 /* ROALCA B */
-#estadisticas .statsTeamTabs button[data-stat-team="B"] {
-color: #43d66f !important;
-}
-
 #estadisticas .statsTeamTabs button[data-stat-team="B"].active {
-background: #20a94c !important;
-color: #fff !important;
+  background: #20a94e !important;
+  color: #fff !important;
+  border-color: #20a94e !important;
 }
 
 /* ESTADÍSTICAS: selector compacto definitivo */
