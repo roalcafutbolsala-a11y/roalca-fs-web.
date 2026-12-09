@@ -1034,3 +1034,13 @@ scroll-margin-top: 76px !important;
  #mvp .mvp-history-item span,#mvp .mvp-history-item strong{font-size:10px!important;text-align:left!important}
 }
 @media(max-width:360px){#mvp .mvpShowcase{grid-template-columns:82px minmax(0,1fr)!important;gap:10px!important;padding:11px!important}#mvp .mvpPhotoWrap{width:82px!important}#mvp #mvpPlayerName{font-size:20px!important}}
+
+/* Barra inferior: texto más pequeño sin alterar distribución */
+.bottom-nav a{
+  font-size:10px!important;
+  white-space:nowrap!important;
+}
+
+.bottom-nav a span{
+  font-size:22px!important;
+}
