@@ -907,3 +907,179 @@ renderStats();
   }));
   render();
 })();
+
+/* =================================
+   LA ALINEACIÓN · PIZARRA DEL MÍSTER
+================================= */
+(function initLineup() {
+  const rosterEl = document.getElementById("lineupRoster");
+  const startersEl = document.getElementById("lineupStarters");
+  const subsEl = document.getElementById("lineupSubs");
+
+  if (!rosterEl || !startersEl || !subsEl || !D?.teams) return;
+
+  let lineupTeam = "A";
+  const storageKey = "roalcaLineup2026";
+
+  let saved = {};
+  try {
+    saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
+  } catch (e) {
+    saved = {};
+  }
+
+  const selections = {
+    A: saved.A || { starters: [], subs: [] },
+    B: saved.B || { starters: [], subs: [] }
+  };
+
+  function players() {
+    return D.teams[lineupTeam]?.players || [];
+  }
+
+  function playerKey(p) {
+    return String(p.number);
+  }
+
+  function getPlayer(key) {
+    return players().find(p => playerKey(p) === String(key));
+  }
+
+  function current() {
+    return selections[lineupTeam];
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(selections));
+    } catch (e) {}
+  }
+
+  function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, c => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[c]));
+  }
+
+  function setRole(key, role) {
+    const data = current();
+
+    data.starters = data.starters.filter(x => x !== key);
+    data.subs = data.subs.filter(x => x !== key);
+
+    if (role === "starter") {
+      if (data.starters.length >= 5) {
+        alert("El quinteto titular ya tiene 5 jugadores.");
+        return;
+      }
+      data.starters.push(key);
+    }
+
+    if (role === "sub") {
+      data.subs.push(key);
+    }
+
+    save();
+    render();
+  }
+
+  function playerCard(p) {
+    const key = playerKey(p);
+    const data = current();
+    const isStarter = data.starters.includes(key);
+    const isSub = data.subs.includes(key);
+    const role = isStarter ? "TITULAR" : isSub ? "SUPLENTE" : "SIN ASIGNAR";
+
+    return `
+      <article class="lineupPlayerCard ${isStarter ? "isStarter" : ""} ${isSub ? "isSub" : ""}">
+        <div class="lineupPlayerIdentity">
+          <span class="lineupPlayerNumber">#${escapeHTML(p.number)}</span>
+          <div>
+            <strong>${escapeHTML(p.name)}</strong>
+            <small>${escapeHTML(p.position || "")}</small>
+          </div>
+        </div>
+        <span class="lineupPlayerRole">${role}</span>
+        <div class="lineupPlayerActions">
+          <button type="button" data-role="starter" data-player="${key}" ${isStarter || current().starters.length >= 5 && !isStarter ? "disabled" : ""}>Titular</button>
+          <button type="button" data-role="sub" data-player="${key}" ${isSub ? "disabled" : ""}>Suplente</button>
+          <button type="button" data-role="none" data-player="${key}" ${!isStarter && !isSub ? "disabled" : ""}>Quitar</button>
+        </div>
+      </article>
+    `;
+  }
+
+  function render() {
+    const data = current();
+
+    // Evitar referencias a jugadores que ya no están en plantilla
+    const validKeys = players().map(playerKey);
+    data.starters = data.starters.filter(k => validKeys.includes(k)).slice(0, 5);
+    data.subs = data.subs.filter(k => validKeys.includes(k) && !data.starters.includes(k));
+
+    document.querySelectorAll("[data-lineup-team]").forEach(btn => {
+      const active = btn.dataset.lineupTeam === lineupTeam;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+
+    document.getElementById("lineupRosterCount").textContent =
+      players().length + " JUGADORES";
+
+    document.getElementById("lineupStarterCount").textContent =
+      data.starters.length + " / 5";
+
+    document.getElementById("lineupSubCount").textContent =
+      data.subs.length;
+
+    rosterEl.innerHTML = players().map(playerCard).join("") ||
+      '<p class="lineupEmptyText">No hay jugadores cargados.</p>';
+
+    const starters = data.starters.map(getPlayer).filter(Boolean);
+
+    startersEl.innerHTML = starters.length
+      ? starters.map((p, i) => `
+          <div class="lineupStarterCard starterPosition${i + 1}">
+            <span class="lineupStarterNumber">${escapeHTML(p.number)}</span>
+            <strong>${escapeHTML(p.name)}</strong>
+          </div>
+        `).join("")
+      : '<p class="lineupPitchEmpty">Selecciona tus titulares debajo</p>';
+
+    const subs = data.subs.map(getPlayer).filter(Boolean);
+
+    subsEl.innerHTML = subs.length
+      ? subs.map(p => `
+          <div class="lineupSubPlayer">
+            <span>#${escapeHTML(p.number)}</span>
+            <strong>${escapeHTML(p.name)}</strong>
+          </div>
+        `).join("")
+      : '<p class="lineupEmptyText">Todavía no hay suplentes.</p>';
+
+    save();
+  }
+
+  document.querySelectorAll("[data-lineup-team]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      lineupTeam = btn.dataset.lineupTeam;
+      render();
+    });
+  });
+
+  rosterEl.addEventListener("click", event => {
+    const btn = event.target.closest("button[data-role]");
+    if (!btn) return;
+
+    const key = btn.dataset.player;
+    const role = btn.dataset.role;
+
+    setRole(key, role === "none" ? null : role);
+  });
+
+  render();
+})();
