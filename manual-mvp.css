@@ -373,3 +373,108 @@
   border-color: #20a94c !important;
   color: #fff !important;
 }
+
+/* =====================================
+   ALINEACIÓN ROALCA · DISEÑO PRO
+===================================== */
+
+#lineupTeamTabs,
+.lineupTeamTabs {
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.lineupTeamTabs button {
+  appearance:none;
+  background:#17171f;
+  color:#fff;
+  border:1px solid #444;
+  border-radius:10px;
+  padding:12px 20px;
+  min-height:44px;
+  font:900 12px/1.2 Inter,Arial,sans-serif;
+}
+
+.lineupTeamTabs button.active[data-lineup-team="A"] {
+  background:#ff168b;
+  border-color:#ff168b;
+}
+
+.lineupTeamTabs button.active[data-lineup-team="B"] {
+  background:#20a94c;
+  border-color:#20a94c;
+}
+
+#lineup .lineupBoard,
+#lineup .lineupRosterBlock {
+  background:#14141c;
+  border:1px solid #292932;
+  border-radius:18px;
+  padding:16px;
+  margin-top:16px;
+}
+
+#lineup .lineupRoster {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+
+#lineup .lineupPlayerCard {
+  background:#1b1b25;
+  border:1px solid #34343e;
+  border-radius:12px;
+  padding:12px;
+}
+
+#lineup .lineupPlayerActions button {
+  border-radius:8px;
+  border:1px solid #444;
+  background:#111118;
+  color:#fff;
+  padding:9px 10px;
+  font-weight:800;
+}
+
+#lineup .lineupPlayerActions button[data-role="starter"].active {
+  background:#ff168b;
+  border-color:#ff168b;
+}
+
+#lineup .lineupPlayerActions button[data-role="sub"].active {
+  background:#20a94c;
+  border-color:#20a94c;
+}
+
+.lineupGenerate {
+  margin:22px 0;
+  text-align:center;
+}
+
+#generateLineupBtn {
+  width:100%;
+  max-width:440px;
+  min-height:54px;
+  border:0;
+  border-radius:14px;
+  background:linear-gradient(110deg,#ff168b,#c90065);
+  color:white;
+  font:900 15px Inter,Arial,sans-serif;
+  letter-spacing:.04em;
+  padding:16px;
+  box-shadow:0 8px 25px #ff168b30;
+}
+
+.lineupGenerate p {
+  color:#aaa;
+  font-size:12px;
+  margin-top:10px;
+}
+
+@media(max-width:600px) {
+  #lineup .lineupRoster {
+    grid-template-columns:1fr;
+  }
+}
