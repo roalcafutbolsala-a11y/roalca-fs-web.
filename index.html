@@ -52,9 +52,62 @@
 <section class="section" id="plantilla"><div class="sectionHead"><div><p class="eyebrow">02 / PLANTILLA</p><h2>LOS QUE DEFIENDEN <em>EL ESCUDO.</em></h2></div><span class="pill" id="rosterCount">14 JUGADORES</span></div>
  <div class="positionFilters" id="positionFilters"><button class="active" data-position="Todos">Todos</button><button data-position="Portero">Porteros</button><button data-position="Cierre">Cierres</button><button data-position="Ala">Alas</button><button data-position="Pívot">Pívots</button></div><div class="playersGrid" id="playersGrid"></div>
 </section>
-<section class="section darkPanel" id="alineacion"><div class="sectionHead"><div><p class="eyebrow">03 / DÍA DE PARTIDO</p><h2>LA <em>ALINEACIÓN.</em></h2></div><span class="pill">ONCE / QUINTETO</span></div>
- <div class="lineupEmpty"><div class="court"><div class="centerCircle"></div><div class="goal"></div><span class="courtLabel">ROALCA FS</span></div><div><h3>LA PIZARRA DEL MÍSTER</h3><p>Las alineaciones y los suplentes se publicarán aquí antes de cada encuentro.</p><small>Próxima actualización: cuando se confirme la convocatoria.</small></div></div>
+
+<section class="section darkPanel" id="alineacion">
+  <div class="sectionHead">
+    <div>
+      <p class="eyebrow">03 / DÍA DE PARTIDO</p>
+      <h2>LA <em>ALINEACIÓN.</em></h2>
+    </div>
+    <span class="pill">PIZARRA DEL MÍSTER</span>
+  </div>
+
+  <p class="lineupIntro">Prepara tu quinteto titular y los jugadores suplentes.</p>
+
+  <div class="lineupTeamTabs">
+    <button class="active" data-lineup-team="A">ROALCA A</button>
+    <button data-lineup-team="B">ROALCA B</button>
+  </div>
+
+  <div class="lineupBoard">
+    <div class="lineupBoardHead">
+      <span>QUINTETO TITULAR</span>
+      <span id="lineupStarterCount">0 / 5</span>
+    </div>
+
+    <div class="lineupPitch">
+      <div class="lineupPitchCenter"></div>
+      <div class="lineupPitchCircle"></div>
+      <div class="lineupPitchGoal lineupGoalTop"></div>
+      <div class="lineupPitchGoal lineupGoalBottom"></div>
+      <div class="lineupPitchLabel">ROALCA FS</div>
+      <div id="lineupStarters" class="lineupStarters">
+        <p class="lineupPitchEmpty">Selecciona tus titulares debajo</p>
+      </div>
+    </div>
+
+    <div class="lineupSubsBlock">
+      <h3>SUPLENTES <span id="lineupSubCount">0</span></h3>
+      <div id="lineupSubs" class="lineupSubs">
+        <p class="lineupEmptyText">Todavía no hay suplentes.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="lineupRosterBlock">
+    <div class="lineupRosterHead">
+      <div>
+        <p class="eyebrow">CONVOCATORIA</p>
+        <h3>ELIGE <em>TUS JUGADORES.</em></h3>
+      </div>
+      <span class="pill" id="lineupRosterCount">0 JUGADORES</span>
+    </div>
+
+    <p class="lineupHelp">Marca a cada jugador como titular o suplente. Puedes cambiarlo cuando quieras.</p>
+    <div id="lineupRoster" class="lineupRoster"></div>
+  </div>
 </section>
+
 <section class="section" id="mvp">
  <div class="sectionHead"><div><p class="eyebrow">04 / RECONOCIMIENTO</p><h2>EL MVP DE <em>LA JORNADA.</em></h2></div><span class="pill">ELECCIÓN DEL MÍSTER</span></div>
  <p class="mvpIntro">El jugador más destacado de cada jornada.</p>
