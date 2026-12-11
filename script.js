@@ -1085,7 +1085,6 @@ renderStats();
 })();
 
 (() => {
-
   const button = document.getElementById("generateLineupBtn");
   if (!button || button.dataset.proReady) return;
   button.dataset.proReady = "true";
@@ -1094,10 +1093,7 @@ renderStats();
     const startersBox = document.getElementById("lineupStarters");
     const subsBox = document.getElementById("lineupSubs");
 
-    if (!startersBox || !subsBox) {
-      alert("No se encuentran los elementos de la alineación.");
-      return;
-    }
+    if (!startersBox || !subsBox) return;
 
     const getPlayers = box =>
       [...box.children]
@@ -1114,10 +1110,7 @@ renderStats();
     }
 
     const teamBtn = document.querySelector("[data-lineup-team].active");
-    const teamName = teamBtn
-      ? teamBtn.textContent.trim()
-      : "ROALCA FS";
-
+    const teamName = teamBtn ? teamBtn.textContent.trim() : "ROALCA FS";
     const isB = /\bB\b/i.test(teamName);
     const accent = isB ? "#20c967" : "#ff168b";
 
@@ -1127,66 +1120,85 @@ renderStats();
 
     const ctx = canvas.getContext("2d");
 
-    // Fondo
+    // Fondo premium
     const bg = ctx.createLinearGradient(0, 0, 1080, 1350);
-    bg.addColorStop(0, "#08080d");
-    bg.addColorStop(1, "#171720");
+    bg.addColorStop(0, "#07070b");
+    bg.addColorStop(0.5, "#15151d");
+    bg.addColorStop(1, "#08080c");
 
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, 1080, 1350);
 
-    // Brillo superior
-    const glow = ctx.createRadialGradient(540, 220, 20, 540, 220, 700);
-    glow.addColorStop(0, accent + "35");
+    // Brillo ambiental
+    const glow = ctx.createRadialGradient(540, 300, 10, 540, 300, 650);
+    glow.addColorStop(0, accent + "30");
     glow.addColorStop(1, "transparent");
-
     ctx.fillStyle = glow;
-    ctx.fillRect(0, 0, 1080, 800);
+    ctx.fillRect(0, 0, 1080, 850);
+
+    // Banda superior
+    ctx.fillStyle = accent;
+    ctx.fillRect(0, 0, 1080, 12);
+
+    // Escudo gráfico provisional
+    ctx.save();
+    ctx.translate(540, 92);
+
+    ctx.beginPath();
+    ctx.moveTo(-62, -48);
+    ctx.lineTo(62, -48);
+    ctx.lineTo(54, 28);
+    ctx.lineTo(0, 65);
+    ctx.lineTo(-54, 28);
+    ctx.closePath();
+    ctx.fillStyle = accent;
+    ctx.fill();
+
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 35px Arial";
+    ctx.textAlign = "center";
+    ctx.fillText("R", 0, 12);
+    ctx.restore();
 
     // Cabecera
-    ctx.fillStyle = accent;
-    ctx.fillRect(0, 0, 1080, 14);
-
     ctx.textAlign = "center";
     ctx.fillStyle = "#ffffff";
-    ctx.font = "900 76px Arial";
-    ctx.fillText("ROALCA", 540, 105);
+    ctx.font = "900 66px Arial";
+    ctx.fillText("ROALCA FS", 540, 205);
 
     ctx.fillStyle = accent;
-    ctx.font = "900 44px Arial";
-    ctx.fillText("FÚTBOL SALA", 540, 160);
+    ctx.font = "900 34px Arial";
+    ctx.fillText(teamName.toUpperCase(), 540, 258);
 
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "bold 30px Arial";
-    ctx.fillText(teamName.toUpperCase(), 540, 215);
-
-    // Etiqueta quinteto
+    // Etiqueta titulares
     ctx.fillStyle = accent;
     ctx.beginPath();
-    ctx.roundRect(300, 240, 480, 58, 18);
+    ctx.roundRect(300, 285, 480, 58, 18);
     ctx.fill();
 
     ctx.fillStyle = "#ffffff";
     ctx.font = "900 27px Arial";
-    ctx.fillText("QUINTETO TITULAR", 540, 278);
+    ctx.fillText("QUINTETO TITULAR", 540, 323);
 
     // Campo
-    const x = 65, y = 325, w = 950, h = 610;
+    const x = 65, y = 365, w = 950, h = 555;
 
     ctx.fillStyle = "#103d29";
     ctx.fillRect(x, y, w, h);
 
-    // Franjas
     for (let i = 0; i < 10; i++) {
       if (i % 2 === 0) {
-        ctx.fillStyle = "rgba(255,255,255,0.045)";
+        ctx.fillStyle = "rgba(255,255,255,0.04)";
         ctx.fillRect(x + i * w / 10, y, w / 10, h);
       }
     }
 
-    // Líneas campo
-    ctx.strokeStyle = "rgba(255,255,255,0.85)";
-    ctx.lineWidth = 5;
+    ctx.strokeStyle = "rgba(255,255,255,0.8)";
+    ctx.lineWidth = 4;
     ctx.strokeRect(x + 18, y + 18, w - 36, h - 36);
 
     ctx.beginPath();
@@ -1195,57 +1207,80 @@ renderStats();
     ctx.stroke();
 
     ctx.beginPath();
-    ctx.arc(540, y + h / 2, 95, 0, Math.PI * 2);
+    ctx.arc(540, y + h / 2, 85, 0, Math.PI * 2);
     ctx.stroke();
 
-    ctx.strokeRect(330, y + 18, 420, 145);
-    ctx.strokeRect(330, y + h - 163, 420, 145);
+    ctx.strokeRect(330, y + 18, 420, 125);
+    ctx.strokeRect(330, y + h - 143, 420, 125);
 
     // Posiciones
     const positions = [
-      [350, 470],
-      [730, 470],
-      [350, 675],
-      [730, 675],
-      [540, 835]
+      [350, 465],
+      [730, 465],
+      [350, 650],
+      [730, 650],
+      [540, 810]
     ];
+
+    // Extraer dorsal y nombre
+    function parsePlayer(text) {
+      const match = text.match(/#?\s*(\d{1,2})\s*[-|·:]?\s*(.*)/);
+
+      if (match && match[2].trim()) {
+        return {
+          number: match[1],
+          name: match[2].trim()
+        };
+      }
+
+      return {
+        number: "",
+        name: text
+      };
+    }
 
     starters.slice(0, 5).forEach((player, i) => {
       const [px, py] = positions[i];
+      const data = parsePlayer(player);
 
       // Sombra
       ctx.beginPath();
-      ctx.arc(px, py + 5, 65, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(0,0,0,0.35)";
+      ctx.arc(px, py + 7, 63, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(0,0,0,0.45)";
       ctx.fill();
 
-      // Círculo jugador
+      // Círculo dorsal
       ctx.beginPath();
-      ctx.arc(px, py, 62, 0, Math.PI * 2);
+      ctx.arc(px, py, 59, 0, Math.PI * 2);
       ctx.fillStyle = accent;
       ctx.fill();
 
       ctx.strokeStyle = "#ffffff";
-      ctx.lineWidth = 5;
+      ctx.lineWidth = 4;
       ctx.stroke();
 
-      // Nombre
+      // Dorsal
       ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 20px Arial";
       ctx.textAlign = "center";
+      ctx.font = "900 43px Arial";
+      ctx.fillText(data.number || "•", px, py + 15);
 
-      const label = player.length > 22
-        ? player.substring(0, 21) + "…"
-        : player;
+      // Nombre debajo
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 21px Arial";
 
-      ctx.fillText(label, px, py + 7);
+      const name = data.name.length > 20
+        ? data.name.substring(0, 19) + "…"
+        : data.name;
+
+      ctx.fillText(name, px, py + 91);
     });
 
     // Suplentes
     ctx.fillStyle = accent;
-    ctx.font = "900 36px Arial";
+    ctx.font = "900 34px Arial";
     ctx.textAlign = "center";
-    ctx.fillText("SUPLENTES", 540, 1000);
+    ctx.fillText("BANQUILLO", 540, 985);
 
     const bench = subs.length ? subs : ["Sin suplentes"];
 
@@ -1253,21 +1288,31 @@ renderStats();
       const col = i % 2;
       const row = Math.floor(i / 2);
       const px = col === 0 ? 300 : 780;
-      const py = 1055 + row * 48;
+      const py = 1040 + row * 52;
 
-      ctx.fillStyle = "rgba(255,255,255,0.07)";
+      ctx.fillStyle = "#1b1b24";
       ctx.beginPath();
-      ctx.roundRect(px - 210, py - 31, 420, 40, 12);
+      ctx.roundRect(px - 215, py - 32, 430, 42, 12);
       ctx.fill();
 
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      const data = parsePlayer(player);
+
+      ctx.fillStyle = accent;
+      ctx.font = "bold 21px Arial";
+      ctx.fillText(data.number ? "#" + data.number : "•", px - 175, py - 3);
+
       ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 23px Arial";
+      ctx.font = "bold 21px Arial";
 
-      const label = player.length > 30
-        ? player.substring(0, 29) + "…"
-        : player;
+      const name = data.name.length > 24
+        ? data.name.substring(0, 23) + "…"
+        : data.name;
 
-      ctx.fillText(label, px, py);
+      ctx.fillText(name, px + 25, py - 3);
     });
 
     // Pie
@@ -1279,10 +1324,11 @@ renderStats();
     ctx.textAlign = "center";
     ctx.fillText("FÚTBOL SALA · ROALCA", 540, 1305);
 
-    // Descargar imagen
+    // Descargar
     const link = document.createElement("a");
     link.download = `roalca-${isB ? "B" : "A"}-alineacion.png`;
     link.href = canvas.toDataURL("image/png");
     link.click();
   });
 })();
+
