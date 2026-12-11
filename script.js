@@ -987,38 +987,31 @@ renderStats();
     render();
   }
 
-function playerCard(p) {
-  const key = playerKey(p);
-  const data = current();
-  const isStarter = data.starters.includes(key);
-  const isSub = data.subs.includes(key);
+  function playerCard(p) {
+    const key = playerKey(p);
+    const data = current();
+    const isStarter = data.starters.includes(key);
+    const isSub = data.subs.includes(key);
+    const role = isStarter ? "TITULAR" : isSub ? "SUPLENTE" : "SIN ASIGNAR";
 
-  const selectedRole = isStarter
-    ? "starter"
-    : isSub
-      ? "sub"
-      : "none";
-
-  return `
-    <article class="lineupPlayerCard ${isStarter ? "isStarter" : ""} ${isSub ? "isSub" : ""}">
-      <div class="lineupPlayerIdentity">
-        <span class="lineupPlayerNumber">#${escapeHTML(p.number)}</span>
-        <div>
-          <strong>${escapeHTML(p.name)}</strong>
-          <small>${escapeHTML(p.position || "")}</small>
+    return `
+      <article class="lineupPlayerCard ${isStarter ? "isStarter" : ""} ${isSub ? "isSub" : ""}">
+        <div class="lineupPlayerIdentity">
+          <span class="lineupPlayerNumber">#${escapeHTML(p.number)}</span>
+          <div>
+            <strong>${escapeHTML(p.name)}</strong>
+            <small>${escapeHTML(p.position || "")}</small>
+          </div>
         </div>
-      </div>
-
-      <div class="lineupPlayerSelect">
-        <select data-player-role="${key}" aria-label="Asignar ${escapeHTML(p.name)}">
-          <option value="none" ${selectedRole === "none" ? "selected" : ""}>Sin asignar</option>
-          <option value="starter" ${selectedRole === "starter" ? "selected" : ""}>⭐ Titular</option>
-          <option value="sub" ${selectedRole === "sub" ? "selected" : ""}>🟢 Suplente</option>
-        </select>
-      </div>
-    </article>
-  `;
-}
+        <span class="lineupPlayerRole">${role}</span>
+        <div class="lineupPlayerActions">
+          <button type="button" data-role="starter" data-player="${key}" ${isStarter || current().starters.length >= 5 && !isStarter ? "disabled" : ""}>Titular</button>
+          <button type="button" data-role="sub" data-player="${key}" ${isSub ? "disabled" : ""}>Suplente</button>
+          <button type="button" data-role="none" data-player="${key}" ${!isStarter && !isSub ? "disabled" : ""}>Quitar</button>
+        </div>
+      </article>
+    `;
+  }
 
   function render() {
     const data = current();
@@ -1078,264 +1071,217 @@ function playerCard(p) {
     });
   });
 
-rosterEl.addEventListener("change", event => {
-  const select = event.target.closest("select[data-player-role]");
-  if (!select) return;
+  rosterEl.addEventListener("click", event => {
+    const btn = event.target.closest("button[data-role]");
+    if (!btn) return;
 
-  const key = select.dataset.playerRole;
-  const role = select.value;
+    const key = btn.dataset.player;
+    const role = btn.dataset.role;
 
-  setRole(key, role === "none" ? null : role);
-});
+    setRole(key, role === "none" ? null : role);
+  });
 
   render();
 })();
 
 (() => {
   const button = document.getElementById("generateLineupBtn");
-  if (!button || button.dataset.proReady) return;
-  button.dataset.proReady = "true";
+  if (!button || button.dataset.roalcaPosterV3) return;
+  button.dataset.roalcaPosterV3 = "true";
 
-  button.addEventListener("click", () => {
-    const startersBox = document.getElementById("lineupStarters");
-    const subsBox = document.getElementById("lineupSubs");
+  const loadImage = src => new Promise(resolve => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
 
-    if (!startersBox || !subsBox) return;
+  button.addEventListener("click", async () => {
+    const teamKey = document.querySelector("[data-lineup-team].active")?.dataset.lineupTeam || "A";
+    const teamRoster = D?.teams?.[teamKey]?.players || [];
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem("roalcaLineup2026") || "{}"); } catch (_) {}
 
-    const getPlayers = box =>
-      [...box.children]
-        .filter(el => el.innerText.trim())
-        .map(el => el.innerText.trim().replace(/\s+/g, " "))
-        .filter(text => !/selecciona tus titulares|todavía no hay/i.test(text));
+    const selections = saved[teamKey] || { starters: [], subs: [] };
+    const byNumber = number => teamRoster.find(p => String(p.number) === String(number));
+    const starters = (selections.starters || []).map(byNumber).filter(Boolean).slice(0, 5);
+    const subs = (selections.subs || []).map(byNumber).filter(Boolean);
 
-    const starters = getPlayers(startersBox);
-    const subs = getPlayers(subsBox);
-
-    if (starters.length < 5) {
-      alert("Selecciona los 5 titulares antes de generar la imagen.");
+    if (starters.length !== 5) {
+      alert("Selecciona los cinco titulares antes de generar el cartel.");
       return;
     }
-
-    const teamBtn = document.querySelector("[data-lineup-team].active");
-    const teamName = teamBtn ? teamBtn.textContent.trim() : "ROALCA FS";
-    const isB = /\bB\b/i.test(teamName);
-    const accent = isB ? "#20c967" : "#ff168b";
 
     const canvas = document.createElement("canvas");
     canvas.width = 1080;
     canvas.height = 1350;
-
     const ctx = canvas.getContext("2d");
+    if (!ctx) { alert("No se pudo crear el cartel en este navegador."); return; }
 
-    // Fondo premium
-    const bg = ctx.createLinearGradient(0, 0, 1080, 1350);
-    bg.addColorStop(0, "#07070b");
-    bg.addColorStop(0.5, "#15151d");
-    bg.addColorStop(1, "#08080c");
+    const isB = teamKey === "B";
+    const accent = isB ? "#18bd58" : "#ff168b";
+    const crest = await loadImage("assets/escudo-roalca.png");
 
-    ctx.fillStyle = bg;
+    // Fondo oscuro y cancha de madera de pabellón.
+    ctx.fillStyle = "#09090d";
     ctx.fillRect(0, 0, 1080, 1350);
-
-    // Brillo ambiental
-    const glow = ctx.createRadialGradient(540, 300, 10, 540, 300, 650);
-    glow.addColorStop(0, accent + "30");
-    glow.addColorStop(1, "transparent");
-    ctx.fillStyle = glow;
-    ctx.fillRect(0, 0, 1080, 850);
-
-    // Banda superior
     ctx.fillStyle = accent;
-    ctx.fillRect(0, 0, 1080, 12);
+    ctx.fillRect(0, 0, 1080, 10);
+    ctx.fillRect(0, 0, 13, 1350);
 
-    // Escudo gráfico provisional
-    ctx.save();
-    ctx.translate(540, 92);
-
-    ctx.beginPath();
-    ctx.moveTo(-62, -48);
-    ctx.lineTo(62, -48);
-    ctx.lineTo(54, 28);
-    ctx.lineTo(0, 65);
-    ctx.lineTo(-54, 28);
-    ctx.closePath();
-    ctx.fillStyle = accent;
-    ctx.fill();
-
-    ctx.strokeStyle = "#ffffff";
-    ctx.lineWidth = 3;
-    ctx.stroke();
-
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "900 35px Arial";
     ctx.textAlign = "center";
-    ctx.fillText("R", 0, 12);
-    ctx.restore();
-
-    // Cabecera
-    ctx.textAlign = "center";
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "900 66px Arial";
-    ctx.fillText("ROALCA FS", 540, 205);
-
+    ctx.fillStyle = "#fff";
+    ctx.font = "900 66px Arial, sans-serif";
+    ctx.fillText("ROALCA FS", 540, 82);
     ctx.fillStyle = accent;
-    ctx.font = "900 34px Arial";
-    ctx.fillText(teamName.toUpperCase(), 540, 258);
+    ctx.font = "800 31px Arial, sans-serif";
+    ctx.fillText(`ROALCA ${teamKey} · ALINEACIÓN`, 540, 132);
 
-    // Etiqueta titulares
-    ctx.fillStyle = accent;
-    ctx.beginPath();
-    ctx.roundRect(300, 285, 480, 58, 18);
-    ctx.fill();
-
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "900 27px Arial";
-    ctx.fillText("QUINTETO TITULAR", 540, 323);
-
-    // Campo
-    const x = 65, y = 365, w = 950, h = 555;
-
-    ctx.fillStyle = "#103d29";
-    ctx.fillRect(x, y, w, h);
-
-    for (let i = 0; i < 10; i++) {
-      if (i % 2 === 0) {
-        ctx.fillStyle = "rgba(255,255,255,0.04)";
-        ctx.fillRect(x + i * w / 10, y, w / 10, h);
-      }
-    }
-
-    ctx.strokeStyle = "rgba(255,255,255,0.8)";
-    ctx.lineWidth = 4;
-    ctx.strokeRect(x + 18, y + 18, w - 36, h - 36);
-
-    ctx.beginPath();
-    ctx.moveTo(540, y + 18);
-    ctx.lineTo(540, y + h - 18);
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.arc(540, y + h / 2, 85, 0, Math.PI * 2);
-    ctx.stroke();
-
-    ctx.strokeRect(330, y + 18, 420, 125);
-    ctx.strokeRect(330, y + h - 143, 420, 125);
-
-    // Posiciones
-    const positions = [
-      [350, 465],
-      [730, 465],
-      [350, 650],
-      [730, 650],
-      [540, 810]
-    ];
-
-    // Extraer dorsal y nombre
-    function parsePlayer(text) {
-      const match = text.match(/#?\s*(\d{1,2})\s*[-|·:]?\s*(.*)/);
-
-      if (match && match[2].trim()) {
-        return {
-          number: match[1],
-          name: match[2].trim()
-        };
-      }
-
-      return {
-        number: "",
-        name: text
-      };
-    }
-
-    starters.slice(0, 5).forEach((player, i) => {
-      const [px, py] = positions[i];
-      const data = parsePlayer(player);
-
-      // Sombra
-      ctx.beginPath();
-      ctx.arc(px, py + 7, 63, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(0,0,0,0.45)";
-      ctx.fill();
-
-      // Círculo dorsal
-      ctx.beginPath();
-      ctx.arc(px, py, 59, 0, Math.PI * 2);
-      ctx.fillStyle = accent;
-      ctx.fill();
-
-      ctx.strokeStyle = "#ffffff";
-      ctx.lineWidth = 4;
-      ctx.stroke();
-
-      // Dorsal
-      ctx.fillStyle = "#ffffff";
-      ctx.textAlign = "center";
-      ctx.font = "900 43px Arial";
-      ctx.fillText(data.number || "•", px, py + 15);
-
-      // Nombre debajo
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 21px Arial";
-
-      const name = data.name.length > 20
-        ? data.name.substring(0, 19) + "…"
-        : data.name;
-
-      ctx.fillText(name, px, py + 91);
-    });
-
-    // Suplentes
-    ctx.fillStyle = accent;
-    ctx.font = "900 34px Arial";
-    ctx.textAlign = "center";
-    ctx.fillText("BANQUILLO", 540, 985);
-
-    const bench = subs.length ? subs : ["Sin suplentes"];
-
-    bench.slice(0, 8).forEach((player, i) => {
-      const col = i % 2;
-      const row = Math.floor(i / 2);
-      const px = col === 0 ? 300 : 780;
-      const py = 1040 + row * 52;
-
-      ctx.fillStyle = "#1b1b24";
-      ctx.beginPath();
-      ctx.roundRect(px - 215, py - 32, 430, 42, 12);
-      ctx.fill();
-
-      ctx.strokeStyle = accent;
+    const court = { x: 54, y: 165, w: 972, h: 785 };
+    const wood = ctx.createLinearGradient(court.x, court.y, court.x + court.w, court.y + court.h);
+    wood.addColorStop(0, "#a96d35");
+    wood.addColorStop(.48, "#d5a05c");
+    wood.addColorStop(1, "#945b2b");
+    ctx.fillStyle = wood;
+    ctx.fillRect(court.x, court.y, court.w, court.h);
+    for (let x = court.x; x < court.x + court.w; x += 54) {
+      ctx.strokeStyle = "rgba(62,31,9,.20)";
       ctx.lineWidth = 2;
-      ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x, court.y); ctx.lineTo(x, court.y + court.h); ctx.stroke();
+    }
+    for (let y = court.y; y < court.y + court.h; y += 92) {
+      ctx.strokeStyle = "rgba(255,235,195,.13)";
+      ctx.beginPath(); ctx.moveTo(court.x, y); ctx.lineTo(court.x + court.w, y); ctx.stroke();
+    }
+    ctx.strokeStyle = "rgba(255,255,255,.82)";
+    ctx.lineWidth = 4;
+    ctx.strokeRect(court.x + 18, court.y + 18, court.w - 36, court.h - 36);
+    ctx.beginPath();
+    ctx.moveTo(540, court.y + 18); ctx.lineTo(540, court.y + court.h - 18); ctx.stroke();
+    ctx.beginPath(); ctx.arc(540, court.y + court.h / 2, 112, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeRect(350, court.y + 18, 380, 145);
+    ctx.strokeRect(350, court.y + court.h - 163, 380, 145);
 
-      const data = parsePlayer(player);
+    if (crest) {
+      ctx.save();
+      ctx.globalAlpha = .13;
+      ctx.drawImage(crest, 430, 485, 220, 220);
+      ctx.restore();
+    }
 
-      ctx.fillStyle = accent;
-      ctx.font = "bold 21px Arial";
-      ctx.fillText(data.number ? "#" + data.number : "•", px - 175, py - 3);
+    function pathJersey() {
+      ctx.beginPath();
+      ctx.moveTo(-35,-44); ctx.lineTo(-72,-28); ctx.lineTo(-101,8);
+      ctx.lineTo(-78,35); ctx.lineTo(-55,18); ctx.lineTo(-52,92);
+      ctx.quadraticCurveTo(0,106,52,92); ctx.lineTo(55,18);
+      ctx.lineTo(78,35); ctx.lineTo(101,8); ctx.lineTo(72,-28);
+      ctx.lineTo(35,-44); ctx.quadraticCurveTo(0,-25,-35,-44);
+      ctx.closePath();
+    }
+    function drawJersey(cx, cy, player, scale = .72) {
+      const keeper = player.position === "Portero";
+      // Equipaciones acordadas: A rosa fluor; A portero blanco;
+      // B blanco con franja verde; B portero negro con franja verde.
+      let base = isB ? (keeper ? "#101116" : "#f7f7f7") : (keeper ? "#f7f7f7" : "#ff168b");
+      let stripe = isB ? "#18bd58" : null;
+      ctx.save();
+      ctx.translate(cx, cy); ctx.scale(scale, scale);
+      ctx.fillStyle = base; ctx.strokeStyle = "rgba(255,255,255,.58)"; ctx.lineWidth = 2.5;
+      pathJersey(); ctx.fill(); ctx.stroke();
 
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 21px Arial";
+      if (stripe) {
+        ctx.save(); pathJersey(); ctx.clip();
+        ctx.fillStyle = stripe; ctx.fillRect(-20, -48, 40, 150);
+        ctx.restore();
+      } else if (!isB && !keeper) {
+        ctx.save(); pathJersey(); ctx.clip();
+        ctx.strokeStyle = "rgba(255,255,255,.20)"; ctx.lineWidth = 2;
+        for (let d=-130; d<150; d+=27) {
+          ctx.beginPath(); ctx.moveTo(d,-45); ctx.lineTo(d+145,105); ctx.stroke();
+        }
+        ctx.restore();
+      }
 
-      const name = data.name.length > 24
-        ? data.name.substring(0, 23) + "…"
-        : data.name;
+      ctx.fillStyle = isB ? (keeper ? "#18bd58" : "#18bd58") : (keeper ? "#dedede" : "#ff55aa");
+      ctx.beginPath(); ctx.ellipse(0,-40,29,13,0,0,Math.PI*2); ctx.fill();
 
-      ctx.fillText(name, px + 25, py - 3);
+      if (crest) {
+        ctx.save();
+        ctx.beginPath(); ctx.arc(-25,-8,15,0,Math.PI*2); ctx.clip();
+        ctx.drawImage(crest,-40,-23,30,30);
+        ctx.restore();
+      } else {
+        // Insignia simple sin inventar un escudo falso.
+        ctx.strokeStyle = isB ? "#18bd58" : "#fff";
+        ctx.lineWidth = 3; ctx.strokeRect(-37,-20,24,24);
+      }
+
+      ctx.fillStyle = isB ? "#18bd58" : (keeper ? "#444" : "#fff");
+      ctx.font = "bold 12px Arial"; ctx.textAlign = "center";
+      ctx.fillText("ROALCA", 0, 48);
+      ctx.restore();
+    }
+
+    // Portero abajo; los cuatro jugadores de campo distribuidos en rombo.
+    const goalkeeper = starters.find(p => p.position === "Portero");
+    const fieldPlayers = starters.filter(p => p !== goalkeeper);
+    const spots = [[540,285],[300,475],[780,475],[540,665]];
+    fieldPlayers.slice(0,4).forEach((p,i) => {
+      const [x,y] = spots[i];
+      drawJersey(x,y,p);
+      ctx.textAlign="center"; ctx.fillStyle="#17120d"; ctx.font="900 22px Arial";
+      ctx.fillText(`#${p.number}`,x,y+78);
+      ctx.fillStyle="#fff"; ctx.font="800 22px Arial"; ctx.shadowColor="#000"; ctx.shadowBlur=5;
+      ctx.fillText(String(p.name).toUpperCase().slice(0,20),x,y+106); ctx.shadowBlur=0;
     });
+    if (goalkeeper) {
+      drawJersey(540,820,goalkeeper,.62);
+      ctx.textAlign="center"; ctx.fillStyle="#17120d"; ctx.font="900 21px Arial";
+      ctx.fillText(`#${goalkeeper.number}`,540,887);
+      ctx.fillStyle="#fff"; ctx.font="800 21px Arial"; ctx.shadowColor="#000"; ctx.shadowBlur=5;
+      ctx.fillText(String(goalkeeper.name).toUpperCase().slice(0,20),540,914); ctx.shadowBlur=0;
+    } else {
+      // Si no se ha seleccionado portero, se representa el quinto como jugador de campo,
+      // y se avisa sin impedir la descarga.
+      const p = starters[4];
+      drawJersey(540,820,p,.62);
+      ctx.textAlign="center"; ctx.fillStyle="#17120d"; ctx.font="900 21px Arial";
+      ctx.fillText(`#${p.number}`,540,887);
+      ctx.fillStyle="#fff"; ctx.font="800 21px Arial";
+      ctx.fillText(String(p.name).toUpperCase().slice(0,20),540,914);
+    }
 
-    // Pie
-    ctx.fillStyle = accent;
-    ctx.fillRect(100, 1255, 880, 3);
+    ctx.fillStyle=accent; ctx.font="900 31px Arial"; ctx.textAlign="center";
+    ctx.fillText("SUPLENTES",540,1005);
+    const shownSubs = subs.slice(0,8);
+    shownSubs.forEach((p,i)=>{
+      const col=i%2, row=Math.floor(i/2), x=300+col*480, y=1055+row*49;
+      ctx.fillStyle="#17171f";
+      ctx.beginPath(); ctx.roundRect(x-205,y-27,410,39,10); ctx.fill();
+      ctx.strokeStyle=accent; ctx.lineWidth=2; ctx.stroke();
+      ctx.fillStyle="#fff"; ctx.font="bold 20px Arial";
+      ctx.fillText(`#${p.number} · ${String(p.name).toUpperCase()}`.slice(0,34),x,y-2);
+    });
+    if (!shownSubs.length) {
+      ctx.fillStyle="#fff"; ctx.font="600 22px Arial";
+      ctx.fillText("SIN SUPLENTES SELECCIONADOS",540,1060);
+    }
 
-    ctx.fillStyle = "#aaaaaa";
-    ctx.font = "bold 22px Arial";
-    ctx.textAlign = "center";
-    ctx.fillText("FÚTBOL SALA · ROALCA", 540, 1305);
+    if (crest) {
+      ctx.drawImage(crest, 500, 1240, 80, 80);
+    }
+    ctx.fillStyle=accent; ctx.fillRect(120,1225,840,3);
+    ctx.fillStyle="#fff"; ctx.font="800 22px Arial";
+    ctx.fillText("FÚTBOL SALA · TEMPORADA 2026/27",540,1310);
 
-    // Descargar
-    const link = document.createElement("a");
-    link.download = `roalca-${isB ? "B" : "A"}-alineacion.png`;
-    link.href = canvas.toDataURL("image/png");
-    link.click();
+    try {
+      const link=document.createElement("a");
+      link.download=`roalca-${teamKey}-alineacion.png`;
+      link.href=canvas.toDataURL("image/png");
+      link.click();
+    } catch (error) {
+      console.error("Error exportando cartel Roalca:", error);
+      alert("No se pudo descargar el cartel. Comprueba que las imágenes del escudo están alojadas en el mismo sitio web.");
+    }
   });
 })();
-
