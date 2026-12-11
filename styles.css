@@ -1084,3 +1084,19 @@ scroll-margin-top: 76px !important;
   color: #fff !important;
   border-color: #20a94e !important;
 }
+
+.lineupGenerateActions {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+#generateLineupBtn {
+  background: #ff168b;
+  color: #fff;
+  border: 0;
+  border-radius: 10px;
+  padding: 14px 22px;
+  font-weight: 900;
+  cursor: pointer;
+}
