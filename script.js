@@ -1083,3 +1083,90 @@ renderStats();
 
   render();
 })();
+
+(() => {
+  const button = document.getElementById("generateLineupBtn");
+  if (!button) return;
+
+  button.addEventListener("click", () => {
+    const starters = document.getElementById("lineupStarters");
+    const subs = document.getElementById("lineupSubs");
+
+    if (!starters || !subs) {
+      alert("No se encuentra la alineación.");
+      return;
+    }
+
+    const starterText = starters.innerText.trim();
+    const subsText = subs.innerText.trim();
+
+    if (!starterText || starterText.includes("Selecciona tus titulares")) {
+      alert("Selecciona primero el quinteto titular.");
+      return;
+    }
+
+    const teamButton = document.querySelector("[data-lineup-team].active");
+    const team = teamButton
+      ? teamButton.textContent.trim()
+      : "ROALCA FS";
+
+    const canvas = document.createElement("canvas");
+    canvas.width = 1080;
+    canvas.height = 1350;
+
+    const ctx = canvas.getContext("2d");
+
+    ctx.fillStyle = "#0b0b10";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = "#ff168b";
+    ctx.fillRect(0, 0, canvas.width, 16);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 64px Arial";
+    ctx.fillText("ROALCA FS", 540, 120);
+
+    ctx.font = "bold 38px Arial";
+    ctx.fillStyle = "#ff168b";
+    ctx.fillText(team, 540, 190);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 34px Arial";
+    ctx.fillText("QUINTETO TITULAR", 540, 290);
+
+    function drawLines(text, y, color, fontSize = 30) {
+      ctx.fillStyle = color;
+      ctx.font = `bold ${fontSize}px Arial`;
+
+      const lines = text.split("\n").filter(Boolean).slice(0, 10);
+
+      lines.forEach((line, index) => {
+        ctx.fillText(line.trim(), 540, y + index * 52);
+      });
+
+      return y + lines.length * 52;
+    }
+
+    let y = drawLines(starterText, 370, "#ffffff", 30);
+
+    y += 65;
+
+    ctx.fillStyle = "#ff168b";
+    ctx.font = "bold 34px Arial";
+    ctx.fillText("SUPLENTES", 540, y);
+
+    y += 65;
+
+    drawLines(subsText || "Sin suplentes", y, "#dddddd", 27);
+
+    ctx.fillStyle = "#777777";
+    ctx.font = "22px Arial";
+    ctx.fillText("FÚTBOL SALA · ROALCA", 540, 1280);
+
+    const link = document.createElement("a");
+    link.download = "roalca-alineacion.png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  });
+})();
