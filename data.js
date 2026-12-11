@@ -347,40 +347,55 @@ window.ROALCA_DATA = {
     ]
   },
   {
-    "round": 5,
-    "date": "19/12/2026",
-    "matches": [
-      {
-        "home": "GAGO,S PIZZA-IMPALA TATOO",
-        "away": "PERLITAS UNITED",
-        "homeScore": null,
-        "awayScore": null
-      },
-      {
-        "home": "CLUB INDEPENDIENTE F.S.",
-        "away": "SERESANT F.S",
-        "homeScore": null,
-        "awayScore": null
-      },
-      {
-        "home": "CDE DEVILS R.M ESTUDIO DE ARQUITECTURA",
-        "away": "CHARNALS F.C",
-        "homeScore": null,
-        "awayScore": null
-      },
-      {
-        "home": "ROCKET-DENAPOLE FC.F",
-        "away": "EUROCOSLADA FS",
-        "homeScore": null,
-        "awayScore": null
-      },
-      {
-        "home": "WWW.ROALCAFUTBOLSALA.COM",
-        "away": "LA BORDALETA",
-        "homeScore": null,
-        "awayScore": null
-      }
-    ]
+  "round": 5,
+  "date": "19/12/2026",
+  "matches": [
+    {
+      "home": "GAGO,S PIZZA-IMPALA TATOO",
+      "away": "PERLITAS UNITED",
+      "date": "19/12/2026",
+      "time": "17:00",
+      "venue": "EL CERRO",
+      "homeScore": null,
+      "awayScore": null
+    },
+    {
+      "home": "CLUB INDEPENDIENTE F.S.",
+      "away": "SERESANT F.S",
+      "date": "20/12/2026",
+      "time": "13:00",
+      "venue": "EL CERRO",
+      "homeScore": null,
+      "awayScore": null
+    },
+    {
+      "home": "CDE DEVILS R.M ESTUDIO DE ARQUITECTURA",
+      "away": "CHARNALS F.C",
+      "date": "19/12/2026",
+      "time": "16:00",
+      "venue": "EL CERRO",
+      "homeScore": null,
+      "awayScore": null
+    },
+    {
+      "home": "ROCKET-DENAPOLE FC.F",
+      "away": "EUROCOSLADA FS",
+      "date": "20/12/2026",
+      "time": "18:45",
+      "venue": "VALLEAGUADO P-3",
+      "homeScore": null,
+      "awayScore": null
+    },
+    {
+      "home": "WWW.ROALCAFUTBOLSALA.COM",
+      "away": "LA BORDALETA",
+      "date": "20/12/2026",
+      "time": "19:45",
+      "venue": "VALLEAGUADO P-3",
+      "homeScore": null,
+      "awayScore": null
+    }
+  ]
   },
   {
     "round": 6,
@@ -1097,46 +1112,61 @@ window.ROALCA_DATA = {
     ]
   },
   {
-    "round": 5,
-    "date": "28/11/2026",
-    "matches": [
-      {
-        "home": "DESDE CERO F.C",
-        "away": "ROUSILLON",
-        "homeScore": null,
-        "awayScore": null
-      },
-      {
-        "home": "CENTOLLOS FURIOSOS",
-        "away": "TALLERES LIJAI PIM PAM F.S",
-        "homeScore": null,
-        "awayScore": null
-      },
-      {
-        "home": "C.D SORDOS DE COSLADA",
-        "away": "TOIS",
-        "homeScore": null,
-        "awayScore": null
-      },
-      {
-        "home": "TEAM PPLU",
-        "away": "CASTILLA 2.0 LAST DANCE",
-        "homeScore": null,
-        "awayScore": null
-      },
-      {
-        "home": "SPARTA CALATRAVA FOOTBALL CLUB",
-        "away": "CUBATASARAY F.C",
-        "homeScore": null,
-        "awayScore": null
-      },
-      {
-        "home": "WWW.ROALCAFUTBOLSALA.COM \"B\"",
-        "away": "LOS CREKIS",
-        "homeScore": null,
-        "awayScore": null
-      }
-    ]
+  "round": 5,
+  "date": "19/12/2026",
+  "matches": [
+    {
+      "home": "DESDE CERO F.C",
+      "away": "ROUSILLON",
+      "date": "19/12/2026",
+      "time": "19:00",
+      "venue": "CAMINO DE LA HUERTA",
+      "homeScore": null,
+      "awayScore": null
+    },
+    {
+      "home": "CENTOLLOS FURIOSOS",
+      "away": "TALLERES LIJAI PIM PAM F.S",
+      "date": "20/12/2026",
+      "time": "12:30",
+      "venue": "CAMINO DE LA HUERTA",
+      "homeScore": null,
+      "awayScore": null
+    },
+    {
+      "home": "C.D SORDOS DE COSLADA",
+      "away": "TOIS",
+      "homeScore": null,
+      "awayScore": null
+    },
+    {
+      "home": "TEAM PPLU",
+      "away": "CASTILLA 2.0 LAST DANCE",
+      "date": "20/12/2026",
+      "time": "15:00",
+      "venue": "VALLEAGUADO P-2",
+      "homeScore": null,
+      "awayScore": null
+    },
+    {
+      "home": "SPARTA CALATRAVA FOOTBALL CLUB",
+      "away": "CUBATASARAY F.C",
+      "date": "20/12/2026",
+      "time": "10:30",
+      "venue": "CAMINO DE LA HUERTA",
+      "homeScore": null,
+      "awayScore": null
+    },
+    {
+      "home": "WWW.ROALCAFUTBOLSALA.COM \"B\"",
+      "away": "LOS CREKIS",
+      "date": "20/12/2026",
+      "time": "11:30",
+      "venue": "CAMINO DE LA HUERTA",
+      "homeScore": null,
+      "awayScore": null
+    }
+  ]
   },
   {
     "round": 6,
