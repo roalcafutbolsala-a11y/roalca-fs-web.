@@ -987,31 +987,38 @@ renderStats();
     render();
   }
 
-  function playerCard(p) {
-    const key = playerKey(p);
-    const data = current();
-    const isStarter = data.starters.includes(key);
-    const isSub = data.subs.includes(key);
-    const role = isStarter ? "TITULAR" : isSub ? "SUPLENTE" : "SIN ASIGNAR";
+function playerCard(p) {
+  const key = playerKey(p);
+  const data = current();
+  const isStarter = data.starters.includes(key);
+  const isSub = data.subs.includes(key);
 
-    return `
-      <article class="lineupPlayerCard ${isStarter ? "isStarter" : ""} ${isSub ? "isSub" : ""}">
-        <div class="lineupPlayerIdentity">
-          <span class="lineupPlayerNumber">#${escapeHTML(p.number)}</span>
-          <div>
-            <strong>${escapeHTML(p.name)}</strong>
-            <small>${escapeHTML(p.position || "")}</small>
-          </div>
+  const selectedRole = isStarter
+    ? "starter"
+    : isSub
+      ? "sub"
+      : "none";
+
+  return `
+    <article class="lineupPlayerCard ${isStarter ? "isStarter" : ""} ${isSub ? "isSub" : ""}">
+      <div class="lineupPlayerIdentity">
+        <span class="lineupPlayerNumber">#${escapeHTML(p.number)}</span>
+        <div>
+          <strong>${escapeHTML(p.name)}</strong>
+          <small>${escapeHTML(p.position || "")}</small>
         </div>
-        <span class="lineupPlayerRole">${role}</span>
-        <div class="lineupPlayerActions">
-          <button type="button" data-role="starter" data-player="${key}" ${isStarter || current().starters.length >= 5 && !isStarter ? "disabled" : ""}>Titular</button>
-          <button type="button" data-role="sub" data-player="${key}" ${isSub ? "disabled" : ""}>Suplente</button>
-          <button type="button" data-role="none" data-player="${key}" ${!isStarter && !isSub ? "disabled" : ""}>Quitar</button>
-        </div>
-      </article>
-    `;
-  }
+      </div>
+
+      <div class="lineupPlayerSelect">
+        <select data-player-role="${key}" aria-label="Asignar ${escapeHTML(p.name)}">
+          <option value="none" ${selectedRole === "none" ? "selected" : ""}>Sin asignar</option>
+          <option value="starter" ${selectedRole === "starter" ? "selected" : ""}>⭐ Titular</option>
+          <option value="sub" ${selectedRole === "sub" ? "selected" : ""}>🟢 Suplente</option>
+        </select>
+      </div>
+    </article>
+  `;
+}
 
   function render() {
     const data = current();
@@ -1071,15 +1078,15 @@ renderStats();
     });
   });
 
-  rosterEl.addEventListener("click", event => {
-    const btn = event.target.closest("button[data-role]");
-    if (!btn) return;
+rosterEl.addEventListener("change", event => {
+  const select = event.target.closest("select[data-player-role]");
+  if (!select) return;
 
-    const key = btn.dataset.player;
-    const role = btn.dataset.role;
+  const key = select.dataset.playerRole;
+  const role = select.value;
 
-    setRole(key, role === "none" ? null : role);
-  });
+  setRole(key, role === "none" ? null : role);
+});
 
   render();
 })();
