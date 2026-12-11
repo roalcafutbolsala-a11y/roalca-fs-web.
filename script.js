@@ -1086,29 +1086,36 @@ renderStats();
 
 (() => {
   const button = document.getElementById("generateLineupBtn");
-  if (!button) return;
+  if (!button || button.dataset.proReady) return;
+  button.dataset.proReady = "true";
 
   button.addEventListener("click", () => {
-    const starters = document.getElementById("lineupStarters");
-    const subs = document.getElementById("lineupSubs");
+    const startersBox = document.getElementById("lineupStarters");
+    const subsBox = document.getElementById("lineupSubs");
 
-    if (!starters || !subs) {
-      alert("No se encuentra la alineación.");
+    if (!startersBox || !subsBox) return;
+
+    const getPlayers = box =>
+      [...box.children]
+        .filter(el => el.innerText.trim())
+        .map(el => el.innerText.trim().replace(/\s+/g, " "))
+        .filter(text => !/selecciona tus titulares|todavía no hay/i.test(text));
+
+    const starters = getPlayers(startersBox);
+    const subs = getPlayers(subsBox);
+
+    if (starters.length < 5) {
+      alert("Selecciona los 5 titulares antes de generar la imagen.");
       return;
     }
 
-    const starterText = starters.innerText.trim();
-    const subsText = subs.innerText.trim();
-
-    if (!starterText || starterText.includes("Selecciona tus titulares")) {
-      alert("Selecciona primero el quinteto titular.");
-      return;
-    }
-
-    const teamButton = document.querySelector("[data-lineup-team].active");
-    const team = teamButton
-      ? teamButton.textContent.trim()
+    const teamBtn = document.querySelector("[data-lineup-team].active");
+    const teamName = teamBtn
+      ? teamBtn.textContent.trim()
       : "ROALCA FS";
+
+    const isB = teamName.toUpperCase().includes("B");
+    const accent = isB ? "#20c967" : "#ff168b";
 
     const canvas = document.createElement("canvas");
     canvas.width = 1080;
@@ -1116,56 +1123,125 @@ renderStats();
 
     const ctx = canvas.getContext("2d");
 
-    ctx.fillStyle = "#0b0b10";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    // Fondo
+    ctx.fillStyle = "#09090d";
+    ctx.fillRect(0, 0, 1080, 1350);
 
-    ctx.fillStyle = "#ff168b";
-    ctx.fillRect(0, 0, canvas.width, 16);
+    // Cabecera
+    ctx.fillStyle = accent;
+    ctx.fillRect(0, 0, 1080, 14);
 
     ctx.textAlign = "center";
     ctx.fillStyle = "#ffffff";
-    ctx.font = "bold 64px Arial";
-    ctx.fillText("ROALCA FS", 540, 120);
+    ctx.font = "900 68px Arial";
+    ctx.fillText("ROALCA FS", 540, 105);
 
-    ctx.font = "bold 38px Arial";
-    ctx.fillStyle = "#ff168b";
-    ctx.fillText(team, 540, 190);
+    ctx.fillStyle = accent;
+    ctx.font = "900 38px Arial";
+    ctx.fillText(teamName.toUpperCase(), 540, 165);
 
     ctx.fillStyle = "#ffffff";
-    ctx.font = "bold 34px Arial";
-    ctx.fillText("QUINTETO TITULAR", 540, 290);
+    ctx.font = "bold 28px Arial";
+    ctx.fillText("QUINTETO TITULAR", 540, 225);
 
-    function drawLines(text, y, color, fontSize = 30) {
-      ctx.fillStyle = color;
-      ctx.font = `bold ${fontSize}px Arial`;
+    // Campo
+    const x = 70, y = 265, w = 940, h = 660;
 
-      const lines = text.split("\n").filter(Boolean).slice(0, 10);
+    ctx.fillStyle = "#123c2a";
+    ctx.fillRect(x, y, w, h);
 
-      lines.forEach((line, index) => {
-        ctx.fillText(line.trim(), 540, y + index * 52);
-      });
-
-      return y + lines.length * 52;
+    // Franjas del césped
+    for (let i = 0; i < 10; i++) {
+      if (i % 2 === 0) {
+        ctx.fillStyle = "rgba(255,255,255,0.035)";
+        ctx.fillRect(x + i * w / 10, y, w / 10, h);
+      }
     }
 
-    let y = drawLines(starterText, 370, "#ffffff", 30);
+    // Líneas
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 5;
+    ctx.strokeRect(x + 18, y + 18, w - 36, h - 36);
 
-    y += 65;
+    ctx.beginPath();
+    ctx.moveTo(x + 18, y + h / 2);
+    ctx.lineTo(x + w - 18, y + h / 2);
+    ctx.stroke();
 
-    ctx.fillStyle = "#ff168b";
-    ctx.font = "bold 34px Arial";
-    ctx.fillText("SUPLENTES", 540, y);
+    ctx.beginPath();
+    ctx.arc(540, y + h / 2, 95, 0, Math.PI * 2);
+    ctx.stroke();
 
-    y += 65;
+    // Áreas
+    ctx.strokeRect(330, y + 18, 420, 145);
+    ctx.strokeRect(330, y + h - 163, 420, 145);
 
-    drawLines(subsText || "Sin suplentes", y, "#dddddd", 27);
+    // Posiciones 2-2-1
+    const positions = [
+      [350, 430],
+      [730, 430],
+      [350, 650],
+      [730, 650],
+      [540, 820]
+    ];
 
+    starters.slice(0, 5).forEach((player, i) => {
+      const [px, py] = positions[i];
+
+      ctx.beginPath();
+      ctx.arc(px, py, 62, 0, Math.PI * 2);
+      ctx.fillStyle = accent;
+      ctx.fill();
+
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 4;
+      ctx.stroke();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 19px Arial";
+      ctx.textAlign = "center";
+
+      const label = player.length > 23
+        ? player.substring(0, 22) + "…"
+        : player;
+
+      ctx.fillText(label, px, py + 7);
+    });
+
+    // Suplentes
+    ctx.fillStyle = accent;
+    ctx.font = "900 34px Arial";
+    ctx.textAlign = "center";
+    ctx.fillText("SUPLENTES", 540, 1000);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 25px Arial";
+
+    const bench = subs.length ? subs : ["Sin suplentes"];
+
+    bench.slice(0, 8).forEach((player, i) => {
+      const col = i % 2;
+      const row = Math.floor(i / 2);
+      const px = col === 0 ? 300 : 780;
+      const py = 1055 + row * 48;
+
+      const label = player.length > 30
+        ? player.substring(0, 29) + "…"
+        : player;
+
+      ctx.textAlign = "center";
+      ctx.fillText(label, px, py);
+    });
+
+    // Pie
     ctx.fillStyle = "#777777";
-    ctx.font = "22px Arial";
-    ctx.fillText("FÚTBOL SALA · ROALCA", 540, 1280);
+    ctx.font = "bold 22px Arial";
+    ctx.textAlign = "center";
+    ctx.fillText("FÚTBOL SALA · ROALCA", 540, 1305);
 
+    // Descargar
     const link = document.createElement("a");
-    link.download = "roalca-alineacion.png";
+    link.download = `roalca-${isB ? "B" : "A"}-alineacion.png`;
     link.href = canvas.toDataURL("image/png");
     link.click();
   });
