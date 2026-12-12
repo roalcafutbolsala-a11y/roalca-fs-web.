@@ -223,6 +223,13 @@ const fixtureDetails = {
       ["15/11/2026", "19:15", "El Cerro"],
       ["15/11/2026", "11:00", "El Cerro"]
     ],
+    5: [
+      ["19/12/2026", "17:00", "El Cerro"],
+      ["20/12/2026", "13:00", "El Cerro"],
+      ["19/12/2026", "16:00", "El Cerro"],
+      ["20/12/2026", "18:45", "Valleaguado P-3"],
+      ["20/12/2026", "19:30", "Valleaguado P-3"]
+    ],      
     6: [
       ["12/12/2026", "15:00", "Justo Gómez Salto"],
       ["13/12/2026", "13:00", "Camino de la Huerta"],
@@ -263,6 +270,14 @@ const fixtureDetails = {
       null,
       ["15/11/2026", "17:15", "Valleaguado P-2"],
       ["14/11/2026", "20:00", "Camino de la Huerta"]
+    ],
+    5: [
+      ["19/12/2026", "19:00", "Camino de la Huerta"],
+      ["20/12/2026", "12:30", "Camino de la Huerta"],
+      null,
+      ["20/12/2026", "15:00", "Valleaguado P-2"],
+      ["20/12/2026", "10:30", "Camino de la Huerta"],
+      ["20/12/2026", "11:30", "Camino de la Huerta"]
     ],
     6: [
       ["12/12/2026", "16:00", "Valleaguado P-2"],
