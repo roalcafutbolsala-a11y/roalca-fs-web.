@@ -348,7 +348,7 @@ window.ROALCA_DATA = {
   },
   {
     "round": 5,
-    "date": "19-20/12/2026",
+    "date": "19-20/Diciembre/2026",
     "matches": [
       {
         "home": "GAGO,S PIZZA-IMPALA TATOO",
@@ -384,7 +384,7 @@ window.ROALCA_DATA = {
   },
   {
     "round": 6,
-    "date": "12-13/12/2026",
+    "date": "12-13/Diciembre/2026",
     "matches": [
       {
         "home": "PERLITAS UNITED",
@@ -1098,7 +1098,7 @@ window.ROALCA_DATA = {
   },
   {
     "round": 5,
-    "date": "19-20/12/2026",
+    "date": "19-20/Diciembre/2026",
     "matches": [
       {
         "home": "DESDE CERO F.C",
@@ -1140,7 +1140,7 @@ window.ROALCA_DATA = {
   },
   {
     "round": 6,
-    "date": "12-13/12/2026",
+    "date": "12-13/Diciembre/2026",
     "matches": [
       {
         "home": "ROUSILLON",
