@@ -484,7 +484,7 @@ const resultScorers = {
     2: ['Berlanga (2)', 'Baena (1)', 'Albert (1)'],
     3: ['Berlanga (1)', 'Albert (1)', 'Polo (1)'],
     4: ['Berlanga (2)'],
-    6: ['Enzo (2)', 'Aitor (2)', 'TBerlanga (1)'],
+    6: ['Enzo (2)', 'Aitor (2)', 'Berlanga (1)'],
   }
 };
 
