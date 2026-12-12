@@ -476,13 +476,15 @@ const resultScorers = {
     1: ['Fran (2)', 'Juanjo (2)', 'Pablo (1)', 'Perona (1)', 'D. Jiménez (1)', 'Thito (1)'],
     2: ['Perona (2)', 'Fran (1)', 'D. Jiménez (1)', 'Thito (1)'],
     3: ['Juanjo (3)', 'Albert (2)', 'Fran (1)', 'Perona (1)', 'Dani (1)', 'Isaac (1)'],
-    4: ['Fran (2)']
+    4: ['Fran (2)'],
+    6: ['Fran (2)', 'D. Jiménez (2)', 'Albert (1)'],     
   },
   B: {
     1: ['Adri (1)', 'Enzo (1)', 'Baena (1)', 'Aarón (1)'],
     2: ['Berlanga (2)', 'Baena (1)', 'Albert (1)'],
     3: ['Berlanga (1)', 'Albert (1)', 'Polo (1)'],
-    4: ['Berlanga (2)']
+    4: ['Berlanga (2)'],
+    6: ['Enzo (2)', 'Aitor (2)', 'TBerlanga (1)'],
   }
 };
 
