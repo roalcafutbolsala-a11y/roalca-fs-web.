@@ -842,8 +842,8 @@ renderStats();
 ================================= */
 (function initManualMVP(){
   const mvpData = {
-    A: {1:"Fran", 2:"D. Jiménez", 3:"Juanjo", 4:"Fran"},
-    B: {1:"Berlanga", 2:"Berlanga", 3:"Berlanga", 4:"Alex"}
+    A: {1:"Fran", 2:"D. Jiménez", 3:"Juanjo", 4:"Fran", 6:"D. Jiménez"},
+    B: {1:"Berlanga", 2:"Berlanga", 3:"Berlanga", 4:"Alex", 6:"Aitor"}
   };
   const maxRounds = {A:18, B:11};
   let mvpTeam = "A";
