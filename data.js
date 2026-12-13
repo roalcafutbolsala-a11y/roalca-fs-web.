@@ -395,8 +395,8 @@ window.ROALCA_DATA = {
       {
         "home": "SERESANT F.S",
         "away": "GAGO,S PIZZA-IMPALA TATOO",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 1,
+        "awayScore": 2
       },
       {
         "home": "CHARNALS F.C",
@@ -407,14 +407,14 @@ window.ROALCA_DATA = {
       {
         "home": "EUROCOSLADA FS",
         "away": "CDE DEVILS R.M ESTUDIO DE ARQUITECTURA",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 3,
+        "awayScore": 4
       },
       {
         "home": "LA BORDALETA",
         "away": "ROCKET-DENAPOLE FC.F",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 8,
+        "awayScore": 1
       }
     ]
   },
@@ -873,14 +873,14 @@ window.ROALCA_DATA = {
       "goals": 4
     },
     {
-      "name": "Thito",
-      "number": 11,
-      "goals": 2
-    },
-    {
       "name": "Albert",
       "number": 17,
       "goals": 3
+    },
+    {
+      "name": "Thito",
+      "number": 11,
+      "goals": 2
     },
     {
       "name": "Pablo",
@@ -1163,8 +1163,8 @@ window.ROALCA_DATA = {
       {
         "home": "CASTILLA 2.0 LAST DANCE",
         "away": "C.D SORDOS DE COSLADA",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 3,
+        "awayScore": 2
       },
       {
         "home": "CUBATASARAY F.C",
@@ -1175,8 +1175,8 @@ window.ROALCA_DATA = {
       {
         "home": "LOS CREKIS",
         "away": "SPARTA CALATRAVA FOOTBALL CLUB",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 0,
+        "awayScore": 15
       }
     ]
   },
