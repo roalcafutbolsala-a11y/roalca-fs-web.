@@ -1151,8 +1151,8 @@ window.ROALCA_DATA = {
       {
         "home": "TALLERES LIJAI PIM PAM F.S",
         "away": "DESDE CERO F.C",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 0,
+        "awayScore": 11
       },
       {
         "home": "TOIS",
@@ -1169,8 +1169,8 @@ window.ROALCA_DATA = {
       {
         "home": "CUBATASARAY F.C",
         "away": "TEAM PPLU",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 8,
+        "awayScore": 3
       },
       {
         "home": "LOS CREKIS",
