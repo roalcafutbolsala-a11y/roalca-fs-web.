@@ -29,10 +29,10 @@ const classificationA = [
 const classificationB = [
   { name:'WWW.ROALCAFUTBOLSALA.COM "B"', pts:13, pj:5, g:4, e:1, p:0, gf:18, gc:11, form:["G","G","G","G","E"], san:0 },
   { name:"SPARTA CALATRAVA FOOTBALL CLUB", pts:9, pj:3, g:3, e:0, p:0, gf:21, gc:4, form:["G","G","G"], san:0 },
-  { name:"DESDE CERO F.C", pts:9, pj:4, g:3, e:0, p:1, gf:11, gc:9, form:["G","G","G","P"], san:0 },
+  { name:"DESDE CERO F.C", pts:12, pj:5, g:4, e:0, p:1, gf:11, gc:9, form:["G","G","G","P","G"], san:0 },
   { name:"TEAM PPLU", pts:6, pj:3, g:2, e:0, p:1, gf:18, gc:6, form:["P","G","G"], san:0 },
   { name:"ROUSILLON", pts:7, pj:4, g:2, e:1, p:2, gf:17, gc:23, form:["P","P","G","G","E"], san:0 },
-  { name:"CUBATASARAY F.C", pts:6, pj:3, g:2, e:0, p:1, gf:11, gc:5, form:["G","P","G"], san:0 },
+  { name:"CUBATASARAY F.C", pts:9, pj:4, g:3, e:0, p:1, gf:19, gc:8, form:["G","P","G","G"], san:0 },
   { name:"C.D SORDOS DE COSLADA", pts:6, pj:4, g:2, e:0, p:2, gf:16, gc:18, form:["G","P","P","G"], san:0 },
   { name:"TALLERES LIJAI PIM PAM F.S", pts:3, pj:4, g:1, e:0, p:3, gf:20, gc:25, form:["G","P","P","P"], san:0 },
   { name:"CASTILLA 2.0 LAST DANCE", pts:3, pj:4, g:1, e:0, p:3, gf:6, gc:14, form:["P","P","G","P"], san:0 },
