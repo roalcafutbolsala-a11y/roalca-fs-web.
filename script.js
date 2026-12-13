@@ -23,7 +23,7 @@ const classificationA = [
   { name:"CLUB INDEPENDIENTE F.S.", pts:4, pj:4, g:1, e:1, p:2, gf:12, gc:15, form:["G","P","P","E"], san:0 },
   { name:"ROCKET-DENAPOLE FC.F", pts:3, pj:4, g:1, e:0, p:3, gf:8, gc:17, form:["P","P","G","P"], san:0 },
   { name:"CHARNALS F.C", pts:3, pj:3, g:1, e:0, p:2, gf:7, gc:12, form:["P","G","P"], san:0 },
-  { name:"EUROCOSLADA FS", pts:0, pj:5, g:0, e:0, p:5, gf:14, gc:27, form:["P","P","P","P","P"], san:0 }
+  { name:"EUROCOSLADA FS", pts:0, pj:5, g:0, e:0, p:5, gf:14, gc:27, form:["P","P","P","P","P"], san:0 },
 ];
 
 const classificationB = [
@@ -38,7 +38,7 @@ const classificationB = [
   { name:"TALLERES LIJAI PIM PAM F.S", pts:3, pj:4, g:1, e:0, p:3, gf:20, gc:25, form:["G","P","P","P"], san:0 },
   { name:"CENTOLLOS FURIOSOS", pts:0, pj:4, g:0, e:0, p:4, gf:10, gc:14, form:["P","P","P","P"], san:0 },
   { name:"LOS CREKIS", pts:0, pj:4, g:0, e:0, p:4, gf:5, gc:39, form:["P","P","P","P"], san:0 },
-  { name:"TOIS", pts:0, pj:0, g:0, e:0, p:0, gf:0, gc:0, form:[], san:0 }                                                                     
+  { name:"TOIS", pts:0, pj:0, g:0, e:0, p:0, gf:0, gc:0, form:[], san:0 },                                                                     
 ];
 
 function renderClassification(target, rows) {
