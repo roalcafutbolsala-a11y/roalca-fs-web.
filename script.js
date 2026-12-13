@@ -37,8 +37,8 @@ const classificationB = [
   { name:"C.D SORDOS DE COSLADA", pts:6, pj:5, g:2, e:0, p:3, gf:18, gc:21, form:["G","P","P","G","P"], san:0 },
   { name:"TALLERES LIJAI PIM PAM F.S", pts:3, pj:4, g:1, e:0, p:3, gf:20, gc:25, form:["G","P","P","P"], san:0 },
   { name:"CENTOLLOS FURIOSOS", pts:0, pj:4, g:0, e:0, p:4, gf:10, gc:14, form:["P","P","P","P"], san:0 },
-  { name:"LOS CREKIS", pts:0, pj:4, g:0, e:0, p:4, gf:5, gc:39, form:["P","P","P","P"], san:0 }
-  { name:"TOIS", pts:0, pj:0, g:0, e:0, p:0, gf:0, gc:0, form:[], san:0 },                                                                     
+  { name:"LOS CREKIS", pts:0, pj:4, g:0, e:0, p:4, gf:5, gc:39, form:["P","P","P","P"], san:0 },
+  { name:"TOIS", pts:0, pj:0, g:0, e:0, p:0, gf:0, gc:0, form:[], san:0 }                                                                     
 ];
 
 function renderClassification(target, rows) {
