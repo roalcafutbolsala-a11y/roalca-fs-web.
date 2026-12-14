@@ -1202,16 +1202,44 @@ rosterEl.addEventListener("change", event => {
     ];
 
     const roster = window.ROALCA_DATA?.teams?.[isB ? "B" : "A"]?.players || [];
-    const getPosition = p => roster.find(r => String(r.number) === String(p.number))?.position || "";
-    const ordered = [...starters].sort((a,b) => {
-      const rank = pos => ({Portero:0,Cierre:1,Ala:2,"Pívot":3,Pivot:3}[pos] ?? 4);
-      return rank(getPosition(a))-rank(getPosition(b));
-    });
-    // Si hay varios alas, conservar su orden original y completar slots.
-    const labels = ordered.slice(0,5);
+    const getPosition = p => {
+      const n = String(p.number);
+      const name = p.name.toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"");
+      // Correcciones solicitadas para la pizarra Roalca A:
+      if (!isB) {
+        if (n === "9" || name.includes("jimenez")) return "Cierre";
+        if (n === "8" || name.includes("pablo")) return "Ala";
+        if (n === "15" || name.includes("toni")) return "Ala";
+        if (n === "7" || name.includes("fran")) return "Pivot";
+      }
+      return roster.find(r => String(r.number) === n)?.position || "";
+    };
+    // Distribución real de la pizarra: portero izquierda, cierre centro-izquierda,
+    // alas arriba/abajo y pívot centro-derecha.
+    const roleSlots = {
+      portero: {x:0.17,y:0.60},
+      cierre:  {x:0.34,y:0.60},
+      alaTop:  {x:0.51,y:0.31},
+      alaBottom:{x:0.51,y:0.85},
+      pivot:   {x:0.70,y:0.60}
+    };
+    const placed = [];
+    const used = new Set();
+    const take = role => {
+      const p = starters.find(q => !used.has(q) && getPosition(q).toLowerCase().replace("í","i") === role);
+      if (p) { used.add(p); placed.push({p,slot:roleSlots[role]}); }
+    };
+    take("portero");
+    take("cierre");
+    const wings = starters.filter(q => !used.has(q) && getPosition(q).toLowerCase() === "ala");
+    if (wings[0]) { used.add(wings[0]); placed.push({p:wings[0],slot:roleSlots.alaTop}); }
+    if (wings[1]) { used.add(wings[1]); placed.push({p:wings[1],slot:roleSlots.alaBottom}); }
+    take("pivot");
+    // Completa de forma segura si hay posiciones no reconocidas.
+    const freeSlots = [roleSlots.alaTop,roleSlots.alaBottom,roleSlots.cierre,roleSlots.pivot,roleSlots.portero];
+    starters.filter(q=>!used.has(q)).forEach((p,i)=>placed.push({p,slot:freeSlots[i]}));
 
-    labels.forEach((p,i) => {
-      const slot = shirtSlots[i];
+    placed.forEach(({p,slot}) => {
       const px = bx + slot.x*bw;
       const py = by + slot.y*bh;
       const pillW = 180, pillH = 46.5;
