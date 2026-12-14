@@ -16,13 +16,13 @@ const $$ = s => [...document.querySelectorAll(s)];
 const classificationA = [
   { name:"WWW.ROALCAFUTBOLSALA.COM", pts:13, pj:5, g:4, e:1, p:0, gf:29, gc:14, form:["G","G","G","E","G"], san:0 },
   { name:"LA BORDALETA", pts:12, pj:5, g:4, e:0, p:1, gf:29, gc:16, form:["G","P","G","G","G"], san:0 },
-  { name:"GAGO,S PIZZA-IMPALA TATOO", pts:11, pj:5, g:3, e:2, p:0, gf:16, gc:10, form:["G","E","G","E","E"], san:0 },
+  { name:"GAGO,S PIZZA-IMPALA TATOO", pts:11, pj:5, g:3, e:2, p:0, gf:16, gc:10, form:["G","E","G","E","G"], san:0 },
   { name:"CLUB INDEPENDIENTE F.S.", pts:7, pj:5, g:2, e:1, p:2, gf:23, gc:17, form:["G","P","P","E","G"], san:0 },
   { name:"SERESANT F.S", pts:7, pj:5, g:2, e:1, p:2, gf:15, gc:10, form:["G","G","P","E","P"], san:0 },
   { name:"PERLITAS UNITED", pts:7, pj:5, g:2, e:1, p:2, gf:14, gc:21, form:["P","G","G","E","P"], san:0 },
-  { name:"CDE DEVILS R.M ESTUDIO DE ARQUITECTURA", pts:5, pj:5, g:1, e:2, p:2, gf:12, gc:14, form:["P","E","P","E","G"], san:0 },
   { name:"ROCKET-DENAPOLE FC.F", pts:6, pj:5, g:2, e:0, p:3, gf:14, gc:17, form:["P","P","G","G","P"], san:0 },
-  { name:"CHARNALS F.C", pts:3, pj:4, g:1, e:0, p:4, gf:9, gc:32, form:["P","G","P","P","P"], san:0 },
+  { name:"CDE DEVILS R.M ESTUDIO DE ARQUITECTURA", pts:5, pj:5, g:1, e:2, p:2, gf:12, gc:14, form:["P","E","P","E","G"], san:0 },
+  { name:"CHARNALS F.C", pts:3, pj:4, g:1, e:0, p:4, gf:9, gc:29, form:["P","G","P","P","P"], san:0 },
   { name:"EUROCOSLADA FS", pts:0, pj:5, g:0, e:0, p:5, gf:14, gc:27, form:["P","P","P","P","P"], san:0 },
 ];
 
