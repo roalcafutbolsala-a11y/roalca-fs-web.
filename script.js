@@ -1113,245 +1113,173 @@ rosterEl.addEventListener("change", event => {
   if (!button || button.dataset.proReady) return;
   button.dataset.proReady = "true";
 
-  button.addEventListener("click", () => {
+  button.addEventListener("click", async () => {
     const startersBox = document.getElementById("lineupStarters");
     const subsBox = document.getElementById("lineupSubs");
-
     if (!startersBox || !subsBox) return;
 
-    const getPlayers = box =>
-      [...box.children]
-        .filter(el => el.innerText.trim())
-        .map(el => el.innerText.trim().replace(/\s+/g, " "))
-        .filter(text => !/selecciona tus titulares|todavía no hay/i.test(text));
+    const teamBtn = document.querySelector("[data-lineup-team].active");
+    const teamName = teamBtn ? teamBtn.textContent.trim() : "ROALCA A";
+    const isB = /\bB\b/i.test(teamName);
+    const accent = isB ? "#20c967" : "#ff168b";
 
-    const starters = getPlayers(startersBox);
-    const subs = getPlayers(subsBox);
+    // Recupera los jugadores de la estructura DOM; no intenta parsear texto unido.
+    const readPlayers = box => [...box.children]
+      .filter(el => el.querySelector("strong") || el.querySelector(".lineupStarterNumber"))
+      .map(el => {
+        const number = el.querySelector(".lineupStarterNumber, span");
+        const name = el.querySelector("strong");
+        return {
+          number: (number?.textContent || "").replace("#","").trim(),
+          name: (name?.textContent || "").trim()
+        };
+      })
+      .filter(p => p.name);
 
-    if (starters.length < 5) {
+    const starters = readPlayers(startersBox);
+    const subs = readPlayers(subsBox);
+
+    if (starters.length !== 5) {
       alert("Selecciona los 5 titulares antes de generar la imagen.");
       return;
     }
 
-    const teamBtn = document.querySelector("[data-lineup-team].active");
-    const teamName = teamBtn ? teamBtn.textContent.trim() : "ROALCA FS";
-    const isB = /\bB\b/i.test(teamName);
-    const accent = isB ? "#20c967" : "#ff168b";
-
     const canvas = document.createElement("canvas");
     canvas.width = 1080;
     canvas.height = 1350;
-
     const ctx = canvas.getContext("2d");
 
-    // Fondo premium
-    const bg = ctx.createLinearGradient(0, 0, 1080, 1350);
-    bg.addColorStop(0, "#07070b");
-    bg.addColorStop(0.5, "#15151d");
-    bg.addColorStop(1, "#08080c");
+    // Fondo y color original de cada pizarra Roalca.
+    const boardPath = isB
+      ? "assets/pizarra-roalca-b.jpg"
+      : "assets/pizarra-roalca-a.jpg";
 
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, 1080, 1350);
+    const loadImage = src => new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = reject;
+      img.src = src;
+    });
 
-    // Brillo ambiental
-    const glow = ctx.createRadialGradient(540, 300, 10, 540, 300, 650);
-    glow.addColorStop(0, accent + "30");
-    glow.addColorStop(1, "transparent");
-    ctx.fillStyle = glow;
-    ctx.fillRect(0, 0, 1080, 850);
+    ctx.fillStyle = "#08080c";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    // Banda superior
-    ctx.fillStyle = accent;
-    ctx.fillRect(0, 0, 1080, 12);
-
-    // Escudo gráfico provisional
-    ctx.save();
-    ctx.translate(540, 92);
-
-    ctx.beginPath();
-    ctx.moveTo(-62, -48);
-    ctx.lineTo(62, -48);
-    ctx.lineTo(54, 28);
-    ctx.lineTo(0, 65);
-    ctx.lineTo(-54, 28);
-    ctx.closePath();
-    ctx.fillStyle = accent;
-    ctx.fill();
-
-    ctx.strokeStyle = "#ffffff";
-    ctx.lineWidth = 3;
-    ctx.stroke();
-
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "900 35px Arial";
-    ctx.textAlign = "center";
-    ctx.fillText("R", 0, 12);
-    ctx.restore();
-
-    // Cabecera
-    ctx.textAlign = "center";
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "900 66px Arial";
-    ctx.fillText("ROALCA FS", 540, 205);
-
-    ctx.fillStyle = accent;
-    ctx.font = "900 34px Arial";
-    ctx.fillText(teamName.toUpperCase(), 540, 258);
-
-    // Etiqueta titulares
-    ctx.fillStyle = accent;
-    ctx.beginPath();
-    ctx.roundRect(300, 285, 480, 58, 18);
-    ctx.fill();
-
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "900 27px Arial";
-    ctx.fillText("QUINTETO TITULAR", 540, 323);
-
-    // Campo
-    const x = 65, y = 365, w = 950, h = 555;
-
-    ctx.fillStyle = "#103d29";
-    ctx.fillRect(x, y, w, h);
-
-    for (let i = 0; i < 10; i++) {
-      if (i % 2 === 0) {
-        ctx.fillStyle = "rgba(255,255,255,0.04)";
-        ctx.fillRect(x + i * w / 10, y, w / 10, h);
-      }
+    let board;
+    try {
+      board = await loadImage(boardPath);
+    } catch (e) {
+      alert("No encuentro la pizarra de Roalca. Comprueba que la carpeta assets está junto a script.js.");
+      return;
     }
 
-    ctx.strokeStyle = "rgba(255,255,255,0.8)";
-    ctx.lineWidth = 4;
-    ctx.strokeRect(x + 18, y + 18, w - 36, h - 36);
+    // Pizarra apaisada original (madera, escudo y camisetas), adaptada sin deformar.
+    const bx = 24, by = 115, bw = 1032, bh = 688;
+    const scale = Math.max(bw / board.width, bh / board.height);
+    const sw = board.width * scale, sh = board.height * scale;
+    ctx.drawImage(board, bx + (bw-sw)/2, by + (bh-sh)/2, sw, sh);
 
-    ctx.beginPath();
-    ctx.moveTo(540, y + 18);
-    ctx.lineTo(540, y + h - 18);
-    ctx.stroke();
+    // Cabecera sobre banda discreta, respetando la pizarra como protagonista.
+    ctx.fillStyle = "#09090dcc";
+    ctx.fillRect(0, 0, 1080, 105);
+    ctx.fillStyle = accent;
+    ctx.fillRect(0, 0, 1080, 8);
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#fff";
+    ctx.font = "900 48px Arial";
+    ctx.fillText("ROALCA FS", 540, 61);
+    ctx.fillStyle = accent;
+    ctx.font = "bold 23px Arial";
+    ctx.fillText(`${teamName.toUpperCase()} · QUINTETO TITULAR`, 540, 91);
 
-    ctx.beginPath();
-    ctx.arc(540, y + h / 2, 85, 0, Math.PI * 2);
-    ctx.stroke();
-
-    ctx.strokeRect(330, y + 18, 420, 125);
-    ctx.strokeRect(330, y + h - 143, 420, 125);
-
-    // Posiciones
-    const positions = [
-      [350, 465],
-      [730, 465],
-      [350, 650],
-      [730, 650],
-      [540, 810]
+    // Coordenadas debajo de las cinco camisetas en la imagen original.
+    // Se coloca el portero en el extremo izquierdo y cuatro jugadores de campo.
+    const shirtSlots = [
+      {x:0.17, y:0.60}, // portero
+      {x:0.51, y:0.31}, // cierre
+      {x:0.34, y:0.60}, // ala
+      {x:0.70, y:0.60}, // ala
+      {x:0.51, y:0.85}  // pivot
     ];
 
-    // Extraer dorsal y nombre
-    function parsePlayer(text) {
-      const match = text.match(/#?\s*(\d{1,2})\s*[-|·:]?\s*(.*)/);
-
-      if (match && match[2].trim()) {
-        return {
-          number: match[1],
-          name: match[2].trim()
-        };
-      }
-
-      return {
-        number: "",
-        name: text
-      };
-    }
-
-    starters.slice(0, 5).forEach((player, i) => {
-      const [px, py] = positions[i];
-      const data = parsePlayer(player);
-
-      // Sombra
-      ctx.beginPath();
-      ctx.arc(px, py + 7, 63, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(0,0,0,0.45)";
-      ctx.fill();
-
-      // Círculo dorsal
-      ctx.beginPath();
-      ctx.arc(px, py, 59, 0, Math.PI * 2);
-      ctx.fillStyle = accent;
-      ctx.fill();
-
-      ctx.strokeStyle = "#ffffff";
-      ctx.lineWidth = 4;
-      ctx.stroke();
-
-      // Dorsal
-      ctx.fillStyle = "#ffffff";
-      ctx.textAlign = "center";
-      ctx.font = "900 43px Arial";
-      ctx.fillText(data.number || "•", px, py + 15);
-
-      // Nombre debajo
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 21px Arial";
-
-      const name = data.name.length > 20
-        ? data.name.substring(0, 19) + "…"
-        : data.name;
-
-      ctx.fillText(name, px, py + 91);
+    const roster = window.ROALCA_DATA?.teams?.[isB ? "B" : "A"]?.players || [];
+    const getPosition = p => roster.find(r => String(r.number) === String(p.number))?.position || "";
+    const ordered = [...starters].sort((a,b) => {
+      const rank = pos => ({Portero:0,Cierre:1,Ala:2,"Pívot":3,Pivot:3}[pos] ?? 4);
+      return rank(getPosition(a))-rank(getPosition(b));
     });
+    // Si hay varios alas, conservar su orden original y completar slots.
+    const labels = ordered.slice(0,5);
 
-    // Suplentes
-    ctx.fillStyle = accent;
-    ctx.font = "900 34px Arial";
-    ctx.textAlign = "center";
-    ctx.fillText("BANQUILLO", 540, 985);
+    labels.forEach((p,i) => {
+      const slot = shirtSlots[i];
+      const px = bx + slot.x*bw;
+      const py = by + slot.y*bh;
+      const pillW = 240, pillH = 62;
 
-    const bench = subs.length ? subs : ["Sin suplentes"];
-
-    bench.slice(0, 8).forEach((player, i) => {
-      const col = i % 2;
-      const row = Math.floor(i / 2);
-      const px = col === 0 ? 300 : 780;
-      const py = 1040 + row * 52;
-
-      ctx.fillStyle = "#1b1b24";
+      // Etiqueta contrastada debajo de la camiseta.
+      ctx.save();
+      ctx.shadowColor = "rgba(0,0,0,.7)";
+      ctx.shadowBlur = 12;
+      ctx.fillStyle = "#08080ee8";
       ctx.beginPath();
-      ctx.roundRect(px - 215, py - 32, 430, 42, 12);
+      ctx.roundRect(px-pillW/2, py-30, pillW, pillH, 13);
       ctx.fill();
+      ctx.restore();
 
       ctx.strokeStyle = accent;
-      ctx.lineWidth = 2;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(px-pillW/2, py-30, pillW, pillH, 13);
       ctx.stroke();
 
-      const data = parsePlayer(player);
-
+      ctx.textAlign = "center";
       ctx.fillStyle = accent;
-      ctx.font = "bold 21px Arial";
-      ctx.fillText(data.number ? "#" + data.number : "•", px - 175, py - 3);
-
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 21px Arial";
-
-      const name = data.name.length > 24
-        ? data.name.substring(0, 23) + "…"
-        : data.name;
-
-      ctx.fillText(name, px + 25, py - 3);
+      ctx.font = "900 25px Arial";
+      ctx.fillText(p.number ? `#${p.number}` : "ROALCA", px, py-5);
+      ctx.fillStyle = "#fff";
+      ctx.font = "bold 19px Arial";
+      const name = p.name.length > 19 ? p.name.slice(0,18)+"…" : p.name;
+      ctx.fillText(name, px, py+20);
     });
 
-    // Pie
+    // Bloque de suplentes bajo la pizarra.
+    const benchY = 850;
     ctx.fillStyle = accent;
-    ctx.fillRect(100, 1255, 880, 3);
-
-    ctx.fillStyle = "#aaaaaa";
-    ctx.font = "bold 22px Arial";
+    ctx.font = "900 30px Arial";
     ctx.textAlign = "center";
-    ctx.fillText("FÚTBOL SALA · ROALCA", 540, 1305);
+    ctx.fillText("SUPLENTES", 540, benchY);
 
-    // Descargar
-    const link = document.createElement("a");
-    link.download = `roalca-${isB ? "B" : "A"}-alineacion.png`;
-    link.href = canvas.toDataURL("image/png");
+    const bench = subs.length ? subs.slice(0,10) : [];
+    if (!bench.length) {
+      ctx.fillStyle = "#bdbdc6";
+      ctx.font = "20px Arial";
+      ctx.fillText("Convocatoria sin suplentes", 540, benchY+48);
+    } else {
+      bench.forEach((p,i) => {
+        const col = i%2, row=Math.floor(i/2);
+        const px=300+(col*480), py=benchY+55+(row*58);
+        ctx.fillStyle="#15151ddd";
+        ctx.beginPath();
+        ctx.roundRect(px-215,py-29,430,45,10);
+        ctx.fill();
+        ctx.strokeStyle=accent; ctx.lineWidth=2; ctx.stroke();
+        ctx.fillStyle=accent; ctx.font="bold 19px Arial";
+        ctx.fillText(p.number ? `#${p.number}` : "•",px-155,py);
+        ctx.fillStyle="#fff"; ctx.font="bold 19px Arial";
+        ctx.fillText(p.name.length>23?p.name.slice(0,22)+"…":p.name,px+35,py);
+      });
+    }
+
+    ctx.fillStyle=accent;
+    ctx.fillRect(95,1290,890,3);
+    ctx.fillStyle="#aaa";
+    ctx.font="bold 19px Arial";
+    ctx.textAlign="center";
+    ctx.fillText("FÚTBOL SALA · ROALCA",540,1325);
+
+    const link=document.createElement("a");
+    link.download=`roalca-${isB?"B":"A"}-alineacion.png`;
+    link.href=canvas.toDataURL("image/png");
     link.click();
   });
 })();
