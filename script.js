@@ -1214,7 +1214,7 @@ rosterEl.addEventListener("change", event => {
       const slot = shirtSlots[i];
       const px = bx + slot.x*bw;
       const py = by + slot.y*bh;
-      const pillW = 240, pillH = 62;
+      const pillW = 180, pillH = 46.5;
 
       // Etiqueta contrastada debajo de la camiseta.
       ctx.save();
@@ -1222,24 +1222,24 @@ rosterEl.addEventListener("change", event => {
       ctx.shadowBlur = 12;
       ctx.fillStyle = "#08080ee8";
       ctx.beginPath();
-      ctx.roundRect(px-pillW/2, py-30, pillW, pillH, 13);
+      ctx.roundRect(px-pillW/2, py-23, pillW, pillH, 10);
       ctx.fill();
       ctx.restore();
 
       ctx.strokeStyle = accent;
-      ctx.lineWidth = 3;
+      ctx.lineWidth = 2.25;
       ctx.beginPath();
-      ctx.roundRect(px-pillW/2, py-30, pillW, pillH, 13);
+      ctx.roundRect(px-pillW/2, py-23, pillW, pillH, 10);
       ctx.stroke();
 
       ctx.textAlign = "center";
       ctx.fillStyle = accent;
-      ctx.font = "900 25px Arial";
-      ctx.fillText(p.number ? `#${p.number}` : "ROALCA", px, py-5);
+      ctx.font = "900 19px Arial";
+      ctx.fillText(p.number ? `#${p.number}` : "ROALCA", px, py-4);
       ctx.fillStyle = "#fff";
-      ctx.font = "bold 19px Arial";
+      ctx.font = "bold 14px Arial";
       const name = p.name.length > 19 ? p.name.slice(0,18)+"…" : p.name;
-      ctx.fillText(name, px, py+20);
+      ctx.fillText(name, px, py+14);
     });
 
     // Bloque de suplentes bajo la pizarra.
