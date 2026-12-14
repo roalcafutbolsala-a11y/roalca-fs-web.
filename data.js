@@ -401,8 +401,8 @@ window.ROALCA_DATA = {
       {
         "home": "CHARNALS F.C",
         "away": "CLUB INDEPENDIENTE F.S.",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 2,
+        "awayScore": 11
       },
       {
         "home": "EUROCOSLADA FS",
