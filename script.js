@@ -1202,42 +1202,47 @@ rosterEl.addEventListener("change", event => {
     ];
 
     const roster = window.ROALCA_DATA?.teams?.[isB ? "B" : "A"]?.players || [];
+    const norm = value => String(value || "").toLowerCase()
+      .normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
     const getPosition = p => {
       const n = String(p.number);
-      const name = p.name.toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"");
-      // Correcciones solicitadas para la pizarra Roalca A:
+      const name = norm(p.name);
       if (!isB) {
-        if (n === "9" || name.includes("jimenez")) return "Cierre";
-        if (n === "8" || name.includes("pablo")) return "Ala";
-        if (n === "15" || name.includes("toni")) return "Ala";
-        if (n === "7" || name.includes("fran")) return "Pivot";
+        if (n === "9" || name.includes("jimenez")) return "cierre";
+        if (n === "8" || name.includes("pablo") || n === "15" || name.includes("toni")) return "ala";
+        if (n === "7" || name.includes("fran")) return "pivot";
       }
-      return roster.find(r => String(r.number) === n)?.position || "";
+      return norm(roster.find(r => String(r.number) === n)?.position || "");
     };
-    // Distribución real de la pizarra: portero izquierda, cierre centro-izquierda,
-    // alas arriba/abajo y pívot centro-derecha.
-    const roleSlots = {
-      portero: {x:0.17,y:0.60},
-      cierre:  {x:0.34,y:0.60},
-      alaTop:  {x:0.51,y:0.31},
-      alaBottom:{x:0.51,y:0.85},
-      pivot:   {x:0.70,y:0.60}
-    };
+
+    // Colocación fiel a la pizarra de referencia:
+    // portero a la izquierda; cierre a la izquierda-centro;
+    // ala arriba; pivot derecha-centro; ala abajo.
+    const slots = [
+      { role:"portero", x:0.17, y:0.60 },
+      { role:"cierre",  x:0.34, y:0.60 },
+      { role:"ala",     x:0.51, y:0.31 },
+      { role:"pivot",   x:0.70, y:0.60 },
+      { role:"ala",     x:0.51, y:0.85 }
+    ];
+    const remaining = [...starters];
     const placed = [];
-    const used = new Set();
-    const take = role => {
-      const p = starters.find(q => !used.has(q) && getPosition(q).toLowerCase().replace("í","i") === role);
-      if (p) { used.add(p); placed.push({p,slot:roleSlots[role]}); }
+    const matches = (p,role) => {
+      const pos=getPosition(p);
+      if (role==="portero") return pos.includes("portero") || pos==="keeper";
+      if (role==="pivot") return pos==="pivot" || pos==="pivote";
+      return pos===role;
     };
-    take("portero");
-    take("cierre");
-    const wings = starters.filter(q => !used.has(q) && getPosition(q).toLowerCase() === "ala");
-    if (wings[0]) { used.add(wings[0]); placed.push({p:wings[0],slot:roleSlots.alaTop}); }
-    if (wings[1]) { used.add(wings[1]); placed.push({p:wings[1],slot:roleSlots.alaBottom}); }
-    take("pivot");
-    // Completa de forma segura si hay posiciones no reconocidas.
-    const freeSlots = [roleSlots.alaTop,roleSlots.alaBottom,roleSlots.cierre,roleSlots.pivot,roleSlots.portero];
-    starters.filter(q=>!used.has(q)).forEach((p,i)=>placed.push({p,slot:freeSlots[i]}));
+    slots.forEach(slot => {
+      let idx=remaining.findIndex(p=>matches(p,slot.role));
+      // Si no hay jugador etiquetado con ese rol, asigna el siguiente titular.
+      // Garantiza 5 jugadores/5 cuadros y evita que desaparezca el nombre de un ala.
+      if(idx<0) idx=0;
+      if(remaining.length) {
+        const p=remaining.splice(idx,1)[0];
+        placed.push({p,slot});
+      }
+    });
 
     placed.forEach(({p,slot}) => {
       const px = bx + slot.x*bw;
