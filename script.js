@@ -499,24 +499,33 @@ function resultRounds() {
 }
 
 function latestCompletedResultRound(rounds) {
-  // Default: última jornada cuya fecha ya llegó y en la que se ha cargado
-  // al menos un marcador real. No se basa en el número de jornada,
-  // por lo que jornadas aplazadas no adelantan el histórico.
-  const now = new Date();
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const completed = rounds.filter(round => {
-    const dateText = round.A?.date || round.B?.date || '';
-    const parts = dateText.split('/');
-    if (parts.length !== 3) return false;
-    const date = new Date(Number(parts[2]), Number(parts[1]) - 1, Number(parts[0]));
-    if (Number.isNaN(date.getTime()) || date > today) return false;
-    const fixtures = [...(round.A?.matches || []), ...(round.B?.matches || [])];
-    return fixtures.some(match =>
-      Number.isFinite(Number(match.homeScore)) && match.homeScore !== null && match.homeScore !== '' &&
-      Number.isFinite(Number(match.awayScore)) && match.awayScore !== null && match.awayScore !== ''
-    );
+    return ["A", "B"].some(teamKey => {
+      const matches = round[teamKey]?.matches || [];
+
+      const match = matches.find(m =>
+        isRoalca(m.home) || isRoalca(m.away)
+      );
+
+      if (!match) return false;
+
+      return (
+        match.homeScore !== null &&
+        match.homeScore !== undefined &&
+        match.homeScore !== "" &&
+        match.awayScore !== null &&
+        match.awayScore !== undefined &&
+        match.awayScore !== "" &&
+        Number.isFinite(Number(match.homeScore)) &&
+        Number.isFinite(Number(match.awayScore))
+      );
+    });
   });
-  return completed.sort((a, b) => Number(b.round) - Number(a.round))[0]?.round || 1;
+
+  return completed.reduce(
+    (latest, round) => Math.max(latest, Number(round.round) || 0),
+    0
+  ) || 1;
 }
 
 function resultDate(roundA, roundB, match) {
