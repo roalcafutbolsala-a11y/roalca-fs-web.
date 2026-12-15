@@ -1208,9 +1208,13 @@ rosterEl.addEventListener("change", event => {
       const n = String(p.number);
       const name = norm(p.name);
       if (!isB) {
-        if (n === "9" || name.includes("jimenez")) return "cierre";
-        if (n === "8" || name.includes("pablo") || n === "15" || name.includes("toni")) return "ala";
-        if (n === "7" || name.includes("fran")) return "pivot";
+        // Roles confirmados por Roalca A para esta alineación:
+        // Chimpu portero, Perona cierre, D. Jiménez/Fran alas, Juanjo pivot.
+        if (n === "26" || name.includes("chimpu")) return "portero";
+        if (n === "5" || name.includes("perona")) return "cierre";
+        if (n === "9" || name.includes("jimenez")) return "ala";
+        if (n === "10" || name.includes("juanjo")) return "pivot";
+        if (n === "7" || name.includes("fran")) return "ala";
       }
       return norm(roster.find(r => String(r.number) === n)?.position || "");
     };
