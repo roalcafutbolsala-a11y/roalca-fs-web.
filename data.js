@@ -174,7 +174,7 @@ window.ROALCA_DATA = {
   name: "Julián",
   number: 13,
   position: "Portero",
-  photo: "images/jugadores-b/13-julian.png",
+  "photo": "assets/jugadores-b/13-julian.png",
   "stats": {"pj": 0, "gol": 0, "ast": 0, "ta": 0, "tr": 0}
 },
 {
