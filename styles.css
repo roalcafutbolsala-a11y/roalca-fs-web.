@@ -1084,6 +1084,257 @@ scroll-margin-top: 76px !important;
   color: #fff !important;
   border-color: #20a94e !important;
 }
+/* =========================================
+   ROALCA FS · PIZARRA DE ALINEACIÓN
+   ========================================= */
+
+.lineupPitch {
+  position: relative;
+  min-height: 570px;
+  height: 570px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 3px solid #e5b879;
+  border-radius: 14px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      #ffffff08 2px,
+      transparent 5px,
+      #00000012 9px
+    ),
+    linear-gradient(135deg, #a87542, #c18b53 45%, #936039);
+  box-shadow: inset 0 0 45px #39200d66;
+}
+
+/* Líneas de la pista */
+
+.lineupPitch::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 2px solid #fff9;
+  border-radius: 5px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.lineupPitchCenter {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 50%;
+  height: 2px;
+  background: #ffffffa8;
+  z-index: 0;
+}
+
+.lineupPitchCircle {
+  position: absolute;
+  width: 125px;
+  height: 125px;
+  border: 2px solid #ffffffa8;
+  border-radius: 50%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+}
+
+.lineupPitchGoal {
+  position: absolute;
+  left: 50%;
+  width: 100px;
+  height: 35px;
+  border: 2px solid #ffffffa8;
+  transform: translateX(-50%);
+  z-index: 0;
+}
+
+.lineupGoalTop {
+  top: 12px;
+}
+
+.lineupGoalBottom {
+  bottom: 12px;
+}
+
+.lineupPitchLabel {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #ffffff30;
+  font-size: 25px;
+  font-weight: 1000;
+  letter-spacing: 4px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Colocación de los cinco titulares */
+
+#alineacion #lineupStarters {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+#alineacion .lineupStarterCard {
+  position: absolute;
+  width: 112px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+/* Portero */
+
+#alineacion .starterPosition1 {
+  left: 50%;
+  bottom: 7%;
+}
+
+/* Cierre */
+
+#alineacion .starterPosition2 {
+  left: 50%;
+  top: 36%;
+}
+
+/* Alas */
+
+#alineacion .starterPosition3 {
+  left: 23%;
+  top: 15%;
+}
+
+#alineacion .starterPosition4 {
+  left: 77%;
+  top: 15%;
+}
+
+/* Pívot */
+
+#alineacion .starterPosition5 {
+  left: 50%;
+  top: 5%;
+}
+
+/* Camisetas */
+
+#alineacion .lineupShirt {
+  width: 67px;
+  height: 67px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  clip-path: polygon(
+    25% 0, 40% 8%, 60% 8%, 75% 0,
+    100% 20%, 86% 43%, 76% 36%,
+    76% 100%, 24% 100%, 24% 36%,
+    14% 43%, 0 20%
+  );
+  background: #ff168b;
+  color: #111;
+  filter: drop-shadow(0 4px 4px #0008);
+  font-size: 19px;
+  font-weight: 1000;
+  text-shadow: 0 1px 1px #fff8;
+}
+
+#alineacion #lineupStarters[data-team="B"] .lineupShirt {
+  background: linear-gradient(90deg, #fff 0 48%, #159447 48% 100%);
+  color: #111;
+}
+
+/* Nombre y dorsal */
+
+#alineacion .lineupStarterInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 90px;
+  padding: 4px 7px;
+  border-radius: 6px;
+  background: #101015e8;
+  color: white;
+  box-shadow: 0 2px 7px #0008;
+}
+
+#alineacion .lineupStarterInfo .lineupStarterNumber {
+  color: #ff58ae;
+  font-size: 11px;
+  font-weight: 1000;
+}
+
+#alineacion #lineupStarters[data-team="B"] .lineupStarterInfo .lineupStarterNumber {
+  color: #69df91;
+}
+
+#alineacion .lineupStarterInfo strong {
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.15;
+  font-weight: 900;
+  overflow-wrap: anywhere;
+}
+
+/* Mensaje cuando no hay titulares */
+
+#alineacion .lineupPitchEmpty {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 80%;
+  color: white;
+  text-align: center;
+  font-weight: 800;
+  text-shadow: 0 2px 5px #000;
+}
+
+/* Adaptación a móviles */
+
+@media (max-width: 600px) {
+  .lineupPitch {
+    min-height: 480px;
+    height: 480px;
+  }
+
+  #alineacion .lineupStarterCard {
+    width: 88px;
+  }
+
+  #alineacion .lineupShirt {
+    width: 55px;
+    height: 55px;
+    font-size: 16px;
+  }
+
+  #alineacion .lineupStarterInfo {
+    min-width: 76px;
+    padding: 3px 5px;
+  }
+
+  #alineacion .lineupStarterInfo strong {
+    font-size: 10px;
+  }
+
+  #alineacion .starterPosition3 {
+    left: 21%;
+  }
+
+  #alineacion .starterPosition4 {
+    left: 79%;
+  }
+}
+
 
 .lineupGenerateActions {
   display: flex;
