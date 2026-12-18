@@ -945,7 +945,7 @@ renderStats();
   if (!rosterEl || !startersEl || !subsEl || !D?.teams) return;
 
   let lineupTeam = "A";
-  const storageKey = "roalcaLineup2026";
+ const storageKey = "roalcaLineup2027";
 
   let saved = {};
   try {
