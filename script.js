@@ -1074,14 +1074,56 @@ function playerCard(p) {
 
     const starters = data.starters.map(getPlayer).filter(Boolean);
 
-    startersEl.innerHTML = starters.length
-      ? starters.map((p, i) => `
-          <div class="lineupStarterCard starterPosition${i + 1}">
-            <span class="lineupStarterNumber">${escapeHTML(p.number)}</span>
-            <strong>${escapeHTML(p.name)}</strong>
-          </div>
-        `).join("")
-      : '<p class="lineupPitchEmpty">Selecciona tus titulares debajo</p>';
+  startersEl.dataset.team = lineupTeam;
+
+const positions = [
+  { role: "portero", slot: "starterPosition1" },
+  { role: "cierre", slot: "starterPosition2" },
+  { role: "ala", slot: "starterPosition3" },
+  { role: "ala", slot: "starterPosition4" },
+  { role: "pivot", slot: "starterPosition5" }
+];
+
+const normalizePosition = value =>
+  String(value || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim();
+
+const remaining = [...starters];
+const placed = [];
+
+positions.forEach(pos => {
+  const index = remaining.findIndex(p => {
+    const role = normalizePosition(p.position);
+    return role === pos.role ||
+      (pos.role === "pivot" && role.includes("pivot"));
+  });
+
+  if (index !== -1) {
+    placed.push({ player: remaining.splice(index, 1)[0], slot: pos.slot });
+  }
+});
+
+remaining.forEach(p => {
+  const emptySlot = positions.find(pos =>
+    !placed.some(item => item.slot === pos.slot)
+  );
+  if (emptySlot) placed.push({ player: p, slot: emptySlot.slot });
+});
+
+startersEl.innerHTML = placed.map(({ player: p, slot }) => `
+  <div class="lineupStarterCard ${slot}">
+    <div class="lineupShirt">
+      <span>${escapeHTML(p.number)}</span>
+    </div>
+    <div class="lineupStarterInfo">
+      <span class="lineupStarterNumber">${escapeHTML(p.number)}</span>
+      <strong>${escapeHTML(p.name)}</strong>
+    </div>
+  </div>
+`).join("") || '<p class="lineupPitchEmpty">Selecciona tus titulares debajo</p>';
 
     const subs = data.subs.map(getPlayer).filter(Boolean);
 
