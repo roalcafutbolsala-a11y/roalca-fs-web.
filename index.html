@@ -3,7 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b0b10">
+<meta name="theme-color" content="#0b0b10"> 
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ROALCA FS">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="escudo-roalca.png">
 <meta name="description" content="Roalca Fútbol Sala · Equipos, plantillas, agenda, resultados, clasificación y estadísticas.">
 <title>ROALCA FS · Fútbol Sala</title>
 <link rel="stylesheet" href="styles.css">
@@ -132,5 +137,17 @@
 </main>
 <footer><span class="brand"><img class="crest" src="escudo-roalca.png" alt="Escudo oficial de Roalca Fútbol Sala"><span>ROALCA <b>FS</b></span></span><small>FÚTBOL SALA · SAN FERNANDO DE HENARES · © <span id="year"></span></small><a href="#inicio">VOLVER ARRIBA ↑</a></footer>
 <nav class="bottom-nav"><a href="#inicio"><span>⌂</span>Inicio</a><a href="#clasificacion"><span>🏆</span>Clasificación</a><a href="#plantilla"><span>⚽</span>Jugadores</a><a href="#mvp"><span>🏅</span>MVP</a><a href="#resultados"><span>📊</span>Resultados</a><a href="#estadisticas"><span>📈</span>Estadísticas</a></nav>
-<script src="data.js"></script><script src="script.js"></script>
-</body></html>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/service-worker.js")
+      .catch(error => console.error("Error PWA:", error));
+  });
+}
+</script>
+</body>
+</html>
+
