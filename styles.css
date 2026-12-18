@@ -1403,3 +1403,6 @@ scroll-margin-top: 76px !important;
     font-size: 15px;
   }
 }
+#alineacion .lineupShirtNumber {
+  display: none !important;
+}
