@@ -1113,17 +1113,42 @@ remaining.forEach(p => {
   if (emptySlot) placed.push({ player: p, slot: emptySlot.slot });
 });
 
-startersEl.innerHTML = placed.map(({ player: p, slot }) => `
-  <div class="lineupStarterCard ${slot}">
-    <div class="lineupShirt">
-      <span>${escapeHTML(p.number)}</span>
+
+startersEl.innerHTML = placed.map(({ player: p, slot }) => {
+  const isGoalkeeper =
+    normalizePosition(p.position).includes("portero") ||
+    slot === "starterPosition1";
+
+  const kitClass = lineupTeam === "A"
+    ? (isGoalkeeper ? "kit-a-gk" : "kit-a-player")
+    : (isGoalkeeper ? "kit-b-gk" : "kit-b-player");
+
+  const shirtSrc = lineupTeam === "A"
+    ? (isGoalkeeper
+        ? "assets/roalca-a-portero.png"
+        : "assets/roalca-a-campo.png")
+    : (isGoalkeeper
+        ? "assets/roalca-b-portero.png"
+        : "assets/roalca-b-campo.png");
+
+  return `
+    <div class="lineupStarterCard ${slot}">
+      <div class="lineupShirt ${kitClass}">
+        <img class="lineupShirtImage"
+             src="${shirtSrc}"
+             alt="Equipación Roalca ${lineupTeam}">
+        <span class="lineupShirtNumber">
+          ${escapeHTML(p.number)}
+        </span>
+      </div>
+      <div class="lineupStarterInfo">
+        <span class="lineupStarterNumber">${escapeHTML(p.number)}</span>
+        <strong>${escapeHTML(p.name)}</strong>
+      </div>
     </div>
-    <div class="lineupStarterInfo">
-      <span class="lineupStarterNumber">${escapeHTML(p.number)}</span>
-      <strong>${escapeHTML(p.name)}</strong>
-    </div>
-  </div>
-`).join("") || '<p class="lineupPitchEmpty">Selecciona tus titulares debajo</p>';
+  `;
+}).join("") || '<p class="lineupPitchEmpty">Selecciona tus titulares debajo</p>';
+
 
     const subs = data.subs.map(getPlayer).filter(Boolean);
 
