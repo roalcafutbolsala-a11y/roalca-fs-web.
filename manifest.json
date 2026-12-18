@@ -1,0 +1,22 @@
+
+{
+  "id": "/",
+  "name": "ROALCA FS · Fútbol Sala",
+  "short_name": "ROALCA FS",
+  "description": "La aplicación oficial de Roalca Fútbol Sala",
+  "lang": "es",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b0b10",
+  "theme_color": "#0b0b10",
+  "icons": [
+    {
+      "src": "/escudo-roalca.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
