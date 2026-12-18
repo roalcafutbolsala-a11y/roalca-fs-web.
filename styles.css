@@ -1406,3 +1406,68 @@ scroll-margin-top: 76px !important;
 #alineacion .lineupShirtNumber {
   display: none !important;
 }
+
+/* =====================================
+   ROALCA FS - PISTA AZUL Y CAMISETAS
+   ===================================== */
+
+/* PISTA AZUL */
+#alineacion .lineupPitch {
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      #ffffff08 2px,
+      transparent 5px,
+      #001b4a12 9px
+    ),
+    linear-gradient(
+      135deg,
+      #06336f 0%,
+      #0756a5 48%,
+      #03275b 100%
+    ) !important;
+
+  border: 3px solid #dcecff !important;
+  box-shadow:
+    inset 0 0 55px #00132f88,
+    0 5px 20px #0005;
+}
+
+/* LÍNEAS BLANCAS */
+#alineacion .lineupPitch::before {
+  border-color: #ffffff !important;
+}
+
+#alineacion .lineupPitchCenter,
+#alineacion .lineupPitchCircle,
+#alineacion .lineupPitchGoal {
+  background-color: transparent;
+  border-color: #ffffff !important;
+}
+
+#alineacion .lineupPitchCenter {
+  background: #ffffff !important;
+}
+
+/* TARJETA BLANCA DETRÁS DE CADA CAMISETA */
+#alineacion .lineupShirt {
+  background: #ffffff !important;
+  border-radius: 7px;
+  padding: 3px;
+  box-shadow: 0 3px 9px #0005;
+  overflow: hidden;
+}
+
+/* IMAGEN ORIGINAL SIN DEFORMAR */
+#alineacion .lineupShirtImage {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #ffffff;
+}
+
+/* SIN DORSAL IMPRESO SOBRE EL PECHO */
+#alineacion .lineupShirtNumber {
+  display: none !important;
+}
