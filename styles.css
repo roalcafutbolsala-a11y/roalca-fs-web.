@@ -1471,3 +1471,22 @@ scroll-margin-top: 76px !important;
 #alineacion .lineupShirtNumber {
   display: none !important;
 }
+
+/* CAMISETAS SIN TARJETA NI FONDO BLANCO */
+
+#alineacion .lineupShirt {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+
+#alineacion .lineupShirtImage {
+  background: transparent !important;
+  object-fit: contain;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
