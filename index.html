@@ -218,6 +218,66 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
+ <script>
+(() => {
+  const banner = document.getElementById("roalcaInstallBanner");
+  const installBtn = document.getElementById("roalcaInstallButton");
+  const closeBtn = document.getElementById("roalcaInstallClose");
+
+  if (!banner || !installBtn || !closeBtn) return;
+
+  if (localStorage.getItem("roalcaInstallDismissed")) return;
+
+  let deferredPrompt = null;
+
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const isStandalone =
+    window.matchMedia("(display-mode: standalone)").matches ||
+    navigator.standalone === true;
+
+  if (isStandalone) return;
+
+  function showBanner() {
+    banner.style.display = "flex";
+  }
+
+  window.addEventListener("beforeinstallprompt", event => {
+    event.preventDefault();
+    deferredPrompt = event;
+    installBtn.textContent = "INSTALAR";
+    showBanner();
+  });
+
+  window.addEventListener("appinstalled", () => {
+    banner.style.display = "none";
+    deferredPrompt = null;
+  });
+
+  if (isIOS) {
+    installBtn.textContent = "CÓMO INSTALAR";
+    showBanner();
+  }
+
+  installBtn.addEventListener("click", async () => {
+    if (isIOS) {
+      alert("Para instalar Roalca FS:\n\n1. Pulsa Compartir en Safari.\n2. Selecciona «Añadir a pantalla de inicio».\n3. Pulsa «Añadir».");
+      return;
+    }
+
+    if (!deferredPrompt) return;
+
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    banner.style.display = "none";
+  });
+
+  closeBtn.addEventListener("click", () => {
+    banner.style.display = "none";
+    localStorage.setItem("roalcaInstallDismissed", "1");
+  });
+})();
+</script>
 </body>
 </html>
 
