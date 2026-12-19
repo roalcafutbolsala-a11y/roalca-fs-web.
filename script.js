@@ -1397,3 +1397,31 @@ rosterEl.addEventListener("change", event => {
   });
 })();
 
+/* ROALCA FS · ESCUDO ARRIBA Y NOMBRE DEBAJO */
+
+.homeMatchTeam,
+.homeMatchTeam.away {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+  text-align: center !important;
+  gap: 7px !important;
+  min-width: 0 !important;
+}
+
+.homeMatchTeam strong {
+  display: block !important;
+  width: 100% !important;
+  white-space: nowrap !important;
+  font-size: 10px !important;
+  line-height: 1.2 !important;
+  text-align: center !important;
+  overflow: visible !important;
+}
+
+.homeMatchCrest {
+  flex: 0 0 44px !important;
+  width: 44px !important;
+  height: 44px !important;
+}
