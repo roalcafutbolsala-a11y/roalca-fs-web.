@@ -360,8 +360,8 @@ window.ROALCA_DATA = {
       {
         "home": "GAGO,S PIZZA-IMPALA TATOO",
         "away": "PERLITAS UNITED",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 5,
+        "awayScore": 2
       },
       {
         "home": "CLUB INDEPENDIENTE F.S.",
@@ -372,8 +372,8 @@ window.ROALCA_DATA = {
       {
         "home": "CDE DEVILS R.M ESTUDIO DE ARQUITECTURA",
         "away": "CHARNALS F.C",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 8,
+        "awayScore": 1
       },
       {
         "home": "ROCKET-DENAPOLE FC.F",
