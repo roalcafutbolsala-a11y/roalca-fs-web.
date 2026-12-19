@@ -1578,3 +1578,27 @@ scroll-margin-top: 76px !important;
   border: 0;
   font-size: 20px;
 }
+/* =========================================
+   ROALCA FS · NOMBRES COMPLETOS EN PORTADA
+   ========================================= */
+
+@media (max-width: 650px) {
+  .homeMatchTeam {
+    gap: 5px !important;
+  }
+
+  .homeMatchCrest {
+    width: 34px !important;
+    height: 34px !important;
+    flex: 0 0 34px !important;
+  }
+
+  .homeMatchTeam strong {
+    font-size: 9px !important;
+    line-height: 1.15 !important;
+  }
+
+  .homeMatchTeams {
+    gap: 5px !important;
+  }
+}
