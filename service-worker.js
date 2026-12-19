@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "roalca-fs-v1";
+const CACHE_NAME = "roalca-fs-v2";
 
 const APP_FILES = [
   "/",
@@ -12,6 +12,7 @@ const APP_FILES = [
   "/escudo-roalca.png"
 ];
 
+// Instalar la nueva versión
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
@@ -20,53 +21,63 @@ self.addEventListener("install", event => {
   );
 });
 
+// Activar y eliminar cachés antiguas
 self.addEventListener("activate", event => {
   event.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(
-        keys
-          .filter(key => key !== CACHE_NAME)
-          .map(key => caches.delete(key))
+    caches.keys()
+      .then(keys =>
+        Promise.all(
+          keys
+            .filter(key =>
+              key.startsWith("roalca-fs-") &&
+              key !== CACHE_NAME
+            )
+            .map(key => caches.delete(key))
+        )
       )
-    ).then(() => self.clients.claim())
+      .then(() => self.clients.claim())
   );
 });
 
+// Buscar siempre primero la versión de internet
 self.addEventListener("fetch", event => {
-  if (event.request.method !== "GET") return;
+  const request = event.request;
 
-  const url = new URL(event.request.url);
+  if (request.method !== "GET") return;
+
+  const url = new URL(request.url);
 
   if (url.origin !== self.location.origin) return;
 
-  if (event.request.mode === "navigate") {
-    event.respondWith(
-      fetch(event.request)
-        .then(response => {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache =>
-            cache.put("/index.html", copy)
-          );
-          return response;
-        })
-        .catch(() => caches.match("/index.html"))
-    );
-    return;
-  }
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME);
 
-  event.respondWith(
-    caches.match(event.request).then(cached => {
+    try {
+      const response = await fetch(request, {
+        cache: "no-cache"
+      });
+
+      if (response.ok && response.type === "basic") {
+        await cache.put(request, response.clone());
+      }
+
+      return response;
+
+    } catch (error) {
+      const cached = await cache.match(request);
+
       if (cached) return cached;
 
-      return fetch(event.request).then(response => {
-        if (response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache =>
-            cache.put(event.request, copy)
-          );
-        }
-        return response;
+      if (request.mode === "navigate") {
+        return await cache.match("/index.html") ||
+          new Response("Sin conexión", {
+            status: 503
+          });
+      }
+
+      return new Response("Sin conexión", {
+        status: 503
       });
-    })
-  );
+    }
+  })());
 });
