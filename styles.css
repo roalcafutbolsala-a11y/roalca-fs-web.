@@ -1602,3 +1602,30 @@ scroll-margin-top: 76px !important;
     gap: 5px !important;
   }
 }
+/* ROALCA FS · NOMBRES COMPLETOS EN PRÓXIMOS PARTIDOS */
+
+@media (max-width: 650px) {
+  .homeMatchTeams {
+    grid-template-columns: minmax(0, 1fr) 82px minmax(0, 1fr) !important;
+    gap: 5px !important;
+  }
+
+  .homeMatchTeam {
+    min-width: 0 !important;
+    gap: 4px !important;
+  }
+
+  .homeMatchTeam:not(.away) strong {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    white-space: nowrap !important;
+    font-size: 9px !important;
+    letter-spacing: -0.3px !important;
+  }
+
+  .homeMatchScore {
+    min-width: 82px !important;
+    padding: 6px 2px !important;
+    font-size: 25px !important;
+  }
+}
