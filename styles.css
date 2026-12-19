@@ -1629,3 +1629,27 @@ scroll-margin-top: 76px !important;
     font-size: 25px !important;
   }
 }
+/* ROALCA FS - ESCUDOS Y NOMBRES EN VERTICAL */
+.homeMatchTeams .homeMatchTeam {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  gap: 7px !important;
+}
+
+.homeMatchTeams .homeMatchTeam .homeMatchCrest {
+  display: grid !important;
+  width: 58px !important;
+  height: 58px !important;
+  flex-shrink: 0 !important;
+}
+
+.homeMatchTeams .homeMatchTeam strong {
+  display: block !important;
+  width: 100% !important;
+  text-align: center !important;
+  font-size: 11px !important;
+  line-height: 1.2 !important;
+}
