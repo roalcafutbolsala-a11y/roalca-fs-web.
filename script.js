@@ -14,16 +14,16 @@ const $$ = s => [...document.querySelectorAll(s)];
 ================================= */
 
 const classificationA = [
-  { name:"WWW.ROALCAFUTBOLSALA.COM", pts:13, pj:5, g:4, e:1, p:0, gf:29, gc:14, form:["G","G","G","E","G"], san:0 },
+  { name:"WWW.ROALCAFUTBOLSALA.COM", pts:16, pj:6, g:5, e:1, p:0, gf:36, gc:19, form:["G","G","G","E","G","G"], san:0 },
   { name:"GAGO,S PIZZA-IMPALA TATOO", pts:14, pj:6, g:4, e:2, p:0, gf:21, gc:12, form:["G","E","G","E","G","G"], san:0 },
-  { name:"LA BORDALETA", pts:12, pj:5, g:4, e:0, p:1, gf:29, gc:16, form:["G","P","G","G","G"], san:0 },
+  { name:"LA BORDALETA", pts:12, pj:6, g:4, e:0, p:2, gf:34, gc:23, form:["G","P","G","G","G","P"], san:0 },
+  { name:"SERESANT F.S", pts:10, pj:6, g:3, e:1, p:2, gf:19, gc:13, form:["G","G","P","E","P","G"], san:0 },   
   { name:"CDE DEVILS R.M ESTUDIO DE ARQUITECTURA", pts:8, pj:6, g:2, e:2, p:2, gf:20, gc:15, form:["P","E","P","E","G","G"], san:0 },  
-  { name:"CLUB INDEPENDIENTE F.S.", pts:7, pj:5, g:2, e:1, p:2, gf:23, gc:17, form:["G","P","P","E","G"], san:0 },
-  { name:"SERESANT F.S", pts:7, pj:5, g:2, e:1, p:2, gf:15, gc:10, form:["G","G","P","E","P"], san:0 },
+  { name:"CLUB INDEPENDIENTE F.S.", pts:7, pj:6, g:2, e:1, p:3, gf:26, gc:21, form:["G","P","P","E","G","P"], san:0 },
   { name:"PERLITAS UNITED", pts:7, pj:6, g:2, e:1, p:3, gf:16, gc:26, form:["P","G","G","E","P","P"], san:0 },
-  { name:"ROCKET-DENAPOLE FC.F", pts:6, pj:5, g:2, e:0, p:3, gf:14, gc:17, form:["P","P","G","G","P"], san:0 },
+  { name:"ROCKET-DENAPOLE FC.F", pts:6, pj:6, g:2, e:0, p:4, gf:15, gc:22, form:["P","P","G","G","P","P"], san:0 },
   { name:"CHARNALS F.C", pts:3, pj:6, g:1, e:0, p:5, gf:10, gc:37, form:["P","G","P","P","P","P"], san:0 },
-  { name:"EUROCOSLADA FS", pts:0, pj:5, g:0, e:0, p:5, gf:14, gc:27, form:["P","P","P","P","P"], san:0 },
+  { name:"EUROCOSLADA FS", pts:3, pj:6, g:1, e:0, p:5, gf:19, gc:28, form:["P","P","P","P","P","G"], san:0 },
 ];
 
 const classificationB = [
