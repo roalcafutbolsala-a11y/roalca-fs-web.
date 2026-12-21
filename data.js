@@ -16,42 +16,42 @@ window.ROALCA_DATA = {
   "number": 5,
   "position": "Cierre",
   "photo": "assets/jugadores/05-perona.webp",
-  "stats": {"pj": 5, "gol": 4, "ast": 2, "ta": 0, "tr": 0}
+  "stats": {"pj": 6, "gol": 4, "ast": 5, "ta": 0, "tr": 0}
 },
 {
   "name": "Fernan",
   "number": 6,
   "position": "Ala",
   "photo": "assets/jugadores/06-fernan.webp",
-  "stats": {"pj": 1, "gol": 0, "ast": 0, "ta": 0, "tr": 0}
+  "stats": {"pj": 2, "gol": 0, "ast": 1, "ta": 0, "tr": 0}
 },
 {
   "name": "Fran",
   "number": 7,
   "position": "Ala",
   "photo": "assets/jugadores/07-fran.webp",
-  "stats": {"pj": 5, "gol": 8, "ast": 1, "ta": 0, "tr": 0}
+  "stats": {"pj": 6, "gol": 11, "ast": 3, "ta": 0, "tr": 0}
 },
 {
   "name": "Pablo",
   "number": 8,
   "position": "Pívot",
   "photo": "assets/jugadores/08-pablo.webp",
-  "stats": {"pj": 5, "gol": 1, "ast": 2, "ta": 1, "tr": 0}
+  "stats": {"pj": 6, "gol": 1, "ast": 2, "ta": 1, "tr": 0}
 },
 {
   "name": "D. Jiménez",
   "number": 9,
   "position": "Ala",
   "photo": "assets/jugadores/09-d-jimenez.webp",
-  "stats": {"pj": 4, "gol": 4, "ast": 3, "ta": 2, "tr": 0}
+  "stats": {"pj": 5, "gol": 7, "ast": 3, "ta": 3, "tr": 0}
 },
 {
   "name": "Juanjo",
   "number": 10,
   "position": "Pívot",
   "photo": "assets/jugadores/10-juanjo.webp",
-  "stats": {"pj": 5, "gol": 5, "ast": 2, "ta": 1, "tr": 0}
+  "stats": {"pj": 6, "gol": 5, "ast": 2, "ta": 1, "tr": 0}
 },
 {
   "name": "Thito",
@@ -72,14 +72,14 @@ window.ROALCA_DATA = {
   "number": 13,
   "position": "Portero",
   "photo": "assets/jugadores/13-novillo.webp",
-  "stats": {"pj": 4, "gol": 5, "ast": 0, "ta": 0, "tr": 0}
+  "stats": {"pj": 5, "gol": 8, "ast": 0, "ta": 0, "tr": 0}
 },
 {
   "name": "Dani",
   "number": 14,
   "position": "Ala",
   "photo": "assets/jugadores/14-dani.webp",
-  "stats": {"pj": 4, "gol": 1, "ast": 3, "ta": 0, "tr": 0}
+  "stats": {"pj": 5, "gol": 2, "ast": 3, "ta": 1, "tr": 0}
 },
 {
   "name": "Toni",
@@ -100,7 +100,7 @@ window.ROALCA_DATA = {
   "number": 26,
   "position": "Portero",
   "photo": "assets/jugadores/26-chimpu.webp",
-  "stats": {"pj": 4, "gol": 9, "ast": 1, "ta": 1, "tr": 0}
+  "stats": {"pj": 5, "gol": 11, "ast": 1, "ta": 1, "tr": 0}
 },
        ],
       },
@@ -112,14 +112,14 @@ window.ROALCA_DATA = {
   "number": 2,
   "position": "Portero",
   "photo": "assets/jugadores-b/02-alex.png",
-"stats": {"pj": 5, "gol": 11, "ast": 0, "ta": 0, "tr": 0}
+"stats": {"pj": 6, "gol": 11, "ast": 0, "ta": 0, "tr": 0}
 },
 {
   "name": "Polo",
   "number": 4,
   "position": "Cierre",
   "photo": "assets/jugadores-b/04-polo.png",
-  "stats": {"pj": 5, "gol": 1, "ast": 0, "ta": 1, "tr": 0}
+  "stats": {"pj": 6, "gol": 2, "ast": 1, "ta": 1, "tr": 0}
 },
 {
   "name": "Darío",
@@ -133,14 +133,14 @@ window.ROALCA_DATA = {
   "number": 6,
   "position": "Ala",
   "photo": "assets/jugadores-b/06-baena.png",
-  "stats": {"pj": 4, "gol": 2, "ast": 0, "ta": 0, "tr": 0}
+  "stats": {"pj": 5, "gol": 2, "ast": 3, "ta": 0, "tr": 0}
 },
 {
   "name": "Pantoja",
   "number": 7,
   "position": "Cierre",
   "photo": "assets/jugadores-b/07-pantoja.png",
-  "stats": {"pj": 4, "gol": 0, "ast": 0, "ta": 1, "tr": 0}
+  "stats": {"pj": 5, "gol": 3, "ast": 1, "ta": 1, "tr": 0}
 },
 {
   "name": "Aitor",
@@ -154,56 +154,56 @@ window.ROALCA_DATA = {
   "number": 9,
   "position": "Pívot",
   "photo": "assets/jugadores-b/09-aaron.png",
-  "stats": {"pj": 5, "gol": 1, "ast": 2, "ta": 1, "tr": 0}
+  "stats": {"pj": 6, "gol": 2, "ast": 2, "ta": 1, "tr": 0}
 },
 {
   "name": "Berlanga",
   "number": 10,
   "position": "Cierre",
   "photo": "assets/jugadores-b/10-berlanga.png",
-  "stats": {"pj": 5, "gol": 6, "ast": 7, "ta": 1, "tr": 0}
+  "stats": {"pj": 6, "gol": 8, "ast": 8, "ta": 1, "tr": 0}
 },
 {
   "name": "Enzo",
   "number": 11,
   "position": "Pívot",
   "photo": "assets/jugadores-b/11-enzo.png",
-  "stats": {"pj": 4, "gol": 3, "ast": 0, "ta": 2, "tr": 1}
+  "stats": {"pj": 5, "gol": 5, "ast": 2, "ta": 2, "tr": 1}
 },
 {
   name: "Julián",
   number: 13,
   position: "Portero",
   "photo": "assets/jugadores-b/13-julian.png",
-  "stats": {"pj": 0, "gol": 0, "ast": 0, "ta": 0, "tr": 0}
+  "stats": {"pj": 1, "gol": 2, "ast": 0, "ta": 0, "tr": 0}
 },
 {
   "name": "D. Pérez",
   "number": 14,
   "position": "Ala",
   "photo": "assets/jugadores-b/14-perez.png",
-  "stats": {"pj": 4, "gol": 0, "ast": 0, "ta": 0, "tr": 0}
+  "stats": {"pj": 5, "gol": 3, "ast": 0, "ta": 0, "tr": 0}
 },
 {
   "name": "Unai",
   "number": 19,
   "position": "Ala",
   "photo": "assets/jugadores-b/19-unai.png",
-  "stats": {"pj": 5, "gol": 0, "ast": 1, "ta": 0, "tr": 0}
+  "stats": {"pj": 6, "gol": 2, "ast": 4, "ta": 0, "tr": 0}
 },
 {
   "name": "Adri",
   "number": 21,
   "position": "Ala",
   "photo": "assets/jugadores-b/21-adri.png",
-  "stats": {"pj": 5, "gol": 1, "ast": 0, "ta": 1, "tr": 0}
+  "stats": {"pj": 6, "gol": 2, "ast": 0, "ta": 1, "tr": 0}
 },
 {
   "name": "Albert",
   "number": 49,
   "position": "Ala",
   "photo": "assets/jugadores-b/49-albert.png",
-  "stats": {"pj": 4, "gol": 2, "ast": 0, "ta": 2, "tr": 0}
+  "stats": {"pj": 5, "gol": 3, "ast": 2, "ta": 2, "tr": 0}
 },
       ]
     }
@@ -366,8 +366,8 @@ window.ROALCA_DATA = {
       {
         "home": "CLUB INDEPENDIENTE F.S.",
         "away": "SERESANT F.S",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 3,
+        "awayScore": 4
       },
       {
         "home": "CDE DEVILS R.M ESTUDIO DE ARQUITECTURA",
@@ -378,14 +378,14 @@ window.ROALCA_DATA = {
       {
         "home": "ROCKET-DENAPOLE FC.F",
         "away": "EUROCOSLADA FS",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 1,
+        "awayScore": 5
       },
       {
         "home": "WWW.ROALCAFUTBOLSALA.COM",
         "away": "LA BORDALETA",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 7,
+        "awayScore": 5
       }
     ]
   },
@@ -862,7 +862,7 @@ window.ROALCA_DATA = {
     {
       "name": "Fran",
       "number": 7,
-      "goals": 8
+      "goals": 11
     },
     {
       "name": "Juanjo",
@@ -877,7 +877,7 @@ window.ROALCA_DATA = {
     {
       "name": "D. Jiménez",
       "number": 9,
-      "goals": 4
+      "goals": 7
     },
     {
       "name": "Albert",
@@ -902,7 +902,7 @@ window.ROALCA_DATA = {
     {
       "name": "Dani",
       "number": 14,
-      "goals": 1
+      "goals": 2
     },
     {
       "name": "Moi",
@@ -1110,14 +1110,14 @@ window.ROALCA_DATA = {
       {
         "home": "DESDE CERO F.C",
         "away": "ROUSILLON",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 2,
+        "awayScore": 1
       },
       {
         "home": "CENTOLLOS FURIOSOS",
         "away": "TALLERES LIJAI PIM PAM F.S",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 14,
+        "awayScore": 1
       },
       {
         "home": "C.D SORDOS DE COSLADA",
@@ -1128,20 +1128,20 @@ window.ROALCA_DATA = {
       {
         "home": "TEAM PPLU",
         "away": "CASTILLA 2.0 LAST DANCE",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 4,
+        "awayScore": 2
       },
       {
         "home": "SPARTA CALATRAVA FOOTBALL CLUB",
         "away": "CUBATASARAY F.C",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 8,
+        "awayScore": 4
       },
       {
         "home": "WWW.ROALCAFUTBOLSALA.COM \"B\"",
         "away": "LOS CREKIS",
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 16,
+        "awayScore": 2
       }
     ]
   },
