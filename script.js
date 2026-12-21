@@ -27,17 +27,17 @@ const classificationA = [
 ];
 
 const classificationB = [
-  { name:'WWW.ROALCAFUTBOLSALA.COM "B"', pts:13, pj:5, g:4, e:1, p:0, gf:18, gc:11, form:["G","G","G","G","E"], san:0 },
-  { name:"SPARTA CALATRAVA FOOTBALL CLUB", pts:12, pj:4, g:4, e:0, p:0, gf:36, gc:4, form:["G","G","G","G"], san:0 },
-  { name:"DESDE CERO F.C", pts:12, pj:5, g:4, e:0, p:1, gf:22, gc:9, form:["G","G","G","P","G"], san:0 },
-  { name:"CUBATASARAY F.C", pts:9, pj:4, g:3, e:0, p:1, gf:19, gc:8, form:["G","P","G","G"], san:0 },
-  { name:"ROUSILLON", pts:7, pj:5, g:2, e:1, p:2, gf:17, gc:23, form:["P","P","G","G","E"], san:0 },
-  { name:"CASTILLA 2.0 LAST DANCE", pts:6, pj:5, g:2, e:0, p:3, gf:9, gc:16, form:["P","P","G","P","G"], san:0 },    
-  { name:"TEAM PPLU", pts:6, pj:4, g:2, e:0, p:2, gf:21, gc:14, form:["P","G","G","P"], san:0 },                                                                    
-  { name:"C.D SORDOS DE COSLADA", pts:6, pj:5, g:2, e:0, p:3, gf:18, gc:21, form:["G","P","P","G","P"], san:0 },
-  { name:"TALLERES LIJAI PIM PAM F.S", pts:3, pj:5, g:1, e:0, p:4, gf:20, gc:36, form:["G","P","P","P"], san:0 },
-  { name:"CENTOLLOS FURIOSOS", pts:0, pj:4, g:0, e:0, p:4, gf:10, gc:14, form:["P","P","P","P"], san:0 },
-  { name:"LOS CREKIS", pts:0, pj:4, g:0, e:0, p:4, gf:5, gc:39, form:["P","P","P","P"], san:0 },
+  { name:'WWW.ROALCAFUTBOLSALA.COM "B"', pts:16, pj:6, g:5, e:1, p:0, gf:34, gc:13, form:["G","G","G","G","E","G"], san:0 },
+  { name:"SPARTA CALATRAVA FOOTBALL CLUB", pts:15, pj:5, g:5, e:0, p:0, gf:44, gc:8, form:["G","G","G","G","G"], san:0 },
+  { name:"DESDE CERO F.C", pts:15, pj:6, g:5, e:0, p:1, gf:24, gc:10, form:["G","G","G","P","G","G"], san:0 },
+  { name:"CUBATASARAY F.C", pts:9, pj:5, g:3, e:0, p:2, gf:23, gc:16, form:["G","P","G","G","P"], san:0 },
+  { name:"TEAM PPLU", pts:9, pj:5, g:3, e:0, p:2, gf:25, gc:16, form:["P","G","G","P","G"], san:0 },    
+  { name:"ROUSILLON", pts:7, pj:6, g:2, e:1, p:3, gf:18, gc:25, form:["P","P","G","G","E","P"], san:0 },
+  { name:"CASTILLA 2.0 LAST DANCE", pts:6, pj:6, g:2, e:0, p:4, gf:11, gc:20, form:["P","P","G","P","G","G"], san:0 },
+  { name:"C.D SORDOS DE COSLADA", pts:6, pj:5, g:2, e:0, p:3, gf:18, gc:21, form:["G","P","P","G","P"], san:0 },  
+  { name:"CENTOLLOS FURIOSOS", pts:3, pj:5, g:1, e:0, p:4, gf:24, gc:15, form:["P","P","P","P","G"], san:0 },   
+  { name:"TALLERES LIJAI PIM PAM F.S", pts:3, pj:6, g:1, e:0, p:5, gf:21, gc:50, form:["G","P","P","P","P"], san:0 },
+  { name:"LOS CREKIS", pts:0, pj:5, g:0, e:0, p:5, gf:7, gc:55, form:["P","P","P","P","P"], san:0 },
   { name:"TOIS", pts:0, pj:0, g:0, e:0, p:0, gf:0, gc:0, form:[], san:0 },                                                                     
 ];
 
