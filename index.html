@@ -81,7 +81,7 @@
  </a>
  <button class="menuBtn" id="menuBtn" aria-label="Abrir menú">☰</button>
  <nav id="nav">
-  <a href="#inicio">Inicio</a><a href="#clasificacion">Clasificación</a><a href="#plantilla">Plantilla</a><a href="#alineacion">Alineación</a><a href="#mvp">MVP</a><a href="#agenda">Agenda</a><a href="#resultados">Resultados</a><a href="#estadisticas">Estadísticas</a>
+  <a href="#inicio">Inicio</a><a href="#clasificacion">Clasificación</a><a href="#plantilla">Plantilla</a><a href="#alineacion">Alineación</a><a href="#mvp">MVP</a><a href="#agenda">Agenda</a><a href="#resultados">Resultados</a><a href="#estadisticas">Estadísticas</a><a href="#patrocinadores">Patrocinadores</a>
  </nav>
  <button class="themeBtn" id="themeBtn" aria-label="Cambiar tema">☼</button>
 </header>
@@ -100,6 +100,22 @@
  <div class="homeNextSection">
   <div class="homeNextHeading"><div><p class="eyebrow">LA PRÓXIMA CITA</p><h2>PRÓXIMOS <em>PARTIDOS.</em></h2></div><span class="pill">ROALCA A · ROALCA B</span></div>
   <div id="homeNextMatches" class="homeNextMatches"></div>
+ </div>
+ <div class="homeSponsors" aria-label="Patrocinadores de Roalca FS">
+  <span>CON EL APOYO DE</span>
+  <div class="homeSponsorTrack">
+   <img src="patrocinadores/sanfer24st.webp" alt="Sanfer 24 ST" loading="lazy">
+   <img src="patrocinadores/aramis.webp" alt="Aramis Multiservicios" loading="lazy">
+   <img src="patrocinadores/millenium.webp" alt="Millenium" loading="lazy">
+   <img src="patrocinadores/bar-simsom.png" alt="Bar Simsóm" loading="lazy">
+   <img src="patrocinadores/pepe-cafeteria.png" alt="Pepe Cafetería" loading="lazy">
+   <img src="patrocinadores/cines-la-rambla.png" alt="Cines La Rambla" loading="lazy">
+   <img src="patrocinadores/dlocos.png" alt="D’Locos Discoteca" loading="lazy">
+   <img src="patrocinadores/se-trata-de-nutrirse.webp" alt="Se Trata de Nutrirse" loading="lazy">
+   <img src="patrocinadores/impact-game.png" alt="Impact Game" loading="lazy">
+   <img src="patrocinadores/urban-combat.webp" alt="Urban Combat Spain Self Defense" loading="lazy">
+  </div>
+  <a href="#patrocinadores">VER TODOS LOS PATROCINADORES →</a>
  </div>
 </section>
 
@@ -192,7 +208,23 @@
 <section class="section" id="estadisticas"><div class="sectionHead"><div><p class="eyebrow">07 / NÚMEROS DEL EQUIPO</p><h2>ESTADÍSTICAS <em>ROALCA.</em></h2></div><span class="pill">TEMPORADA 2026/27</span></div>
  <div class="statsTeamTabs"><button class="active" data-stat-team="A">ROALCA A</button><button data-stat-team="B">ROALCA B</button></div><div class="statsTabs"><button class="active" data-stat="goals">Goleadores ⚽️</button><button data-stat="assists">Asistencias 🙋🏻‍♂️</button><button data-stat="cards">Tarjetas 🟨🟥</button><button data-stat="zamoras">Zamoras 🧤</button></div><div id="statsTable"></div><p class="note" id="statsNote"></p>
 </section>
-<section class="section sponsors"><p class="eyebrow">GRACIAS POR JUGAR CON NOSOTROS</p><h2>NUESTROS <em>PATROCINADORES.</em></h2><div class="sponsorGrid"><div>MILLENIUM</div><div>BAR <b>SIMSOM</b></div><div>URBAN COMBAT</div></div></section>
+<section class="section sponsors" id="patrocinadores">
+ <p class="eyebrow">GRACIAS POR CREER EN ROALCA</p>
+ <h2>NUESTROS <em>PATROCINADORES.</em></h2>
+ <p class="sponsorsIntro">Detrás de cada temporada hay empresas y personas que nos ayudan a seguir creciendo. ¡Gracias por formar parte del equipo!</p>
+ <div class="sponsorGrid">
+  <div class="sponsorCard"><img src="patrocinadores/sanfer24st.webp" alt="Sanfer 24 ST" loading="lazy"></div>
+  <div class="sponsorCard"><img src="patrocinadores/aramis.webp" alt="Aramis Multiservicios" loading="lazy"></div>
+  <div class="sponsorCard"><img src="patrocinadores/millenium.webp" alt="Millenium" loading="lazy"></div>
+  <div class="sponsorCard"><img src="patrocinadores/bar-simsom.png" alt="Bar Simsóm" loading="lazy"></div>
+  <div class="sponsorCard"><img src="patrocinadores/pepe-cafeteria.png" alt="Pepe Cafetería" loading="lazy"></div>
+  <div class="sponsorCard"><img src="patrocinadores/cines-la-rambla.png" alt="Cines La Rambla" loading="lazy"></div>
+  <div class="sponsorCard"><img src="patrocinadores/dlocos.png" alt="D’Locos Discoteca" loading="lazy"></div>
+  <div class="sponsorCard"><img src="patrocinadores/se-trata-de-nutrirse.webp" alt="Se Trata de Nutrirse" loading="lazy"></div>
+  <div class="sponsorCard"><img src="patrocinadores/impact-game.png" alt="Impact Game" loading="lazy"></div>
+  <div class="sponsorCard"><img src="patrocinadores/urban-combat.webp" alt="Urban Combat Spain Self Defense" loading="lazy"></div>
+ </div>
+</section>
 </main>
 <footer><span class="brand"><img class="crest" src="escudo-roalca.png" alt="Escudo oficial de Roalca Fútbol Sala"><span>ROALCA <b>FS</b></span></span><small>FÚTBOL SALA · SAN FERNANDO DE HENARES · © <span id="year"></span></small><a href="#inicio">VOLVER ARRIBA ↑</a></footer>
 <nav class="bottom-nav"><a href="#inicio"><span>⌂</span>Inicio</a><a href="#clasificacion"><span>🏆</span>Clasificación</a><a href="#plantilla"><span>⚽</span>Jugadores</a><a href="#mvp"><span>🏅</span>MVP</a><a href="#resultados"><span>📊</span>Resultados</a><a href="#estadisticas"><span>📈</span>Estadísticas</a></nav>
