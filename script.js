@@ -477,6 +477,7 @@ const resultScorers = {
     2: ['Perona (2)', 'Fran (1)', 'D. Jiménez (1)', 'Thito (1)'],
     3: ['Juanjo (3)', 'Albert (2)', 'Fran (1)', 'Perona (1)', 'Dani (1)', 'Isaac (1)'],
     4: ['Fran (2)'],
+    6: ['Fran (3)', 'D. Jiménez (3)', 'Dani (1)'],     
     6: ['Fran (2)', 'D. Jiménez (2)', 'Albert (1)'],     
   },
   B: {
@@ -484,6 +485,7 @@ const resultScorers = {
     2: ['Berlanga (2)', 'Baena (1)', 'Albert (1)'],
     3: ['Berlanga (1)', 'Albert (1)', 'Polo (1)'],
     4: ['Berlanga (2)'],
+    5: ['D. Pérez (3)', 'Pantoja (3)', 'Berlanga (2)', 'Enzo (2)', 'Unai (2)', 'Albert (1)', 'Polo (1)', 'Adri (1)', 'Aaron (1)',],      
     6: ['Enzo (2)', 'Aitor (2)', 'Berlanga (1)'],
   }
 };
@@ -851,8 +853,8 @@ renderStats();
 ================================= */
 (function initManualMVP(){
   const mvpData = {
-    A: {1:"Fran", 2:"D. Jiménez", 3:"Juanjo", 4:"Fran", 6:"D. Jiménez"},
-    B: {1:"Berlanga", 2:"Berlanga", 3:"Berlanga", 4:"Alex", 6:"Aitor"}
+    A: {1:"Fran", 2:"D. Jiménez", 3:"Juanjo", 4:"Fran", 5:"D. Jiménez", 6:"D. Jiménez"},
+    B: {1:"Berlanga", 2:"Berlanga", 3:"Berlanga", 4:"Alex", 5:"Baena", 6:"Aitor"}
   };
   const maxRounds = {A:18, B:11};
   let mvpTeam = "A";
