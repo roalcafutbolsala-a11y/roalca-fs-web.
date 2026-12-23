@@ -1813,3 +1813,19 @@ scroll-margin-top: 76px !important;
   }
 }
 
+/* LOGOS DE PATROCINADORES EN INICIO */
+#homeSponsors img {
+  max-width: 100px;
+  max-height: 55px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+/* MÓVIL */
+@media (max-width: 600px) {
+  #homeSponsors img {
+    max-width: 80px;
+    max-height: 45px;
+  }
+}
