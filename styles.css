@@ -1813,19 +1813,25 @@ scroll-margin-top: 76px !important;
   }
 }
 
-/* LOGOS DE PATROCINADORES EN INICIO */
-#homeSponsors img {
-  max-width: 100px;
-  max-height: 55px;
-  width: auto;
-  height: auto;
-  object-fit: contain;
+/* PATROCINADORES EN INICIO: TAMAÑO REDUCIDO */
+.homeSponsorImage {
+  width: 100% !important;
+  max-width: 320px !important;
+  margin: 15px auto !important;
+  overflow: hidden;
 }
 
-/* MÓVIL */
-@media (max-width: 600px) {
-  #homeSponsors img {
-    max-width: 80px;
-    max-height: 45px;
-  }
+.homeSponsorImage img {
+  display: block;
+  width: 100% !important;
+  max-width: 320px !important;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+.homeSponsors {
+  text-align: center;
+  padding: 15px 10px;
 }
