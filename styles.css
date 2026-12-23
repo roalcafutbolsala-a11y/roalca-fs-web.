@@ -1758,4 +1758,58 @@ scroll-margin-top: 76px !important;
   }
 }
 
+/* =========================================
+   ROALCA FS · PATROCINADORES
+   LOGOTIPOS MÁS PEQUEÑOS Y PROPORCIONADOS
+   ========================================= */
+
+/* Cuadrícula de patrocinadores */
+#patrocinadores .sponsorGrid,
+.sponsors .sponsorGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+}
+
+/* Tarjetas */
+#patrocinadores .sponsorGrid > div,
+.sponsors .sponsorGrid > div {
+  min-height: 110px !important;
+  padding: 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+}
+
+/* Logotipos */
+#patrocinadores .sponsorGrid img,
+.sponsors .sponsorGrid img {
+  display: block !important;
+  width: 100% !important;
+  max-width: 125px !important;
+  height: 65px !important;
+  object-fit: contain !important;
+  margin: auto !important;
+}
+
+/* Móvil */
+@media (max-width: 650px) {
+  #patrocinadores .sponsorGrid,
+  .sponsors .sponsorGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  #patrocinadores .sponsorGrid > div,
+  .sponsors .sponsorGrid > div {
+    min-height: 90px !important;
+    padding: 8px !important;
+  }
+
+  #patrocinadores .sponsorGrid img,
+  .sponsors .sponsorGrid img {
+    max-width: 100px !important;
+    height: 52px !important;
+  }
+}
 
