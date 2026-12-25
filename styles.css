@@ -1876,3 +1876,15 @@ scroll-margin-top: 76px !important;
     bottom: 300px !important;
   }
 }
+
+/* RECUPERAR ESLOGAN EN MOVIL */
+@media (max-width: 768px) {
+  .heroText h1 {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    height: auto !important;
+    overflow: visible !important;
+    margin-bottom: 18px !important;
+  }
+}
