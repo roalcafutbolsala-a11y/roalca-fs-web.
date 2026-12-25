@@ -1836,6 +1836,18 @@ scroll-margin-top: 76px !important;
   padding: 15px 10px;
 }
 
+/* PATROCINADORES PORTADA - SOLO ORDENADOR */
+@media (min-width: 769px) {
+  .homeSponsors img {
+    width: 100% !important;
+    max-width: 520px !important;
+    height: auto !important;
+    display: block;
+    margin: 0 auto;
+    object-fit: contain;
+  }
+}
+
 /* AJUSTE TAMAÑO PORTADA ROALCA */
 .heroMark .bigCrest {
   width: 90%;
