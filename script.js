@@ -477,7 +477,7 @@ const resultScorers = {
     2: ['Perona (2)', 'Fran (1)', 'D. Jiménez (1)', 'Thito (1)'],
     3: ['Juanjo (3)', 'Albert (2)', 'Fran (1)', 'Perona (1)', 'Dani (1)', 'Isaac (1)'],
     4: ['Fran (2)'],
-    6: ['Fran (3)', 'D. Jiménez (3)', 'Dani (1)'],     
+    5: ['Fran (3)', 'D. Jiménez (3)', 'Dani (1)'],     
     6: ['Fran (2)', 'D. Jiménez (2)', 'Albert (1)'],     
   },
   B: {
