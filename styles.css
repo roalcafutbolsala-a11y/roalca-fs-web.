@@ -1854,3 +1854,13 @@ scroll-margin-top: 76px !important;
     max-height: 540px;
   }
 }
+/* PORTADA PC: SUBIR FRANJA ROSA */
+@media (min-width: 651px) {
+  .hero {
+    padding-bottom: 105px !important;
+  }
+
+  .heroStrip {
+    bottom: 65px !important;
+  }
+}
