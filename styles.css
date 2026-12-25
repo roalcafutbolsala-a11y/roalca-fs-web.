@@ -1856,7 +1856,7 @@ scroll-margin-top: 76px !important;
   max-height: 680px;
   object-fit: contain;
   display: block;
-  margin: 0 auto 0 -7px;
+  margin: 0 auto 0 -5px;
 }
 
 @media (max-width: 768px) {
