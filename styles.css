@@ -1838,10 +1838,10 @@ scroll-margin-top: 76px !important;
 
 /* AJUSTE TAMAÑO PORTADA ROALCA */
 .heroMark .bigCrest {
-  width: 75%;
-  max-width: 650px;
+  width: 85%;
+  max-width: 760px;
   height: auto;
-  max-height: 620px;
+  max-height: 680px;
   object-fit: contain;
   display: block;
   margin: 0 auto;
@@ -1849,8 +1849,8 @@ scroll-margin-top: 76px !important;
 
 @media (max-width: 768px) {
   .heroMark .bigCrest {
-    width: 90%;
-    max-width: 420px;
-    max-height: 460px;
+    width: 100%;
+    max-width: 520px;
+    max-height: 500px;
   }
 }
