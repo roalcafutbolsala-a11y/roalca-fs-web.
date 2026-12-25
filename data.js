@@ -196,7 +196,7 @@ window.ROALCA_DATA = {
   "number": 21,
   "position": "Ala",
   "photo": "assets/jugadores-b/21-adri.png",
-  "stats": {"pj": 6, "gol": 2, "ast": 0, "ta": 1, "tr": 0}
+  "stats": {"pj": 6, "gol": 2, "ast": 1, "ta": 1, "tr": 0}
 },
 {
   "name": "Albert",
@@ -865,6 +865,11 @@ window.ROALCA_DATA = {
       "goals": 11
     },
     {
+      "name": "D. Jiménez",
+      "number": 9,
+      "goals": 7
+    },
+    {
       "name": "Juanjo",
       "number": 10,
       "goals": 5
@@ -873,11 +878,6 @@ window.ROALCA_DATA = {
       "name": "Perona",
       "number": 5,
       "goals": 4
-    },
-    {
-      "name": "D. Jiménez",
-      "number": 9,
-      "goals": 7
     },
     {
       "name": "Albert",
@@ -890,6 +890,11 @@ window.ROALCA_DATA = {
       "goals": 2
     },
     {
+      "name": "Dani",
+      "number": 14,
+      "goals": 2
+    },
+    {
       "name": "Pablo",
       "number": 8,
       "goals": 1
@@ -898,11 +903,6 @@ window.ROALCA_DATA = {
       "name": "Isaac",
       "number": 3,
       "goals": 1
-    },
-    {
-      "name": "Dani",
-      "number": 14,
-      "goals": 2
     },
     {
       "name": "Moi",
