@@ -322,13 +322,16 @@ padding-bottom: 86px !important;
 height: 68px !important;
 padding: 5px 8px !important;
 }
+
 .bottom-nav a {
-font-size: 9px !important;
-gap: 3px !important;
+font-size: 12px !important;
+gap: 5px !important;
 }
+
 .bottom-nav a span {
-font-size: 21px !important;
+font-size: 29px !important;
 }
+
 body {
 padding-bottom: 86px !important;
 }
