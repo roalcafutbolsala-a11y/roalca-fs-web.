@@ -1891,3 +1891,23 @@ scroll-margin-top: 76px !important;
     margin-bottom: 18px !important;
   }
 }
+
+/* AJUSTE BARRA FLOTANTE SOLO ORDENADOR */
+@media (min-width: 651px) {
+  .bottom-nav a {
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    gap: 5px !important;
+  }
+
+  .bottom-nav a span {
+    font-size: 30px !important;
+    line-height: 1.2 !important;
+  }
+
+  .bottom-nav a img,
+  .bottom-nav a svg {
+    width: 30px !important;
+    height: 30px !important;
+  }
+}
