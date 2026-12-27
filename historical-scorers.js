@@ -840,3 +840,22 @@ window.ROALCA_HISTORICAL_SCORERS = [
     "years": "2025/27 …"
   }
 ];
+
+
+// Histórico de goleadores de Roalca FS B · Temporada 2026/2027
+window.ROALCA_HISTORICAL_SCORERS_B = [
+  { rank: 1, name: "BERLANGA", goals: 8, seasons: 1, active: true, years: "2026/2027" },
+  { rank: 2, name: "ENZO", goals: 5, seasons: 1, active: true, years: "2026/2027" },
+  { rank: 3, name: "ALBERT", goals: 3, seasons: 1, active: true, years: "2026/2027" },
+  { rank: 4, name: "PANTOJA", goals: 3, seasons: 1, active: true, years: "2026/2027" },
+  { rank: 5, name: "D. PEREZ", goals: 3, seasons: 1, active: true, years: "2026/2027" },
+  { rank: 6, name: "BAENA", goals: 2, seasons: 1, active: true, years: "2026/2027" },
+  { rank: 7, name: "AITOR", goals: 2, seasons: 1, active: true, years: "2026/2027" },
+  { rank: 8, name: "ADRI", goals: 2, seasons: 1, active: true, years: "2026/2027" },
+  { rank: 9, name: "POLO", goals: 2, seasons: 1, active: true, years: "2026/2027" },
+  { rank: 10, name: "AARON", goals: 2, seasons: 1, active: true, years: "2026/2027" },
+  { rank: 11, name: "UNAI", goals: 2, seasons: 1, active: true, years: "2026/2027" },
+  { rank: 12, name: "DARIO", goals: 0, seasons: 1, active: true, years: "2026/2027" },
+  { rank: 13, name: "JULIAN", goals: 0, seasons: 1, active: true, years: "2026/2027" },
+  { rank: 14, name: "ALEX", goals: 0, seasons: 1, active: true, years: "2026/2027" }
+];

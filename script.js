@@ -657,26 +657,26 @@ function getPlayerStatRows(kind) {
 
 function renderStats() {
   if (stat === "historic") {
-    if (team !== "A") {
-      $("#statsTable").innerHTML = '<div class="empty">Los goleadores históricos de Roalca B se incorporarán en la siguiente actualización.</div>';
-      $("#statsNote").textContent = "Roalca FS B · Histórico pendiente de completar.";
-      return;
-    }
-    const historicRows = window.ROALCA_HISTORICAL_SCORERS || [];
+    const isTeamB = team === "B";
+    const historicRows = isTeamB
+      ? (window.ROALCA_HISTORICAL_SCORERS_B || [])
+      : (window.ROALCA_HISTORICAL_SCORERS || []);
+    const teamLabel = isTeamB ? "Roalca FS B" : "Roalca FS A";
+    const accentClass = isTeamB ? " teamB" : "";
     if (!historicRows.length) {
       $("#statsTable").innerHTML = '<div class="empty">No se han cargado los goleadores históricos.</div>';
-      $("#statsNote").textContent = "Goleadores históricos de Roalca FS A · Datos del archivo histórico 2026.";
+      $("#statsNote").textContent = `Goleadores históricos de ${teamLabel} · Datos pendientes.`;
       return;
     }
 
     $("#statsTable").innerHTML = `
-      <div class="historicSearchBar">
+      <div class="historicSearchBar${accentClass}">
         <span class="historicSearchIcon" aria-hidden="true">⌕</span>
         <input id="historicSearch" type="search" placeholder="Buscar jugador por nombre..." autocomplete="off" aria-label="Buscar goleador histórico">
         <span id="historicSearchCount" class="historicSearchCount">${historicRows.length} jugadores</span>
       </div>
       <div class="historicTableWrap">
-        <table class="statTable historicTable">
+        <table class="statTable historicTable${accentClass}">
           <thead><tr><th>#</th><th>JUGADOR</th><th>GOLES</th><th>TEMPORADAS</th><th>AÑOS EN EL CLUB</th></tr></thead>
           <tbody id="historicRows"></tbody>
         </table>
@@ -697,7 +697,9 @@ function renderStats() {
     };
     paintHistoricRows();
     $("#historicSearch").addEventListener("input", event => paintHistoricRows(event.target.value));
-    $("#statsNote").textContent = `Goleadores históricos de Roalca FS A · ${historicRows.length} jugadores · Datos del archivo histórico 2026.`;
+    $("#statsNote").textContent = isTeamB
+      ? `Goleadores históricos de Roalca FS B · ${historicRows.length} jugadores · Temporada 2026/2027 · 34 goles.`
+      : `Goleadores históricos de Roalca FS A · ${historicRows.length} jugadores · Datos del archivo histórico 2026.`;
     return;
   }
     if (stat === "zamoras") {

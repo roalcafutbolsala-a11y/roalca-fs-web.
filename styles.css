@@ -1950,3 +1950,12 @@ body.light .playerStats span {
 .historicSearchCount{white-space:nowrap;color:var(--pink);font-size:10px;font-weight:800}
 .historicNoResults{text-align:center!important;padding:28px!important;color:var(--muted)!important}
 @media(max-width:650px){.historicSearchBar{gap:8px;padding:9px 11px}.historicSearchBar input{font-size:12px}.historicSearchCount{font-size:9px}}
+
+
+/* Identidad verde flúor para el histórico de Roalca B */
+.historicSearchBar.teamB .historicSearchIcon,
+.historicSearchBar.teamB .historicSearchCount { color: #43e477; }
+.historicSearchBar.teamB { border-color: #237b45; }
+.historicTable.teamB td:last-child { color: #43e477; }
+.historicTable.teamB .historicActive { color: #43e477; }
+.historicTable.teamB thead th { border-bottom-color: #237b45; }
