@@ -1912,8 +1912,8 @@ scroll-margin-top: 76px !important;
   }
 }
 
-/* TEMA CLARO: números de estadísticas en negro */
-html[data-theme="light"] .playerStats strong,
-html[data-theme="light"] .playerStats span {
+/* TEMA CLARO: estadísticas en negro */
+body.light .playerStats strong,
+body.light .playerStats span {
   color: #111 !important;
 }
