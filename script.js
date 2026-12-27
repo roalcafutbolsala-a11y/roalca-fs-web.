@@ -663,21 +663,40 @@ function renderStats() {
       return;
     }
     const historicRows = window.ROALCA_HISTORICAL_SCORERS || [];
-    $("#statsTable").innerHTML = historicRows.length ? `
+    if (!historicRows.length) {
+      $("#statsTable").innerHTML = '<div class="empty">No se han cargado los goleadores históricos.</div>';
+      $("#statsNote").textContent = "Goleadores históricos de Roalca FS A · Datos del archivo histórico 2026.";
+      return;
+    }
+
+    $("#statsTable").innerHTML = `
+      <div class="historicSearchBar">
+        <span class="historicSearchIcon" aria-hidden="true">⌕</span>
+        <input id="historicSearch" type="search" placeholder="Buscar jugador por nombre..." autocomplete="off" aria-label="Buscar goleador histórico">
+        <span id="historicSearchCount" class="historicSearchCount">${historicRows.length} jugadores</span>
+      </div>
       <div class="historicTableWrap">
         <table class="statTable historicTable">
           <thead><tr><th>#</th><th>JUGADOR</th><th>GOLES</th><th>TEMPORADAS</th><th>AÑOS EN EL CLUB</th></tr></thead>
-          <tbody>${historicRows.map(p => `
-            <tr>
-              <td class="rank">${p.rank}</td>
-              <td><strong>${p.name}</strong>${p.active ? ' <small class="historicActive">EN ACTIVO</small>' : ''}</td>
-              <td><strong>${p.goals}</strong></td>
-              <td>${p.seasons}</td>
-              <td>${p.years}</td>
-            </tr>`).join("")}
-          </tbody>
+          <tbody id="historicRows"></tbody>
         </table>
-      </div>` : '<div class="empty">No se han cargado los goleadores históricos.</div>';
+      </div>`;
+
+    const paintHistoricRows = (query = "") => {
+      const normalized = query.trim().toLocaleLowerCase("es");
+      const filtered = historicRows.filter(p => String(p.name).toLocaleLowerCase("es").includes(normalized));
+      $("#historicRows").innerHTML = filtered.map(p => `
+        <tr>
+          <td class="rank">${p.rank}</td>
+          <td><strong>${p.name}</strong>${p.active ? ' <small class="historicActive">EN ACTIVO</small>' : ''}</td>
+          <td><strong>${p.goals}</strong></td>
+          <td>${p.seasons}</td>
+          <td>${p.years}</td>
+        </tr>`).join("") || '<tr><td colspan="5" class="historicNoResults">No se encontraron jugadores.</td></tr>';
+      $("#historicSearchCount").textContent = `${filtered.length} de ${historicRows.length} jugadores`;
+    };
+    paintHistoricRows();
+    $("#historicSearch").addEventListener("input", event => paintHistoricRows(event.target.value));
     $("#statsNote").textContent = `Goleadores históricos de Roalca FS A · ${historicRows.length} jugadores · Datos del archivo histórico 2026.`;
     return;
   }

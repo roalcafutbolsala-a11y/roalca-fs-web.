@@ -1940,3 +1940,13 @@ body.light .playerStats span {
 .historicTable{min-width:650px;width:100%}
 .historicTable thead{position:sticky;top:0;z-index:2;background:var(--panel)}
 .historicActive{color:var(--pink);font-weight:800;letter-spacing:.06em}
+
+
+/* BUSCADOR GOLEADORES HISTORICOS */
+.historicSearchBar{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:10px 14px;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow)}
+.historicSearchIcon{font-size:25px;line-height:1;color:var(--pink)}
+.historicSearchBar input{flex:1;min-width:0;background:transparent;border:0;outline:none;color:var(--text);font:600 13px Inter,Arial,sans-serif;padding:7px 0}
+.historicSearchBar input::placeholder{color:var(--muted)}
+.historicSearchCount{white-space:nowrap;color:var(--pink);font-size:10px;font-weight:800}
+.historicNoResults{text-align:center!important;padding:28px!important;color:var(--muted)!important}
+@media(max-width:650px){.historicSearchBar{gap:8px;padding:9px 11px}.historicSearchBar input{font-size:12px}.historicSearchCount{font-size:9px}}
