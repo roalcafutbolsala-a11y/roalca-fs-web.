@@ -1917,3 +1917,19 @@ body.light .playerStats strong,
 body.light .playerStats span {
   color: #111 !important;
 }
+
+/* ALINEACIÓN GENERAL DE TABLAS DE ESTADÍSTICAS */
+.statTable th,
+.statTable td {
+  vertical-align: middle;
+}
+
+.statTable th:not(:nth-child(2)),
+.statTable td:not(:nth-child(2)) {
+  text-align: center;
+}
+
+.statTable th:last-child,
+.statTable td:last-child {
+  text-align: center;
+}
