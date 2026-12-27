@@ -1933,3 +1933,10 @@ body.light .playerStats span {
 .statTable td:last-child {
   text-align: center;
 }
+
+
+/* GOLEADORES HISTÓRICOS */
+.historicTableWrap{overflow-x:auto;max-height:680px;overflow-y:auto;border:1px solid var(--line);border-radius:8px}
+.historicTable{min-width:650px;width:100%}
+.historicTable thead{position:sticky;top:0;z-index:2;background:var(--panel)}
+.historicActive{color:var(--pink);font-weight:800;letter-spacing:.06em}

@@ -656,6 +656,31 @@ function getPlayerStatRows(kind) {
 }
 
 function renderStats() {
+  if (stat === "historic") {
+    if (team !== "A") {
+      $("#statsTable").innerHTML = '<div class="empty">Los goleadores históricos de Roalca B se incorporarán en la siguiente actualización.</div>';
+      $("#statsNote").textContent = "Roalca FS B · Histórico pendiente de completar.";
+      return;
+    }
+    const historicRows = window.ROALCA_HISTORICAL_SCORERS || [];
+    $("#statsTable").innerHTML = historicRows.length ? `
+      <div class="historicTableWrap">
+        <table class="statTable historicTable">
+          <thead><tr><th>#</th><th>JUGADOR</th><th>GOLES</th><th>TEMPORADAS</th><th>AÑOS EN EL CLUB</th></tr></thead>
+          <tbody>${historicRows.map(p => `
+            <tr>
+              <td class="rank">${p.rank}</td>
+              <td><strong>${p.name}</strong>${p.active ? ' <small class="historicActive">EN ACTIVO</small>' : ''}</td>
+              <td><strong>${p.goals}</strong></td>
+              <td>${p.seasons}</td>
+              <td>${p.years}</td>
+            </tr>`).join("")}
+          </tbody>
+        </table>
+      </div>` : '<div class="empty">No se han cargado los goleadores históricos.</div>';
+    $("#statsNote").textContent = `Goleadores históricos de Roalca FS A · ${historicRows.length} jugadores · Datos del archivo histórico 2026.`;
+    return;
+  }
     if (stat === "zamoras") {
     const porteros = (D.teams[team]?.players || [])
       .filter(p => p.position === "Portero")
