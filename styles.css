@@ -1966,5 +1966,5 @@ body.light .playerStats span {
 
 
 /* Roalca B · selector Aficionados A en verde flúor */
-.leagueTabs button[data-league="afA"].active{background:#19f545;border-color:#19f545;color:#07140b;box-shadow:0 0 18px #19f54530}
-.leagueTabs button[data-league="afA"].active small{color:#07140b}
+.leagueTabs button[data-league="afA"].active{background:#19f545;border-color:#19f545;color:#fff;box-shadow:0 0 18px #19f54530}
+.leagueTabs button[data-league="afA"].active small{color:#fff}
