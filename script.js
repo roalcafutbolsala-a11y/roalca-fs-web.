@@ -81,6 +81,79 @@ function renderClassifications() {
   renderClassification("#classificationB", classificationB);
 }
 
+
+/* =================================
+   CENTRO DE COMPETICIÓN · SEIS DIVISIONES
+   Datos transcritos de los documentos oficiales facilitados.
+================================= */
+const leagueData = {
+  honor: {
+    title: "DIVISIÓN DE HONOR", eyebrow: "SENIOR SALA", round: 6, date: "12/12/2026", standings: classificationA,
+    results: [
+      ["PERLITAS UNITED",2,5,"WWW.ROALCAFUTBOLSALA.COM"],
+      ["SERESANT F.S",1,2,"GAGO,S PIZZA-IMPALA TATOO"],
+      ["CHARNALS F.C",2,11,"CLUB INDEPENDIENTE F.S."],
+      ["EUROCOSLADA FS",3,4,"CDE DEVILS R.M ESTUDIO DE ARQUITECTURA"],
+      ["LA BORDALETA",8,1,"ROCKET-DENAPOLE FC.F"]
+    ]
+  },
+  plata: {
+    title: "PLATA", eyebrow: "SENIOR SALA", round: 6, date: "12/12/2026",
+    standings: [
+      ["SAD CIUHOY",13,6,4,1,1,34,21,"GGGPG"],["DOMINGOL",12,6,4,0,2,32,29,"PPGGG"],["TIKI TANGA F.S",12,6,4,0,2,22,18,"GGGPG"],["KAOS F.S.",10,6,3,1,2,19,10,"GPGPG"],["OPORTI F.S",9,6,3,0,3,23,12,"GPPGP"],["PISTAS FS",9,6,3,0,3,22,20,"PGGPP"],["RANGER FUTSAL",9,6,3,0,3,17,19,"GPPGG"],["JBOSS",9,6,3,0,3,18,26,"PGPGP"],["PARQUE HENARES F.C",6,6,2,0,4,17,27,"PGPGP"],["DISTRITO ELITE",0,6,0,0,6,16,38,"PPPPP"]
+    ].map(x=>({name:x[0],pts:x[1],pj:x[2],g:x[3],e:x[4],p:x[5],gf:x[6],gc:x[7],form:x[8].split(""),san:0})),
+    results: [["PISTAS FS",4,7,"TIKI TANGA F.S"],["SAD CIUHOY",4,3,"OPORTI F.S"],["DOMINGOL",10,5,"JBOSS"],["KAOS F.S.",5,4,"DISTRITO ELITE"],["PARQUE HENARES F.C",0,2,"RANGER FUTSAL"]]
+  },
+  bronce: {
+    title: "BRONCE", eyebrow: "SENIOR SALA", round: 6, date: "12/12/2026",
+    standings: [
+      ["PITICLUB F.S",16,6,5,1,0,31,18,"GEGGG"],["ALBERTO MORENO INSTALACIONES",13,5,4,1,0,24,13,"GGEGG"],["HENARES FS",9,5,3,0,2,27,15,"GPGPG"],["ADEMAR COSLADA",9,5,3,0,2,24,13,"GGGPP"],["LA Ü",8,6,2,2,2,21,22,"PEGEP"],["ANDAMORULETA F.C",7,5,2,1,2,14,15,"PGEGP"],["SE QUEDA F.S.",6,4,2,0,2,13,14,"PPGG"],["UNION MADRID",3,6,1,0,5,18,27,"PPPPG"],["SCHALKE",3,4,1,0,3,6,17,"PGPP"],["RESACAS F.C",1,6,0,1,5,4,28,"PPPEP"]
+    ].map(x=>({name:x[0],pts:x[1],pj:x[2],g:x[3],e:x[4],p:x[5],gf:x[6],gc:x[7],form:x[8].split(""),san:0})),
+    results: [["RESACAS F.C",0,5,"UNION MADRID"],["SE QUEDA F.S.",4,1,"LA Ü"],["ALBERTO MORENO INSTALACIONES",4,0,"ANDAMORULETA F.C"],["HENARES FS",null,null,"ADEMAR COSLADA"],["PITICLUB F.S",4,1,"SCHALKE"]]
+  },
+  afA: {
+    title: "AFICIONADOS A", eyebrow: "SENIOR SALA · GRUPO A", round: 6, date: "12/12/2026", standings: classificationB,
+    results: [["ROUSILLON",5,5,'WWW.ROALCAFUTBOLSALA.COM "B"'],["TALLERES LIJAI PIM PAM F.S",0,11,"DESDE CERO F.C"],["TOIS",null,null,"CENTOLLOS FURIOSOS"],["CASTILLA 2.0 LAST DANCE",3,2,"C.D SORDOS DE COSLADA"],["CUBATASARAY F.C",8,3,"TEAM PPLU"],["LOS CREKIS",0,15,"SPARTA CALATRAVA FOOTBALL CLUB"]]
+  },
+  afB: {
+    title: "AFICIONADOS B", eyebrow: "SENIOR SALA · GRUPO B", round: 6, date: "12/12/2026",
+    standings: [
+      ["MAHOUCHESTER CITY",18,6,6,0,0,30,11,"GGGGG"],["TETEO F.C",15,6,5,0,1,38,14,"GGGGG"],["PROPENSOS F.S",15,6,5,0,1,27,14,"GGGGP"],["F.S CORPA",14,6,4,2,0,23,10,"GGE EG".replace(/ /g,"")],["VIEJA GUARDIA FUTSAL",7,6,2,1,3,12,18,"PGE PG".replace(/ /g,"")],["PESCADOS Y MARISCOS AG",7,6,2,1,3,16,21,"PGGEP"],["REAL ATLETICO BURGER BUEY",6,6,2,0,4,15,30,"PPGGP"],["CHETOS F.S",6,6,2,0,4,20,21,"GPPPP"],["LA PANZA ME AVANZA",6,6,2,0,4,16,24,"PPPGG"],["ASTON BIRRA",6,6,2,0,4,8,15,"GPPPP"],["DEPORTIVO CORIALES FUTSAL",3,6,1,0,5,17,23,"PPPPP"],["TU PADRE TEAM",3,6,1,0,5,16,37,"PPPPG"]
+    ].map(x=>({name:x[0],pts:x[1],pj:x[2],g:x[3],e:x[4],p:x[5],gf:x[6],gc:x[7],form:x[8].split(""),san:0})),
+    results: [["PESCADOS Y MARISCOS AG",3,5,"VIEJA GUARDIA FUTSAL"],["REAL ATLETICO BURGER BUEY",0,5,"F.S CORPA"],["TU PADRE TEAM",4,3,"CHETOS F.S"],["ASTON BIRRA",2,3,"LA PANZA ME AVANZA"],["DEPORTIVO CORIALES FUTSAL",2,4,"TETEO F.C"],["MAHOUCHESTER CITY",5,3,"PROPENSOS F.S"]]
+  },
+  super30: {
+    title: "SÚPER 30", eyebrow: "SENIOR SALA", round: 8, date: "12/12/2026",
+    standings: [
+      ["CELTA SANFER-BAR EL CURRO",16,6,5,1,0,27,12,"GGGGE"],["SHAONA INMOVELILLA F.S",13,7,4,1,2,30,20,"GGPEG"],["COSLADA LEGENDS",13,6,4,1,1,31,20,"GGGGE"],["POMPITOMOYO",12,6,4,0,2,51,21,"GGPGG"],["EL PORTAL",11,6,3,2,1,20,16,"GPGEE"],["ATHLETIC 04",7,6,2,1,3,32,39,"PGGPE"],["RAYO COSLADA",6,5,2,0,3,12,12,"GGPPP"],["AMBIZURDOS F.S.",0,6,0,0,6,14,42,"PPPPP"],["REAL 30 F.C.",0,6,0,0,6,13,48,"PPPPP"]
+    ].map(x=>({name:x[0],pts:x[1],pj:x[2],g:x[3],e:x[4],p:x[5],gf:x[6],gc:x[7],form:x[8].split(""),san:0})),
+    results: [["DESCANSA",null,null,"SHAONA INMOVELILLA F.S"],["ATHLETIC 04",null,null,"RAYO COSLADA"],["COSLADA LEGENDS",null,null,"EL PORTAL"],["POMPITOMOYO",null,null,"CELTA SANFER-BAR EL CURRO"],["REAL 30 F.C.",null,null,"AMBIZURDOS F.S."]]
+  }
+};
+
+let activeLeague = "honor";
+function renderLeagueHub() {
+  const data = leagueData[activeLeague];
+  if (!data) return;
+  $("#leagueTitle").textContent = data.title;
+  $("#leagueEyebrow").textContent = data.eyebrow;
+  $("#leagueRoundLabel").textContent = `JORNADA ${data.round} · ${data.date}`;
+  $("#leagueResultsDate").textContent = `JORNADA ${data.round}`;
+  const body = $("#leagueClassification");
+  body.innerHTML = data.standings.map((r,i) => {
+    const form = (r.form || []).map(v => `<span class="formResult ${v === "G" ? "win" : v === "E" ? "draw" : "loss"}" title="${v === "G" ? "Victoria" : v === "E" ? "Empate" : "Derrota"}">${v}</span>`).join("");
+    const roalca = isRoalcaTeam(r.name);
+    return `<tr class="${roalca ? "roalcaClassificationRow" : ""}"><td class="rank">${i+1}</td><td class="classificationTeam"><span>${shortName(r.name)}</span></td><td class="points">${r.pts}</td><td>${r.pj}</td><td>${r.g}</td><td>${r.e}</td><td>${r.p}</td><td>${r.gf}</td><td>${r.gc}</td><td><div class="formList">${form || "—"}</div></td><td>${r.san ?? 0}</td></tr>`;
+  }).join("");
+  $("#leagueResults").innerHTML = data.results.map(m => {
+    const pending = m[1] == null || m[2] == null;
+    const roalca = isRoalcaTeam(m[0]) || isRoalcaTeam(m[3]);
+    return `<article class="leagueResult ${roalca ? "ourLeagueResult" : ""}"><b>${m[0]}</b><strong>${pending ? "—" : `${m[1]} - ${m[2]}`}</strong><b>${m[3]}</b></article>`;
+  }).join("");
+  $$('[data-league]').forEach(btn => btn.classList.toggle("active", btn.dataset.league === activeLeague));
+}
+$$('[data-league]').forEach(btn => btn.addEventListener('click', () => { activeLeague = btn.dataset.league; renderLeagueHub(); }));
+
 /* =================================
    PLANTILLAS
 ================================= */
@@ -889,6 +962,7 @@ $$("nav a").forEach(a =>
 $("#year").textContent = new Date().getFullYear();
 
 renderClassifications();
+renderLeagueHub();
 renderPlayers();
 renderFixtures();
 renderHomeNextMatches();
