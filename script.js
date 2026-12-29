@@ -143,12 +143,12 @@ function renderLeagueHub() {
   body.innerHTML = data.standings.map((r,i) => {
     const form = (r.form || []).map(v => `<span class="formResult ${v === "G" ? "win" : v === "E" ? "draw" : "loss"}" title="${v === "G" ? "Victoria" : v === "E" ? "Empate" : "Derrota"}">${v}</span>`).join("");
     const roalca = isRoalcaTeam(r.name);
-    return `<tr class="${roalca ? "roalcaClassificationRow" : ""}"><td class="rank">${i+1}</td><td class="classificationTeam"><span>${shortName(r.name)}</span></td><td class="points">${r.pts}</td><td>${r.pj}</td><td>${r.g}</td><td>${r.e}</td><td>${r.p}</td><td>${r.gf}</td><td>${r.gc}</td><td><div class="formList">${form || "—"}</div></td><td>${r.san ?? 0}</td></tr>`;
+    return `<tr class="${roalca ? "roalcaClassificationRow" : ""}"><td class="rank">${i+1}</td><td class="classificationTeam"><span class="classificationCrest">${crestHtml(r.name)}</span><span>${shortName(r.name)}</span></td><td class="points">${r.pts}</td><td>${r.pj}</td><td>${r.g}</td><td>${r.e}</td><td>${r.p}</td><td>${r.gf}</td><td>${r.gc}</td><td><div class="formList">${form || "—"}</div></td><td>${r.san ?? 0}</td></tr>`;
   }).join("");
   $("#leagueResults").innerHTML = data.results.map(m => {
     const pending = m[1] == null || m[2] == null;
     const roalca = isRoalcaTeam(m[0]) || isRoalcaTeam(m[3]);
-    return `<article class="leagueResult ${roalca ? "ourLeagueResult" : ""}"><b>${m[0]}</b><strong>${pending ? "—" : `${m[1]} - ${m[2]}`}</strong><b>${m[3]}</b></article>`;
+    return `<article class="leagueResult ${roalca ? "ourLeagueResult" : ""}"><div class="leagueResultTeam home"><span class="leagueResultCrest">${crestHtml(m[0])}</span><b>${shortName(m[0])}</b></div><strong>${pending ? "—" : `${m[1]} - ${m[2]}`}</strong><div class="leagueResultTeam away"><span class="leagueResultCrest">${crestHtml(m[3])}</span><b>${shortName(m[3])}</b></div></article>`;
   }).join("");
   $$('[data-league]').forEach(btn => btn.classList.toggle("active", btn.dataset.league === activeLeague));
 }
