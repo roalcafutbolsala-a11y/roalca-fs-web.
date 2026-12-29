@@ -1969,3 +1969,14 @@ body.light .playerStats span {
 .leagueTabs button[data-league="afA"] small{color:#1ea84c}
 .leagueTabs button[data-league="afA"].active{background:#1ea84c;border-color:#1ea84c;color:#fff;box-shadow:0 0 18px #1ea84c30}
 .leagueTabs button[data-league="afA"].active small{color:#fff}
+
+
+/* PALETA DE DIVISIONES · SOLO CAMBIA EL BOTON SELECCIONADO */
+.leagueTabs button.active{background:var(--pink);border-color:var(--pink);color:#fff;box-shadow:0 8px 22px #ff168b30}
+.leagueTabs button.active small{color:#fff}
+.leagueTabs button[data-league="honor"].active{background:#D4AF37;border-color:#D4AF37;color:#171717;box-shadow:0 8px 22px #D4AF3730}
+.leagueTabs button[data-league="plata"].active{background:#C0C0C0;border-color:#C0C0C0;color:#171717;box-shadow:0 8px 22px #C0C0C030}
+.leagueTabs button[data-league="bronce"].active{background:#CD7F32;border-color:#CD7F32;color:#171717;box-shadow:0 8px 22px #CD7F3230}
+.leagueTabs button[data-league="afA"].active,
+.leagueTabs button[data-league="afB"].active{background:#171717;border-color:#777;color:#fff;box-shadow:0 8px 22px #0005}
+.leagueTabs button[data-league="super30"].active{background:#fff;border-color:#fff;color:#171717;box-shadow:0 8px 22px #ffffff25}
