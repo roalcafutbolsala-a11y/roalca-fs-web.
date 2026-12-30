@@ -2041,11 +2041,11 @@ body.light .playerStats span {
 /* ROALCA FS · ESCUDOS DE CLASIFICACIÓN COMO EN RESULTADOS */
 
 #clasificacion .classificationCrest {
-  width: 34px !important;
-  height: 34px !important;
-  min-width: 34px !important;
-  max-width: 34px !important;
-  flex: 0 0 34px !important;
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px !important;
+  max-width: 38px !important;
+  flex: 0 0 38px !important;
   display: inline-grid !important;
   place-items: center !important;
   overflow: hidden !important;
@@ -2075,10 +2075,10 @@ body.light .playerStats span {
 
 @media (max-width: 600px) {
   #clasificacion .classificationCrest {
-    width: 29px !important;
-    height: 29px !important;
-    min-width: 29px !important;
-    flex-basis: 29px !important;
+    width: 33px !important;
+    height: 33px !important;
+    min-width: 33px !important;
+    flex-basis: 33px !important;
   }
 
   #clasificacion .classificationTeam {
