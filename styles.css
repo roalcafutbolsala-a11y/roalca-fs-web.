@@ -2087,72 +2087,38 @@ body.light .playerStats span {
   }
 }
 
-/* RESULTADOS · ALINEACIÓN DE ESCUDOS Y EQUIPOS */
-
-#results .allResultTeams {
-  display: grid !important;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
-  align-items: center !important;
-  gap: 16px !important;
-  width: 100% !important;
-}
-
-#results .allResultTeam {
-  display: grid !important;
-  grid-template-columns: 38px minmax(0, 1fr) !important;
-  align-items: center !important;
-  justify-content: start !important;
-  gap: 9px !important;
-  min-width: 0 !important;
-  width: 100% !important;
-}
-
-#results .allResultTeam > span {
-  width: 38px !important;
-  height: 38px !important;
-  display: grid !important;
-  place-items: center !important;
-  flex: none !important;
-}
-
-#results .allResultTeam img {
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: contain !important;
-  object-position: center !important;
-}
-
-#results .allResultTeam b {
-  min-width: 0 !important;
-  text-align: left !important;
-  line-height: 1.2 !important;
-}
-
-#results .allResultTeam.away {
-  grid-template-columns: 38px minmax(0, 1fr) !important;
-}
-
-#results .allResultScore {
-  text-align: center !important;
-  white-space: nowrap !important;
-}
-
-@media (max-width: 600px) {
+/* RESULTADOS · ALINEACIÓN SOLO ORDENADOR */
+@media (min-width: 601px) {
   #results .allResultTeams {
-    gap: 7px !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 100px minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: 24px !important;
   }
 
   #results .allResultTeam {
-    grid-template-columns: 30px minmax(0, 1fr) !important;
-    gap: 5px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    min-width: 0 !important;
   }
 
   #results .allResultTeam > span {
-    width: 30px !important;
-    height: 30px !important;
+    width: 42px !important;
+    height: 42px !important;
+    flex: 0 0 42px !important;
+    display: grid !important;
+    place-items: center !important;
   }
 
-  #results .allResultTeam.away {
-    grid-template-columns: 30px minmax(0, 1fr) !important;
+  #results .allResultTeam b {
+    text-align: left !important;
+    white-space: normal !important;
+    line-height: 1.2 !important;
+  }
+
+  #results .allResultScore {
+    text-align: center !important;
+    white-space: nowrap !important;
   }
 }
