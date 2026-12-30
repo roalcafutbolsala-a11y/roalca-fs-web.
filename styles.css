@@ -2089,14 +2089,14 @@ body.light .playerStats span {
 
 /* RESULTADOS · ALINEACIÓN DEFINITIVA PC */
 @media (min-width: 651px) {
-  .resultsContainer .allResultTeams {
+  #results .allResultTeams {
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) 90px minmax(0, 1fr) !important;
     gap: 20px !important;
     align-items: center !important;
   }
 
-  .resultsContainer .allResultTeam {
+  #results .allResultTeam {
     display: grid !important;
     grid-template-columns: 42px minmax(0, 1fr) !important;
     justify-content: start !important;
@@ -2105,21 +2105,27 @@ body.light .playerStats span {
     text-align: left !important;
   }
 
-  .resultsContainer .allResultTeam.away {
+  #results .allResultTeam.away {
     justify-content: start !important;
     text-align: left !important;
   }
 
-  .resultsContainer .allResultTeam > span {
+  #results .allResultTeam > span {
     width: 42px !important;
     height: 42px !important;
   }
 
-  .resultsContainer .allResultTeam b {
+  #results .allResultTeam img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+  }
+
+  #results .allResultTeam b {
     text-align: left !important;
   }
 
-  .resultsContainer .allResultScore {
+  #results .allResultScore {
     text-align: center !important;
   }
 }
