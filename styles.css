@@ -2038,3 +2038,51 @@ body.light .playerStats span {
   .leagueResultTeam b { font-size:8px; line-height:1.25; }
   .leagueResultCrest { width:29px; height:29px; flex-basis:29px; }
 }
+/* ROALCA FS · ESCUDOS DE CLASIFICACIÓN COMO EN RESULTADOS */
+
+#clasificacion .classificationCrest {
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  max-width: 34px !important;
+  flex: 0 0 34px !important;
+  display: inline-grid !important;
+  place-items: center !important;
+  overflow: hidden !important;
+  border-radius: 50% !important;
+  background: #242430 !important;
+  border: 1px solid var(--line) !important;
+  padding: 2px !important;
+}
+
+#clasificacion .classificationCrest img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  border-radius: 50% !important;
+}
+
+#clasificacion .classificationTeam {
+  display: flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+  min-width: 190px !important;
+}
+
+@media (max-width: 600px) {
+  #clasificacion .classificationCrest {
+    width: 29px !important;
+    height: 29px !important;
+    min-width: 29px !important;
+    flex-basis: 29px !important;
+  }
+
+  #clasificacion .classificationTeam {
+    min-width: 175px !important;
+    gap: 6px !important;
+  }
+}
