@@ -1980,61 +1980,57 @@ body.light .playerStats span {
 .leagueTabs button[data-league="afA"].active,
 .leagueTabs button[data-league="afB"].active{background:#2563EB;border-color:#2563EB;color:#fff;box-shadow:0 8px 22px #2563EB40}
 .leagueTabs button[data-league="super30"].active{background:#fff;border-color:#fff;color:#171717;box-shadow:0 8px 22px #ffffff25}
+/* CLASIFICACIÓN · ESCUDOS CENTRADOS COMO EN LAS TARJETAS DE RESULTADOS */
+#leagueClassification td.classificationTeam {
+  text-align: center !important;
+  vertical-align: middle !important;
+  white-space: normal !important;
+  padding: 10px 8px !important;
+}
 
-/* ESCUDOS RESTAURADOS · CENTRO DE COMPETICIÓN */
-.classificationTeam {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  min-width: 190px;
+#leagueClassification td.classificationTeam .classificationCrest {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 46px !important;
+  height: 46px !important;
+  margin: 0 auto 7px !important;
 }
-.classificationCrest {
-  width: 30px;
-  height: 30px;
-  flex: 0 0 30px;
-  display: inline-grid;
-  place-items: center;
-  overflow: hidden;
-  border-radius: 50%;
-  background: #242430;
-  border: 1px solid var(--line);
-  color: var(--text);
-  font-size: 9px;
-  font-weight: 900;
+
+#leagueClassification td.classificationTeam .classificationCrest img,
+#leagueClassification td.classificationTeam > img {
+  display: block !important;
+  width: 46px !important;
+  height: 46px !important;
+  min-width: 46px !important;
+  max-width: 46px !important;
+  min-height: 46px !important;
+  max-height: 46px !important;
+  margin: 0 auto !important;
+  object-fit: contain !important;
+  vertical-align: middle !important;
 }
-.classificationCrest img,
-.leagueResultCrest img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+
+#leagueClassification td.classificationTeam > span:not(.classificationCrest) {
+  display: block !important;
+  text-align: center !important;
+  line-height: 1.2 !important;
+  white-space: normal !important;
 }
-.leagueResultTeam {
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-}
-.leagueResultTeam.home { justify-content: flex-end; text-align: right; }
-.leagueResultTeam.away { justify-content: flex-start; text-align: left; }
-.leagueResultTeam b { min-width: 0; overflow-wrap: anywhere; }
-.leagueResultCrest {
-  width: 34px;
-  height: 34px;
-  flex: 0 0 34px;
-  display: inline-grid;
-  place-items: center;
-  overflow: hidden;
-  border-radius: 50%;
-  background: #242430;
-  border: 1px solid var(--line);
-}
-@media(max-width:600px) {
-  .classificationCrest { width:25px; height:25px; flex-basis:25px; }
-  .classificationTeam { gap:6px; min-width:175px; }
-  .leagueResult { grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr); gap:5px; padding:10px 7px; }
-  .leagueResultTeam { flex-direction:column; gap:5px; text-align:center !important; }
-  .leagueResultTeam.home, .leagueResultTeam.away { justify-content:center; }
-  .leagueResultTeam b { font-size:8px; line-height:1.25; }
-  .leagueResultCrest { width:29px; height:29px; flex-basis:29px; }
+
+@media (max-width: 650px) {
+  #leagueClassification td.classificationTeam {
+    min-width: 112px !important;
+    padding: 9px 6px !important;
+  }
+  #leagueClassification td.classificationTeam .classificationCrest,
+  #leagueClassification td.classificationTeam .classificationCrest img,
+  #leagueClassification td.classificationTeam > img {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    max-width: 42px !important;
+    min-height: 42px !important;
+    max-height: 42px !important;
+  }
 }
