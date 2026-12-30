@@ -1518,7 +1518,6 @@ rosterEl.addEventListener("change", event => {
     link.click();
   });
 })();
-
 /* RESULTADOS · ALINEACIÓN DE ESCUDOS Y EQUIPOS */
 
 #results .allResultTeams {
