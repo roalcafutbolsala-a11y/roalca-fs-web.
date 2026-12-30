@@ -2123,34 +2123,3 @@ body.light .playerStats span {
     text-align: center !important;
   }
 }
-
-/* CORRECCIÓN FINAL RESULTADOS · SOLO ORDENADOR */
-@media (min-width: 651px) {
-  #results .allResultTeams {
-    grid-template-columns: 1fr 90px 1fr !important;
-    gap: 20px !important;
-  }
-
-  #results .allResultTeam,
-  #results .allResultTeam.away {
-    display: flex !important;
-    justify-content: flex-start !important;
-    align-items: center !important;
-    text-align: left !important;
-    gap: 12px !important;
-  }
-
-  #results .allResultTeam > span {
-    width: 40px !important;
-    height: 40px !important;
-    flex: 0 0 40px !important;
-  }
-
-  #results .allResultTeam b {
-    text-align: left !important;
-  }
-
-  #results .allResultScore {
-    text-align: center !important;
-  }
-}
