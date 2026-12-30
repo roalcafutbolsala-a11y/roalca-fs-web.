@@ -2086,7 +2086,6 @@ body.light .playerStats span {
     gap: 6px !important;
   }
 }
-
 /* RESULTADOS · ALINEACIÓN SOLO ORDENADOR */
 @media (min-width: 601px) {
   #results .allResultTeams {
