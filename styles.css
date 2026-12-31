@@ -2087,63 +2087,37 @@ body.light .playerStats span {
   }
 }
 
-/* ROALCA FS - RESULTADOS PC */
-@media screen and (min-width: 651px) {
-
-  #results .allResultsList .allResultTeams {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) 75px minmax(0, 1fr) !important;
-    align-items: center !important;
-    gap: 18px !important;
-    width: 100% !important;
-  }
-
-  #results .allResultsList .allResultTeam {
-    display: grid !important;
-    grid-template-columns: 38px minmax(0, 1fr) !important;
-    align-items: center !important;
-    justify-content: start !important;
-    gap: 10px !important;
-    min-width: 0 !important;
-    text-align: left !important;
-  }
-
-  #results .allResultsList .allResultTeam > span {
-    width: 38px !important;
-    height: 38px !important;
-    display: grid !important;
-    place-items: center !important;
-  }
-
-  #results .allResultsList .allResultTeam b {
-    text-align: left !important;
-    white-space: normal !important;
-    line-height: 1.2 !important;
-  }
-
-  #results .allResultsList .allResultScore {
-    text-align: center !important;
-    justify-self: center !important;
-    white-space: nowrap !important;
-  }
-}
+/* ROALCA FS - ALINEACIÓN EQUIPOS RESULTADOS PC */
 @media (min-width: 651px) {
   #results .allResultTeams {
     display: grid !important;
-    grid-template-columns: minmax(0, 1fr) 80px minmax(0, 1fr) !important;
+    grid-template-columns: 1fr 80px 1fr !important;
     align-items: center !important;
     gap: 20px !important;
   }
 
-  #results .allResultTeam {
+  #results .allResultTeam.home {
     display: grid !important;
-    grid-template-columns: 40px minmax(0, 1fr) !important;
-    align-items: center !important;
-    gap: 10px !important;
+    grid-template-columns: 42px minmax(0, 1fr) !important;
+    justify-content: end !important;
     text-align: left !important;
+    gap: 10px !important;
   }
 
   #results .allResultTeam.away {
+    display: grid !important;
+    grid-template-columns: 42px minmax(0, 1fr) !important;
     justify-content: start !important;
+    text-align: left !important;
+    gap: 10px !important;
+  }
+
+  #results .allResultTeam span {
+    width: 42px !important;
+    height: 42px !important;
+  }
+
+  #results .allResultScore {
+    text-align: center !important;
   }
 }
