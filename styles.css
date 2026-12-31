@@ -2134,3 +2134,16 @@ body.light .playerStats span {
     text-align: center !important;
   }
 }
+/* ROALCA · ALINEACIÓN DE EQUIPOS EN RESULTADOS */
+#results .allResultTeams {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 80px minmax(0, 1fr) !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  align-items: center !important;
+  gap: 20px !important;
+}
+
+#results .allResultTeam {
+  min-width: 0 !important;
+}
