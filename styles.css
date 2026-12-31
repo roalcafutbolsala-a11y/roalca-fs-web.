@@ -2127,3 +2127,23 @@ body.light .playerStats span {
     white-space: nowrap !important;
   }
 }
+@media (min-width: 651px) {
+  #results .allResultTeams {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 80px minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: 20px !important;
+  }
+
+  #results .allResultTeam {
+    display: grid !important;
+    grid-template-columns: 40px minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: 10px !important;
+    text-align: left !important;
+  }
+
+  #results .allResultTeam.away {
+    justify-content: start !important;
+  }
+}
