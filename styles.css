@@ -2087,37 +2087,50 @@ body.light .playerStats span {
   }
 }
 
-/* ROALCA FS - ALINEACIÓN EQUIPOS RESULTADOS PC */
+/* ROALCA FS - COLUMNAS FIJAS RESULTADOS PC */
 @media (min-width: 651px) {
+
   #results .allResultTeams {
     display: grid !important;
-    grid-template-columns: 1fr 80px 1fr !important;
+    grid-template-columns: minmax(0, 1fr) 80px minmax(0, 1fr) !important;
     align-items: center !important;
-    gap: 20px !important;
+    gap: 12px !important;
   }
 
   #results .allResultTeam.home {
+    width: 100% !important;
+    max-width: 300px !important;
+    justify-self: end !important;
     display: grid !important;
     grid-template-columns: 42px minmax(0, 1fr) !important;
-    justify-content: end !important;
-    text-align: left !important;
+    align-items: center !important;
     gap: 10px !important;
   }
 
   #results .allResultTeam.away {
+    width: 100% !important;
+    max-width: 360px !important;
+    justify-self: start !important;
     display: grid !important;
     grid-template-columns: 42px minmax(0, 1fr) !important;
-    justify-content: start !important;
-    text-align: left !important;
+    align-items: center !important;
     gap: 10px !important;
   }
 
   #results .allResultTeam span {
     width: 42px !important;
     height: 42px !important;
+    display: grid !important;
+    place-items: center !important;
+  }
+
+  #results .allResultTeam b {
+    text-align: left !important;
+    line-height: 1.2 !important;
   }
 
   #results .allResultScore {
+    justify-self: center !important;
     text-align: center !important;
   }
 }
