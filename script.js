@@ -665,7 +665,17 @@ function renderAllResults(roundObj) {
     }
     return `<article class="allResultMatch ${divisionClass} ${isOurMatch ? 'ourResultMatch' : ''}">
       <small class="allResultDivision">${division}</small>
-      <div class="allResultTeams"><div class="allResultTeam"><span>${crestHtml(match.home)}</span><b>${shortName(match.home)}</b></div><strong class="allResultScore">${score}</strong><div class="allResultTeam away"><span>${crestHtml(match.away)}</span><b>${shortName(match.away)}</b></div></div>
+      <div class="allResultTeams">
+  <div class="allResultTeam home">
+    <span>${crestHtml(match.home)}</span>
+    <b>${shortName(match.home)}</b>
+  </div>
+  <strong class="allResultScore">${score}</strong>
+  <div class="allResultTeam away">
+    <span>${crestHtml(match.away)}</span>
+    <b>${shortName(match.away)}</b>
+  </div>
+</div>
       ${isOurMatch && scorers.length ? `<div class="allResultScorers"><b>Goleadores Roalca:</b> ${scorers.join(' · ')}</div>` : ''}
     </article>`;
   }).join('')}</div>`;
