@@ -2212,3 +2212,87 @@ body.light .playerStats span {
     min-width: 0 !important;
   }
 }
+/* ROALCA FS — ajuste aislado de RESULTADOS DE JORNADA
+   Pegar al FINAL de styles.css. No modifica clasificación ni otras secciones. */
+
+#resultados .resultsContainer,
+#resultados .allResultsList {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+}
+
+#resultados .allResultMatch {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  box-sizing: border-box !important;
+  padding: 14px 18px !important;
+}
+
+/* Mismo reparto horizontal que las filas de partidos:
+   local a la izquierda, marcador centrado y visitante a la derecha. */
+#resultados .allResultTeams {
+  display: grid !important;
+  width: 100% !important;
+  max-width: none !important;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+  align-items: center !important;
+  justify-content: stretch !important;
+  gap: 14px !important;
+}
+
+#resultados .allResultTeam {
+  display: flex !important;
+  min-width: 0 !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  text-align: left !important;
+  gap: 10px !important;
+  font-size: 11px !important;
+}
+
+#resultados .allResultTeam.away {
+  justify-content: flex-end !important;
+  text-align: right !important;
+}
+
+#resultados .allResultTeam span {
+  width: 35px !important;
+  height: 35px !important;
+  flex: 0 0 35px !important;
+}
+
+#resultados .allResultScore {
+  justify-self: center !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  font-size: 23px !important;
+  color: var(--pink) !important;
+}
+
+@media (max-width: 650px) {
+  #resultados .allResultMatch {
+    padding: 12px 10px !important;
+  }
+
+  #resultados .allResultTeams {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+    gap: 6px !important;
+  }
+
+  #resultados .allResultTeam {
+    gap: 5px !important;
+    font-size: 9px !important;
+  }
+
+  #resultados .allResultTeam span {
+    width: 28px !important;
+    height: 28px !important;
+    flex-basis: 28px !important;
+  }
+
+  #resultados .allResultScore {
+    font-size: 18px !important;
+  }
+}
