@@ -2157,61 +2157,6 @@ body.light .playerStats span {
   }
 }
 
-/* ROALCA FS · RESULTADOS DE JORNADA · SOLO ORDENADOR */
-
-@media (min-width: 651px) {
-
-  #results .allResultTeams {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) 70px minmax(0, 1fr) !important;
-    align-items: center !important;
-    gap: 20px !important;
-    width: 100% !important;
-  }
-
-  #results .allResultTeam {
-    display: grid !important;
-    grid-template-columns: 42px minmax(0, 1fr) !important;
-    align-items: center !important;
-    justify-content: start !important;
-    gap: 12px !important;
-    width: 100% !important;
-    min-width: 0 !important;
-  }
-
-  #results .allResultTeam.home {
-    grid-column: 1 !important;
-  }
-
-  #results .allResultScore {
-    grid-column: 2 !important;
-    text-align: center !important;
-    justify-self: center !important;
-  }
-
-  #results .allResultTeam.away {
-    grid-column: 3 !important;
-  }
-
-  #results .allResultTeam > span {
-    width: 42px !important;
-    height: 42px !important;
-    display: grid !important;
-    place-items: center !important;
-  }
-
-  #results .allResultTeam > span img {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: contain !important;
-    object-position: center !important;
-  }
-
-  #results .allResultTeam > b {
-    text-align: left !important;
-    min-width: 0 !important;
-  }
-}
 /* ROALCA FS — ajuste aislado de RESULTADOS DE JORNADA
    Pegar al FINAL de styles.css. No modifica clasificación ni otras secciones. */
 
