@@ -2099,3 +2099,36 @@ body.light .playerStats span {
 #results .allResultTeam {
   min-width: 0 !important;
 }
+
+/* ROALCA FS · CENTRAR ESCUDOS VISITANTES SOLO EN MÓVIL */
+
+@media (max-width: 650px) {
+  #results .allResultTeam.away {
+    display: grid !important;
+    grid-template-columns: 42px minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: 8px !important;
+    min-width: 0 !important;
+  }
+
+  #results .allResultTeam.away > span {
+    width: 42px !important;
+    height: 42px !important;
+    display: grid !important;
+    place-items: center !important;
+    flex: none !important;
+  }
+
+  #results .allResultTeam.away > span img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block !important;
+  }
+
+  #results .allResultTeam.away > b {
+    text-align: right !important;
+    min-width: 0 !important;
+  }
+}
