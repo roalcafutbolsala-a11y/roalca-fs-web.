@@ -2038,6 +2038,7 @@ body.light .playerStats span {
   .leagueResultTeam b { font-size:8px; line-height:1.25; }
   .leagueResultCrest { width:29px; height:29px; flex-basis:29px; }
 }
+
 /* ROALCA FS - COLUMNAS FIJAS RESULTADOS PC */
 @media (min-width: 651px) {
   #results .allResultTeams {
