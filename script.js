@@ -374,7 +374,7 @@ const fixtureDetails = {
       null,
       ["13/12/2026", "19:30", "El Cerro"],
       ["12/12/2026", "19:00", "El Cerro"],
-      ["13/12/2026", "17:30", "Camino de la Huerta"],
+      ["13/12/2026", "17:30", "Camino de la Huerta"]
     7: [
       null,
       ["09/01/2027", "16:30", "El Cerro"],
