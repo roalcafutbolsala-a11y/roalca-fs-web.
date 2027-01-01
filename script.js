@@ -249,13 +249,16 @@ function crestPath(name) {
     ["tois", "10 Los Tois Futsal escudo.png"],
     ["pplu", "11 Team Pplu escudo.png"],
     ["sordos", "11 CD Sordos escudo.jpg"],
-
     ["domingol", "domingol.png"],
     ["oporti", "oporti-fs.png"],
     ["ranger", "ranger-futsal.png"],
     ["sad ciuhoy", "sad-ciuhoy.png"],
     ["tiki tanga", "tiki-tanga.png"],
-    ["jboss", "jboss.png"]
+    ["jboss", "jboss.png"],
+    ["andamoruleta","andamoruleta.png"],
+    ["henares fs","henares.png"],
+    ["piticlub","piticlub.png"],
+    ["ademar","ademar-coslada.png"]
   ];
 
   const encontrado = escudos.find(e => n.includes(e[0]));
