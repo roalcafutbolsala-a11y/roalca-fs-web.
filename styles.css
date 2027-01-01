@@ -2100,35 +2100,59 @@ body.light .playerStats span {
   min-width: 0 !important;
 }
 
-/* ROALCA FS · CENTRAR ESCUDOS VISITANTES SOLO EN MÓVIL */
+/* ROALCA FS · RESULTADOS DE JORNADA · MÓVIL */
 
 @media (max-width: 650px) {
-  #results .allResultTeam.away {
+
+  #results .allResultTeams {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 54px minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: 12px !important;
+    width: 100% !important;
+  }
+
+  #results .allResultTeam {
     display: grid !important;
     grid-template-columns: 42px minmax(0, 1fr) !important;
     align-items: center !important;
+    justify-content: start !important;
     gap: 8px !important;
+    width: 100% !important;
     min-width: 0 !important;
   }
 
-  #results .allResultTeam.away > span {
+  #results .allResultTeam.home {
+    grid-column: 1 !important;
+  }
+
+  #results .allResultScore {
+    grid-column: 2 !important;
+    text-align: center !important;
+    justify-self: center !important;
+  }
+
+  #results .allResultTeam.away {
+    grid-column: 3 !important;
+  }
+
+  #results .allResultTeam > span {
     width: 42px !important;
     height: 42px !important;
     display: grid !important;
     place-items: center !important;
-    flex: none !important;
   }
 
-  #results .allResultTeam.away > span img {
+  #results .allResultTeam > span img {
     width: 100% !important;
     height: 100% !important;
     object-fit: contain !important;
     object-position: center !important;
-    display: block !important;
   }
 
-  #results .allResultTeam.away > b {
-    text-align: right !important;
+  #results .allResultTeam > b {
+    text-align: left !important;
     min-width: 0 !important;
+    overflow-wrap: anywhere !important;
   }
 }
