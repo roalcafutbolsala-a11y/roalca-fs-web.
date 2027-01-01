@@ -2298,3 +2298,45 @@ body.light .playerStats span {
     overflow-wrap: anywhere !important;
   }
 }
+
+/* ROALCA FS · AJUSTE ESCUDOS CLASIFICACIÓN MÓVIL */
+
+@media (max-width: 600px) {
+
+  #clasificacion .classificationTeam {
+    display: flex !important;
+    align-items: center !important;
+    gap: 9px !important;
+  }
+
+  #clasificacion .classificationCrest {
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    max-width: 38px !important;
+    flex: 0 0 38px !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    padding: 3px !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+    border-radius: 50% !important;
+    line-height: 1 !important;
+  }
+
+  #clasificacion .classificationCrest img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+  }
+}
