@@ -318,7 +318,7 @@ const fixtureDetails = {
       ["13/12/2026", "13:00", "Camino de la Huerta"],
       ["13/12/2026", "20:30", "Valleaguado P-2"],
       ["13/12/2026", "10:00", "Justo Gómez Salto"],
-      ["13/12/2026", "15:00", "El Cerro"],
+      ["13/12/2026", "15:00", "El Cerro"]
     7: [
       ["09/01/2027", "18:30", "Justo Gómez Salto"],
       ["09/01/2027", "19:30", "Justo Gómez Salto"],
