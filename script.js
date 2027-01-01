@@ -223,32 +223,39 @@ function isRoalcaTeam(name) {
 }
 
 function crestPath(name) {
-  const n = name.toLowerCase();
+  const n = String(name || "").toLowerCase();
 
   if (isRoalca(name)) return "escudo-roalca.png";
 
   const escudos = [
-    ["devil","cde-devils.png"],
-    ["charnals","charnals-fc.png"],
-    ["independiente","club-independiente-fs.png"],
-    ["eurocoslada","eurocoslada-fs.png"],
-    ["bordaleta","la-bordaleta.png"],
-    ["perlitas","perlitas-united.png"],
-    ["rocket","rocket-fc.png"],
-    ["seresant","seresant-fs.png"],
-    ["gago","union-fs-coslada-gagos.png"],
-    ["impala","union-fs-coslada-gagos.png"],
-    ["castilla","01 Castillo 2.0 escudo.png"],
-    ["centollos","02 Centollos Furiosos escudo.png"],
-    ["cubatasaray","03 Cubatasaray F.C.png"],
-    ["desde cero","04 Desde Cero F.C Escudo.png"],
-    ["crekis","04 Los Crekis escudo.png"],
-    ["rousillon","06 Rousillon Escudo.png"],
-    ["sparta","06 Saparta Calatrava escudo.png"],
-    ["talleres lijai","08 Talleres Lijai escudo.png"],
-    ["tois","10 Los Tois Futsal escudo.png"],
-    ["pplu","11 Team Pplu escudo.png"],
-    ["sordos","11 CD Sordos escudo.jpg"]
+    ["devil", "cde-devils.png"],
+    ["charnals", "charnals-fc.png"],
+    ["independiente", "club-independiente-fs.png"],
+    ["eurocoslada", "eurocoslada-fs.png"],
+    ["bordaleta", "la-bordaleta.png"],
+    ["perlitas", "perlitas-united.png"],
+    ["rocket", "rocket-fc.png"],
+    ["seresant", "seresant-fs.png"],
+    ["gago", "union-fs-coslada-gagos.png"],
+    ["impala", "union-fs-coslada-gagos.png"],
+    ["castilla", "01 Castillo 2.0 escudo.png"],
+    ["centollos", "02 Centollos Furiosos escudo.png"],
+    ["cubatasaray", "03 Cubatasaray F.C.png"],
+    ["desde cero", "04 Desde Cero F.C Escudo.png"],
+    ["crekis", "04 Los Crekis escudo.png"],
+    ["rousillon", "06 Rousillon Escudo.png"],
+    ["sparta", "06 Saparta Calatrava escudo.png"],
+    ["talleres lijai", "08 Talleres Lijai escudo.png"],
+    ["tois", "10 Los Tois Futsal escudo.png"],
+    ["pplu", "11 Team Pplu escudo.png"],
+    ["sordos", "11 CD Sordos escudo.jpg"],
+
+    ["domingol", "domingol.png"],
+    ["oporti", "oporti-fs.png"],
+    ["ranger", "ranger-futsal.png"],
+    ["sad ciuhoy", "sad-ciuhoy.png"],
+    ["tiki tanga", "tiki-tanga.png"],
+    ["jboss", "jboss.png"]
   ];
 
   const encontrado = escudos.find(e => n.includes(e[0]));
