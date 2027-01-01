@@ -2038,3 +2038,64 @@ body.light .playerStats span {
   .leagueResultTeam b { font-size:8px; line-height:1.25; }
   .leagueResultCrest { width:29px; height:29px; flex-basis:29px; }
 }
+
+/* ROALCA FS - COLUMNAS FIJAS RESULTADOS PC */
+@media (min-width: 651px) {
+  #results .allResultTeams {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 80px minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: 12px !important;
+  }
+
+  #results .allResultTeam.home {
+    width: 100% !important;
+    max-width: 300px !important;
+    justify-self: end !important;
+    display: grid !important;
+    grid-template-columns: 42px minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: 10px !important;
+  }
+
+  #results .allResultTeam.away {
+    width: 100% !important;
+    max-width: 360px !important;
+    justify-self: start !important;
+    display: grid !important;
+    grid-template-columns: 42px minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: 10px !important;
+  }
+
+  #results .allResultTeam span {
+    width: 42px !important;
+    height: 42px !important;
+    display: grid !important;
+    place-items: center !important;
+  }
+
+  #results .allResultTeam b {
+    text-align: left !important;
+    line-height: 1.2 !important;
+  }
+
+  #results .allResultScore {
+    justify-self: center !important;
+    text-align: center !important;
+  }
+}
+
+/* ALINEACION DE EQUIPOS EN RESULTADOS */
+#results .allResultTeams {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 80px minmax(0, 1fr) !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  align-items: center !important;
+  gap: 20px !important;
+}
+
+#results .allResultTeam {
+  min-width: 0 !important;
+}
