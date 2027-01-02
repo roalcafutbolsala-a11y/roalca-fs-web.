@@ -259,6 +259,21 @@ function crestPath(name) {
     ["henares fs","henares.png"],
     ["piticlub","piticlub.png"],
     ["ademar","ademar-coslada.png"]
+    ["mahouchester", "mahouchester.png"],
+    ["teteo", "teteo.png"],
+    ["propensos", "propensos.png"],
+    ["corpa", "corpa.png"],
+    ["viejaguardia", "viejaguardia.png"],
+    ["vieja guardia", "viejaguardia.png"],
+    ["pescados", "agoscados.png"],
+    ["mariscos", "agoscados.png"],
+    ["real atletico", "realatletico.png"],
+    ["burger buey", "realatletico.png"],
+    ["chetos", "chetos.png"],
+    ["la panza", "lpma.png"],
+    ["aston birra", "astonbirra.png"],
+    ["coriales", "coriales.png"],
+    ["tu padre", "tupadreateam.png"]
   ];
 
   const encontrado = escudos.find(e => n.includes(e[0]));
