@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0b10"> 
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ROALCA FS">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="escudo-roalca.png">
+<meta name="description" content="Roalca Fútbol Sala · Equipos, plantillas, agenda, resultados, clasificación y estadísticas.">
+<title>ROALCA FS · Fútbol Sala</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="manual-mvp.css">
+ <style>
+#roalcaInstallBanner {
+  display: none;
+  position: fixed;
+  left: 14px;
+  right: 14px;
+  bottom: 85px;
+  z-index: 99999;
+  background: #111116;
+  color: #fff;
+  border: 1px solid #ff168b;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 8px 30px #0009;
+  align-items: center;
+  gap: 12px;
+}
+
+#roalcaInstallBanner img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+#roalcaInstallBanner .installText {
+  flex: 1;
+  font-size: 13px;
+}
+
+#roalcaInstallBanner .installText strong {
+  display: block;
+  color: #ff168b;
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+#roalcaInstallButton {
+  background: #ff168b;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  padding: 11px 13px;
+  font-weight: 900;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+#roalcaInstallClose {
+  position: absolute;
+  right: 8px;
+  top: 5px;
+  background: transparent;
+  color: #aaa;
+  border: 0;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+ .leagueScheduleHead{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:34px 0 16px;padding-top:8px}
+ .leagueScheduleHead h3{margin:0;font-size:clamp(1.2rem,3vw,1.8rem);line-height:1.15}
+ .leagueScheduleHead .eyebrow{margin:0 0 8px}
+ .leagueScheduleList{display:grid;gap:10px}
+ .leagueScheduleItem{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;padding:14px;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:#101014}
+ .leagueScheduleTeam{display:flex;align-items:center;gap:8px;min-width:0;font-size:.78rem;font-weight:800;line-height:1.25}
+ .leagueScheduleTeam.away{justify-content:flex-end;text-align:right}
+ .leagueScheduleCrest{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center}
+ .leagueScheduleCrest img{max-width:100%;max-height:100%;object-fit:contain}
+ .leagueScheduleWhen{text-align:center;min-width:88px;font-size:.76rem;font-weight:800;color:#fff}
+ .leagueScheduleWhen strong{display:block;color:var(--accent,#ff2d91);font-size:1rem;margin-top:3px}
+ .leagueScheduleVenue{grid-column:1/-1;color:#aaa;font-size:.7rem;margin-top:2px}
+ .leagueScheduleVenue b{color:#ff4b9b}
+ @media(max-width:520px){.leagueScheduleItem{padding:10px 8px;gap:5px}.leagueScheduleTeam{font-size:.65rem;gap:4px}.leagueScheduleCrest{width:23px;height:23px;flex-basis:23px}.leagueScheduleWhen{min-width:70px;font-size:.67rem}.leagueScheduleWhen strong{font-size:.9rem}.leagueScheduleHead{align-items:center}.leagueScheduleHead h3{font-size:1.15rem}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <a class="brand" href="#inicio">
+  <img class="crest" src="escudo-roalca.png" alt="Escudo oficial de Roalca Fútbol Sala">
+  <span>ROALCA <b>FS</b><small>FÚTBOL SALA · SAN FERNANDO DE HENARES</small></span>
+ </a>
+ <button class="menuBtn" id="menuBtn" aria-label="Abrir menú">☰</button>
+ <nav id="nav">
+  <a href="#inicio">Inicio</a><a href="#clasificacion">Clasificación</a><a href="#plantilla">Plantilla</a><a href="#alineacion">Alineación</a><a href="#mvp">MVP</a><a href="#agenda">Agenda</a><a href="#resultados">Resultados</a><a href="#estadisticas">Estadísticas</a><a href="#patrocinadores">Patrocinadores</a>
+ </nav>
+ <button class="themeBtn" id="themeBtn" aria-label="Cambiar tema">☼</button>
+</header>
+<main>
+<section class="homePage" id="inicio">
+ <div class="hero">
+  <div class="heroText">
+   <p class="eyebrow">TEMPORADA 2026 / 2027 · 28ª TEMPORADA</p>
+   <h1>UN ESCUDO.<br><em>DOS EQUIPOS.</em></h1>
+   <p>La pasión por el fútbol sala se defiende jornada a jornada.</p>
+   <div class="heroBtns"><a class="btn pink" href="#agenda">VER CALENDARIO</a><a class="btn ghost" href="#plantilla">NUESTROS JUGADORES</a></div>
+  </div>
+  <div class="heroMark"><img class="bigCrest" src="portada-roalca.png" alt="Roalca FS - camisetas oficiales">
+</div><small>COMPETIR · CRECER · GANAR</small></div>
+  <div class="heroStrip"><span>ROALCA FS A</span><i></i><span>ROALCA FS B</span><i></i><span>DESDE 1998</span></div>
+ </div>
+ <div class="homeNextSection">
+  <div class="homeNextHeading"><div><p class="eyebrow">LA PRÓXIMA CITA</p><h2>PRÓXIMOS <em>PARTIDOS.</em></h2></div><span class="pill">ROALCA A · ROALCA B</span></div>
+  <div id="homeNextMatches" class="homeNextMatches"></div>
+ </div>
+ <div class="homeSponsors" aria-label="Patrocinadores de Roalca FS">
+  <span>CON EL APOYO DE</span>
+  <div class="homeSponsorImage">
+    <img src="patrocinadores-roalca.png"
+         alt="Patrocinadores de Roalca FS"
+         loading="lazy">
+  </div>
+  <a href="#patrocinadores">VER TODOS LOS PATROCINADORES →</a>
+ </div>
+</section>
+
+<section class="section" id="clasificacion">
+ <div class="sectionHead"><div><p class="eyebrow">01 / COMPETICIÓN</p><h2>LAS SEIS <em>DIVISIONES.</em></h2></div><span class="pill">TEMPORADA 2026/27 · DATOS OFICIALES</span></div>
+ <div class="leagueHub" id="leagueHub">
+  <div class="leagueTabs" role="tablist" aria-label="Seleccionar división">
+   <button class="active" data-league="honor">DIVISIÓN DE HONOR</button>
+   <button data-league="plata">PLATA</button>
+   <button data-league="bronce">BRONCE</button>
+   <button data-league="afA">AFICIONADOS A</button>
+   <button data-league="afB">AFICIONADOS B</button>
+   <button data-league="super30">SÚPER 30</button>
+  </div>
+  <div class="leaguePanel">
+   <div class="leaguePanelHead"><div><p class="eyebrow" id="leagueEyebrow">SENIOR SALA</p><h3 id="leagueTitle">DIVISIÓN DE HONOR</h3></div><span class="pill" id="leagueRoundLabel">JORNADA 7 · 12/12/2026</span></div>
+   <div class="classificationTableWrap"><table class="classificationTable"><thead><tr><th>POS</th><th class="teamColumn">EQUIPO</th><th>PTS</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>GF</th><th>GC</th><th>ÚLTIMOS</th><th>SAN.</th></tr></thead><tbody id="leagueClassification"></tbody></table></div>
+   <div class="leagueResultsHead"><div><p class="eyebrow">MARCADORES OFICIALES</p><h3>RESULTADOS <em>DE JORNADA.</em></h3></div><span class="pill" id="leagueResultsDate">JORNADA 7</span></div>
+   <div id="leagueResults" class="leagueResultsList"></div>
+   <div class="leagueScheduleHead"><div><p class="eyebrow">PRÓXIMOS ENCUENTROS</p><h3>HORARIO DE LA <em>SIGUIENTE JORNADA.</em></h3></div><span class="pill" id="leagueScheduleDate">JORNADA 7</span></div>
+   <div id="leagueSchedule" class="leagueScheduleList"></div>
+  </div>
+ </div>
+ <p class="note leagueSourceNote">Fuente: clasificaciones y marcadores oficiales facilitados por Roalca FS. Los partidos sin marcador aparecen como pendientes o sin resultado publicado.</p>
+</section>
+<section class="section selector"><div><p class="eyebrow">ELIGE TU EQUIPO</p><h2>UN CLUB, <em>DOS VESTUARIOS.</em></h2></div><div class="tabs" id="teamTabs"><button class="active" data-team="A">ROALCA A</button><button data-team="B">ROALCA B</button></div></section>
+<section class="section" id="plantilla"><div class="sectionHead"><div><p class="eyebrow">02 / PLANTILLA</p><h2>LOS QUE DEFIENDEN <em>EL ESCUDO.</em></h2></div><span class="pill" id="rosterCount">14 JUGADORES</span></div>
+ <div class="positionFilters" id="positionFilters"><button class="active" data-position="Todos">Todos</button><button data-position="Portero">Porteros</button><button data-position="Cierre">Cierres</button><button data-position="Ala">Alas</button><button data-position="Pívot">Pívots</button></div><div class="playersGrid" id="playersGrid"></div>
+</section>
+
+<section class="section darkPanel" id="alineacion">
+  <div class="sectionHead">
+    <div>
+      <p class="eyebrow">03 / DÍA DE PARTIDO</p>
+      <h2>LA <em>ALINEACIÓN.</em></h2>
+    </div>
+    <span class="pill">PIZARRA DEL MÍSTER</span>
+  </div>
+
+  <p class="lineupIntro">Prepara tu quinteto titular y los jugadores suplentes.</p>
+
+  <div class="lineupTeamTabs">
+    <button class="active" data-lineup-team="A">ROALCA A</button>
+    <button data-lineup-team="B">ROALCA B</button>
+  </div>
+
+  <div class="lineupBoard">
+    <div class="lineupBoardHead">
+      <span>QUINTETO TITULAR</span>
+      <span id="lineupStarterCount">0 / 5</span>
+    </div>
+
+    <div class="lineupPitch">
+      <div class="lineupPitchCenter"></div>
+      <div class="lineupPitchCircle"></div>
+      <div class="lineupPitchGoal lineupGoalTop"></div>
+      <div class="lineupPitchGoal lineupGoalBottom"></div>
+      <div class="lineupPitchLabel">ROALCA FS</div>
+      <div id="lineupStarters" class="lineupStarters">
+        <p class="lineupPitchEmpty">Selecciona tus titulares debajo</p>
+      </div>
+    </div>
+
+    <div class="lineupSubsBlock">
+      <h3>SUPLENTES <span id="lineupSubCount">0</span></h3>
+      <div id="lineupSubs" class="lineupSubs">
+        <p class="lineupEmptyText">Todavía no hay suplentes.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="lineupRosterBlock">
+   <div class="lineupGenerate">
+  <button type="button" id="generateLineupBtn">
+    📸 GENERAR ALINEACIÓN
+  </button>
+  <p>Prepara tu quinteto y compártelo con el equipo.</p>
+   </div>
+    <div class="lineupRosterHead">
+      <div>
+        <p class="eyebrow">CONVOCATORIA</p>
+        <h3>ELIGE <em>TUS JUGADORES.</em></h3>
+      </div>
+      <span class="pill" id="lineupRosterCount">0 JUGADORES</span>
+    </div>
+
+    <p class="lineupHelp">Marca a cada jugador como titular o suplente. Puedes cambiarlo cuando quieras.</p>
+    <div id="lineupRoster" class="lineupRoster"></div>
+  </div>
+</section>
+
+<section class="section" id="mvp">
+ <div class="sectionHead"><div><p class="eyebrow">04 / RECONOCIMIENTO</p><h2>EL MVP DE <em>LA JORNADA.</em></h2></div><span class="pill">ELECCIÓN DEL MÍSTER</span></div>
+ <p class="mvpIntro">El jugador más destacado de cada jornada.</p>
+ <div class="mvpControls"><div class="mvpTeamTabs"><button class="active" data-mvp-team="A" aria-pressed="true">ROALCA A</button><button data-mvp-team="B" aria-pressed="false">ROALCA B</button></div></div>
+ <article class="mvpShowcase" id="mvpBoard" data-team="A"><div class="mvpPhotoWrap"><img id="mvpPhoto" src="escudo-roalca.png" alt="Jugador MVP"></div><div><div class="mvpMedal">🏆</div><div class="mvpKicker" id="mvpTeamLabel">ROALCA FS A</div><h3 id="mvpRoundTitle">Jornada 1</h3><p id="mvpPlayerName">Fran</p></div></article>
+ <div class="mvpHistory"><div class="mvpHistoryHead"><h3>Histórico de jornadas</h3><span class="pill">TEMPORADA 2026/27</span></div><div id="mvpHistoryList"></div></div><div class="mvpRanking"><div class="mvpRankingHead"><p class="eyebrow">PALMARÉS INDIVIDUAL</p><h3>RANKING <em>DE MVP.</em></h3><span>Los jugadores con más reconocimientos de la temporada</span></div><div id="mvpRankingList" class="mvp-ranking-list"></div></div><p class="mvpFootnote">Los MVP se publican manualmente por la dirección del equipo. Las jornadas pendientes aparecerán como “Pendiente”.</p>
+</section>
+<section class="section" id="agenda"><div class="sectionHead"><div><p class="eyebrow">05 / COMPETICIÓN</p><h2>CALENDARIO <em>2026–2027.</em></h2></div><span class="pill">DIVISIÓN DE HONOR</span></div>
+ <div class="agendaTools"><div class="tabs small" id="agendaMode"><button class="active" data-mode="roalca">ROALCA</button><button data-mode="todos">TODOS</button></div><div class="tabs small"><button class="active" data-agenda="A">ROALCA A</button><button data-agenda="B">ROALCA B</button></div><select id="roundFilter" aria-label="Filtrar jornada"><option value="all">Todas las jornadas</option></select></div><div id="fixtures" class="fixtureList"></div>
+</section>
+<section class="section darkPanel" id="resultados"><div class="sectionHead"><div><p class="eyebrow">06 / MARCADORES</p><h2>ÚLTIMOS <em>RESULTADOS.</em></h2></div><span class="pill">OFICIALES</span></div><div class="resultsTools"><div class="tabs small resultsTeamTabs"><button class="active" data-result-team="A">ROALCA A</button><button data-result-team="B">ROALCA B</button><button data-result-team="ALL">TODOS</button></div><label class="resultsRoundLabel">JORNADA <select id="resultsRoundFilter" aria-label="Seleccionar jornada de resultados"></select></label></div><div id="results" class="resultsContainer"></div></section>
+<section class="section" id="estadisticas"><div class="sectionHead"><div><p class="eyebrow">07 / NÚMEROS DEL EQUIPO</p><h2>ESTADÍSTICAS <em>ROALCA.</em></h2></div><span class="pill">TEMPORADA 2026/27</span></div>
+ <div class="statsTeamTabs"><button class="active" data-stat-team="A">ROALCA A</button><button data-stat-team="B">ROALCA B</button></div><div class="statsTabs"><button class="active" data-stat="goals">Goleadores ⚽️</button><button data-stat="assists">Asistencias 🙋🏻‍♂️</button><button data-stat="cards">Tarjetas 🟨🟥</button><button data-stat="zamoras">Zamoras 🧤</button><button data-stat="historic">Goleadores históricos 🏆</button></div><div id="statsTable"></div><p class="note" id="statsNote"></p>
+</section>
+<section class="section sponsors" id="patrocinadores">
+ <p class="eyebrow">GRACIAS POR CREER EN ROALCA</p>
+ <h2>NUESTROS <em>PATROCINADORES.</em></h2>
+ <p class="sponsorsIntro">Detrás de cada temporada hay empresas y personas que nos ayudan a seguir creciendo. ¡Gracias por formar parte del equipo!</p>
+ <div class="homeSponsorImage">
+  <img src="patrocinadores-roalca.png"
+       alt="Todos los patrocinadores de Roalca FS"
+       loading="lazy">
+ </div>
+</section>
+</main>
+<footer><span class="brand"><img class="crest" src="escudo-roalca.png" alt="Escudo oficial de Roalca Fútbol Sala"><span>ROALCA <b>FS</b></span></span><small>FÚTBOL SALA · SAN FERNANDO DE HENARES · © <span id="year"></span></small><a href="#inicio">VOLVER ARRIBA ↑</a></footer>
+<nav class="bottom-nav"><a href="#inicio"><span>⌂</span>Inicio</a><a href="#clasificacion"><span>🏆</span>Clasificación</a><a href="#plantilla"><span>⚽</span>Jugadores</a><a href="#mvp"><span>🏅</span>MVP</a><a href="#resultados"><span>📊</span>Resultados</a><a href="#estadisticas"><span>📈</span>Estadísticas</a></nav>
+
+ <div id="roalcaInstallBanner">
+  <img src="escudo-roalca.png" alt="Roalca FS">
+
+  <div class="installText">
+    <strong>¡Lleva Roalca FS contigo!</strong>
+    Instala nuestra aplicación en tu móvil.
+  </div>
+
+  <button id="roalcaInstallButton">INSTALAR</button>
+  <button id="roalcaInstallClose" aria-label="Cerrar">×</button>
+</div>
+ <div id="roalcaInstallBanner">
+  <img src="escudo-roalca.png" alt="Roalca FS">
+
+  <div class="installText">
+    <strong>¡Lleva Roalca FS contigo!</strong>
+    Instala nuestra aplicación en tu móvil.
+  </div>
+  <button id="roalcaInstallButton">INSTALAR</button>
+  <button id="roalcaInstallClose" aria-label="Cerrar">×</button>
+</div>
+ <div id="roalcaInstallBanner">
+  <img src="escudo-roalca.png" alt="Roalca FS">
+
+  <div class="installText">
+    <strong>¡Lleva Roalca FS contigo!</strong>
+    Instala nuestra aplicación en tu móvil.
+  </div>
+
+  <button id="roalcaInstallButton">INSTALAR</button>
+
+  <button id="roalcaInstallClose" aria-label="Cerrar">×</button>
+</div>
+<script src="data.js"></script>
+<script src="historical-scorers.js"></script>
+<script src="script.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", async () => {
+    const hadController =
+      !!navigator.serviceWorker.controller;
+
+    let refreshing = false;
+
+    navigator.serviceWorker.addEventListener(
+      "controllerchange",
+      () => {
+        if (!hadController || refreshing) return;
+
+        refreshing = true;
+        window.location.reload();
+      }
+    );
+
+    try {
+      const registration =
+        await navigator.serviceWorker.register(
+          "/service-worker.js",
+          { updateViaCache: "none" }
+        );
+
+      await registration.update();
+
+      console.log("Roalca FS: actualización comprobada");
+
+    } catch (error) {
+      console.error("Error PWA:", error);
+    }
+  });
+}
+ </script>
+ 
+ <script>
+(() => {
+  const banner = document.getElementById("roalcaInstallBanner");
+  const installBtn = document.getElementById("roalcaInstallButton");
+  const closeBtn = document.getElementById("roalcaInstallClose");
+
+  if (!banner || !installBtn || !closeBtn) return;
+
+  if (localStorage.getItem("roalcaInstallDismissed")) return;
+
+  let deferredPrompt = null;
+
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const isStandalone =
+    window.matchMedia("(display-mode: standalone)").matches ||
+    navigator.standalone === true;
+
+  if (isStandalone) return;
+
+  function showBanner() {
+    banner.style.display = "flex";
+  }
+
+  window.addEventListener("beforeinstallprompt", event => {
+    event.preventDefault();
+    deferredPrompt = event;
+    installBtn.textContent = "INSTALAR";
+    showBanner();
+  });
+
+  window.addEventListener("appinstalled", () => {
+    banner.style.display = "none";
+    deferredPrompt = null;
+  });
+
+  if (isIOS) {
+    installBtn.textContent = "CÓMO INSTALAR";
+    showBanner();
+  }
+
+  installBtn.addEventListener("click", async () => {
+    if (isIOS) {
+      alert("Para instalar Roalca FS:\n\n1. Pulsa Compartir en Safari.\n2. Selecciona «Añadir a pantalla de inicio».\n3. Pulsa «Añadir».");
+      return;
+    }
+
+    if (!deferredPrompt) return;
+
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    banner.style.display = "none";
+  });
+
+  closeBtn.addEventListener("click", () => {
+    banner.style.display = "none";
+    localStorage.setItem("roalcaInstallDismissed", "1");
+  });
+})();
+</script>
+</body>
+</html>
