@@ -258,7 +258,7 @@ function crestPath(name) {
     ["andamoruleta","andamoruleta.png"],
     ["henares fs","henares.png"],
     ["piticlub","piticlub.png"],
-    ["ademar","ademar-coslada.png"]
+    ["ademar","ademar-coslada.png"],
     ["mahouchester", "mahouchester.png"],
     ["teteo", "teteo.png"],
     ["propensos", "propensos.png"],
