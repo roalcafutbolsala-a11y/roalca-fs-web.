@@ -71,6 +71,21 @@
   font-size: 20px;
   cursor: pointer;
 }
+
+ .leagueScheduleHead{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:34px 0 16px;padding-top:8px}
+ .leagueScheduleHead h3{margin:0;font-size:clamp(1.2rem,3vw,1.8rem);line-height:1.15}
+ .leagueScheduleHead .eyebrow{margin:0 0 8px}
+ .leagueScheduleList{display:grid;gap:10px}
+ .leagueScheduleItem{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;padding:14px;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:#101014}
+ .leagueScheduleTeam{display:flex;align-items:center;gap:8px;min-width:0;font-size:.78rem;font-weight:800;line-height:1.25}
+ .leagueScheduleTeam.away{justify-content:flex-end;text-align:right}
+ .leagueScheduleCrest{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center}
+ .leagueScheduleCrest img{max-width:100%;max-height:100%;object-fit:contain}
+ .leagueScheduleWhen{text-align:center;min-width:88px;font-size:.76rem;font-weight:800;color:#fff}
+ .leagueScheduleWhen strong{display:block;color:var(--accent,#ff2d91);font-size:1rem;margin-top:3px}
+ .leagueScheduleVenue{grid-column:1/-1;color:#aaa;font-size:.7rem;margin-top:2px}
+ .leagueScheduleVenue b{color:#ff4b9b}
+ @media(max-width:520px){.leagueScheduleItem{padding:10px 8px;gap:5px}.leagueScheduleTeam{font-size:.65rem;gap:4px}.leagueScheduleCrest{width:23px;height:23px;flex-basis:23px}.leagueScheduleWhen{min-width:70px;font-size:.67rem}.leagueScheduleWhen strong{font-size:.9rem}.leagueScheduleHead{align-items:center}.leagueScheduleHead h3{font-size:1.15rem}}
 </style>
 </head>
 <body>
@@ -129,6 +144,8 @@
    <div class="classificationTableWrap"><table class="classificationTable"><thead><tr><th>POS</th><th class="teamColumn">EQUIPO</th><th>PTS</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>GF</th><th>GC</th><th>ÚLTIMOS</th><th>SAN.</th></tr></thead><tbody id="leagueClassification"></tbody></table></div>
    <div class="leagueResultsHead"><div><p class="eyebrow">MARCADORES OFICIALES</p><h3>RESULTADOS <em>DE JORNADA.</em></h3></div><span class="pill" id="leagueResultsDate">JORNADA 7</span></div>
    <div id="leagueResults" class="leagueResultsList"></div>
+   <div class="leagueScheduleHead"><div><p class="eyebrow">PRÓXIMOS ENCUENTROS</p><h3>HORARIO DE LA <em>SIGUIENTE JORNADA.</em></h3></div><span class="pill" id="leagueScheduleDate">JORNADA 7</span></div>
+   <div id="leagueSchedule" class="leagueScheduleList"></div>
   </div>
  </div>
  <p class="note leagueSourceNote">Fuente: clasificaciones y marcadores oficiales facilitados por Roalca FS. Los partidos sin marcador aparecen como pendientes o sin resultado publicado.</p>

@@ -131,6 +131,54 @@ const leagueData = {
   }
 };
 
+// Horarios oficiales de la siguiente jornada (Jornada 7; Súper 30 Jornada 8).
+const leagueSchedules = {
+  honor: [
+    ["WWW.ROALCAFUTBOLSALA.COM","09/01/2027","18:30","ROCKET-DENAPOLE FC.F","JUSTO GOMEZ SALTO"],
+    ["CDE DEVILS R.M ESTUDIO DE ARQUITECTURA","09/01/2027","19:30","LA BORDALETA","JUSTO GOMEZ SALTO"],
+    ["GAGO,S PIZZA-IMPALA TATOO","09/01/2027","20:00","CHARNALS F.C","VALLEAGUADO P-2"],
+    ["PERLITAS UNITED","09/01/2027","20:30","SERESANT F.S","JUSTO GOMEZ SALTO"],
+    ["CLUB INDEPENDIENTE F.S.","10/01/2027","11:00","EUROCOSLADA FS","EL CERRO"]
+  ],
+  plata: [
+    ["TIKI TANGA F.S","09/01/2027","19:00","RANGER FUTSAL","VALLEAGUADO P-2"],
+    ["OPORTI F.S","10/01/2027","11:00","DOMINGOL","CAMINO DE LA HUERTA"],
+    ["JBOSS","10/01/2027","15:30","KAOS F.S.","CAMINO DE LA HUERTA"],
+    ["DISTRITO ELITE","10/01/2027","16:30","PARQUE HENARES F.C","CAMINO DE LA HUERTA"],
+    ["PISTAS FS","10/01/2027","17:30","SAD CIUHOY","CAMINO DE LA HUERTA"]
+  ],
+  bronce: [
+    ["LA Ü","09/01/2027","15:30","ALBERTO MORENO INSTALACIONES","EL CERRO"],
+    ["ANDAMORULETA F.C","10/01/2027","10:00","HENARES FS","EL CERRO"],
+    ["UNION MADRID","10/01/2027","13:15","SCHALKE","EL CERRO"],
+    ["ADEMAR COSLADA","10/01/2027","15:00","PITICLUB F.S","VALLEAGUADO P-3"],
+    ["RESACAS F.C","10/01/2027","18:30","SE QUEDA F.S.","CAMINO DE LA HUERTA"]
+  ],
+  afA: [
+    ["DESDE CERO F.C","09/01/2027","—","TOIS","Campo pendiente de asignar"],
+    ["ROUSILLON","09/01/2027","16:30","TALLERES LIJAI PIM PAM F.S","EL CERRO"],
+    ["C.D SORDOS DE COSLADA","09/01/2027","17:45","CUBATASARAY F.C","EL CERRO"],
+    ["CENTOLLOS FURIOSOS","10/01/2027","12:00","CASTILLA 2.0 LAST DANCE","CAMINO DE LA HUERTA"],
+    ['WWW.ROALCAFUTBOLSALA.COM "B"',"10/01/2027","12:15","SPARTA CALATRAVA FOOTBALL CLUB","EL CERRO"],
+    ["TEAM PPLU","10/01/2027","17:15","LOS CREKIS","VALLEAGUADO P-3"]
+  ],
+  afB: [
+    ["TETEO F.C","09/01/2027","16:00","MAHOUCHESTER CITY","JUSTO GOMEZ SALTO"],
+    ["F.S CORPA","09/01/2027","18:45","TU PADRE TEAM","EL CERRO"],
+    ["PESCADOS Y MARISCOS AG","10/01/2027","10:00","REAL ATLETICO BURGER BUEY","CAMINO DE LA HUERTA"],
+    ["VIEJA GUARDIA FUTSAL","10/01/2027","13:00","PROPENSOS F.S","CAMINO DE LA HUERTA"],
+    ["LA PANZA ME AVANZA","10/01/2027","15:30","DEPORTIVO CORIALES FUTSAL","EL CERRO"],
+    ["CHETOS F.S","10/01/2027","16:00","ASTON BIRRA","VALLEAGUADO P-3"]
+  ],
+  super30: [
+    ["DESCANSA","—","—","SHAONA INMOVELILLA F.S","—"],
+    ["COSLADA LEGENDS","09/01/2027","15:00","EL PORTAL","JUSTO GOMEZ SALTO"],
+    ["POMPITOMOYO","10/01/2027","16:30","CELTA SANFER-BAR EL CURRO","JUSTO GOMEZ SALTO"],
+    ["REAL 30 F.C.","10/01/2027","17:45","AMBIZURDOS F.S.","EL CERRO"],
+    ["ATHLETIC 04","10/01/2027","18:45","RAYO COSLADA","EL CERRO"]
+  ]
+};
+
 let activeLeague = "honor";
 function renderLeagueHub() {
   const data = leagueData[activeLeague];
@@ -149,6 +197,12 @@ function renderLeagueHub() {
     const pending = m[1] == null || m[2] == null;
     const roalca = isRoalcaTeam(m[0]) || isRoalcaTeam(m[3]);
     return `<article class="leagueResult ${roalca ? "ourLeagueResult" : ""}"><div class="leagueResultTeam home"><span class="leagueResultCrest">${crestHtml(m[0])}</span><b>${shortName(m[0])}</b></div><strong>${pending ? "—" : `${m[1]} - ${m[2]}`}</strong><div class="leagueResultTeam away"><span class="leagueResultCrest">${crestHtml(m[3])}</span><b>${shortName(m[3])}</b></div></article>`;
+  }).join("");
+  const schedule = leagueSchedules[activeLeague] || [];
+  $("#leagueScheduleDate").textContent = `JORNADA ${data.round}`;
+  $("#leagueSchedule").innerHTML = schedule.map(m => {
+    const home = m[0] === "DESCANSA";
+    return `<article class="leagueScheduleItem"><div class="leagueScheduleTeam"><span class="leagueScheduleCrest">${crestHtml(m[0])}</span><b>${shortName(m[0])}</b></div><div class="leagueScheduleWhen">${m[1]}<strong>${m[2]}</strong></div><div class="leagueScheduleTeam away"><b>${shortName(m[3])}</b><span class="leagueScheduleCrest">${crestHtml(m[3])}</span></div><div class="leagueScheduleVenue"><b>CAMPO:</b> ${m[4]}</div></article>`;
   }).join("");
   $$('[data-league]').forEach(btn => btn.classList.toggle("active", btn.dataset.league === activeLeague));
 }
